@@ -10,8 +10,10 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 
 import numpy as np
 
@@ -190,6 +192,9 @@ def audit_saved_paths(rows, design, folder):
 
 
 def make_figure(result, target):
+    cache = Path(tempfile.gettempdir()) / 'volmemory-matplotlib-cache'
+    cache.mkdir(exist_ok=True)
+    os.environ.setdefault('MPLCONFIGDIR', str(cache))
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
