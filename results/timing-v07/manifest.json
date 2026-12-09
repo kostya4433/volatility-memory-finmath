@@ -1,0 +1,114 @@
+{
+  "specification": {
+    "design": {
+      "version": "v0.7-timing",
+      "stage": "follow-up-after-v0.5.1",
+      "base_config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.05,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.008878804371673458,
+        "beta": 0.0008499751177351304,
+        "noise_sigma": 0.005327130304241975,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0,
+        "two_stage": true,
+        "correlation_strength": 10,
+        "uncertainty_memory": 0.8712,
+        "correlation_slope": 3.95,
+        "correlation_threshold": 0.0001475
+      },
+      "repetitions": 400,
+      "seed_base": 7200000000,
+      "windows": [
+        10,
+        120
+      ],
+      "factorial_axes": {
+        "rho_mode": [
+          "donor",
+          "own"
+        ],
+        "hedge_quote": [
+          "start",
+          "post_background"
+        ]
+      },
+      "donor": {
+        "window": 10,
+        "hedge_impact_scale": 0.0,
+        "sigma_mode": "own",
+        "rho_mode": "own",
+        "hedge_quote": "post_background"
+      },
+      "planned_runs_per_block": 9,
+      "planned_runs": 3600,
+      "workers_default": 6,
+      "bootstrap": {
+        "repetitions": 50000,
+        "seed": 7200990001,
+        "bit_generator": "PCG64",
+        "confidence": 0.95,
+        "family": [
+          "T_own",
+          "T_donor",
+          "T_interaction"
+        ],
+        "method": "paired-seed-block-studentized-max-absolute-t",
+        "quantile_method": "higher"
+      },
+      "primary_metric": "realized_volatility",
+      "primary_units": "annualized volatility fraction; multiply by100 for percentage points",
+      "contrasts": {
+        "T_own": "D_start,own - D_post_background,own",
+        "T_donor": "D_start,donor - D_post_background,donor",
+        "T_interaction": "T_own - T_donor"
+      },
+      "failure_policy": "retain all failed rows, no replacement seeds, no complete-case inference",
+      "interpretation": "Structural sensitivity to observed hedge quote; not numerical time-step convergence. Sigma always own. Execution and contract rules unchanged."
+    },
+    "design_sha256": "dcd1942542483543fadc2671181c6c8e0abd4098e08e85ddab820a43b0676544",
+    "protocol_sha256": "bf844654129f3e9ef1ad03880a8446cd5bc0cd6ed45aa6ee289d1d93218b639b",
+    "engine_files_sha256": {
+      "src/volmemory/market.py": "565845c1a69766c551af9c989a9c0507058045e4bac22f4eb6619e1a802b39a0",
+      "src/volmemory/config.py": "138ebbc9dc371cbbf1ce93604c70f118d5fdeb11a2f27a9cf96bcd3fc8f01512",
+      "src/volmemory/black_scholes.py": "3b7b239432f6852b4aa3c1b3a18227756e39637c579bffacedb1f7a36d4b5f09",
+      "src/volmemory/metrics.py": "07d252a42f55cbf45e6548ba174d591439ec41ff2c30c0cef505ff0b53ab5cd9",
+      "src/volmemory/experimental_v05.py": "d4f260195210c5460ed4e3ea05cd92233986e041c373189150ed2f96de02c9d6",
+      "src/volmemory/experimental_v07.py": "e8f4a2a57de97bcd48f91e30f0274355ec66e8962da5825d8d63450f1e508943",
+      "src/volmemory/verification_v07.py": "1083b4b8a2b5490cbb079446075efcc07b598348e38f9e14cf1e81a65f0daaa5"
+    },
+    "runner_sha256": "dfa0b172f19c25d84dacf187c7bbecbdeed96b762ea5667f6b8bca9e20350980",
+    "metric_auditor_sha256": "54c9c843bfd340aba643fbb0e27326bb1886ab5ca49a00076c2d554d364d378c",
+    "dtype_fix_record_sha256": "ebbafe51714bdd79fe8cfcc6b29442c88d3e684c6531e769db769863d0f14a6d",
+    "task_design_sha256": "518b77ef23b980a9f89d241b9e1540fc8c62b0e5546ce0eccc448018808a3b09",
+    "runtime": {
+      "python": "3.14.10",
+      "python_implementation": "CPython",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O"
+    },
+    "planned_runs": 3600
+  },
+  "created_at_utc": "2026-12-09T18:57:12.833718+00:00",
+  "interpretation": "Fixed timing sensitivity designed after v0.5.1; earlier experiments preserved."
+}
