@@ -14,6 +14,7 @@
     "deliverables/report.pdf": "23d05154a866783116c81accefd3892a591080e54bbdbb2f1d2768112eb3e30d",
     "docs/report.md": "21e8f3e979794a596b26ed681801e6fa852d24771dd56f88baa80a5cc2128e27",
     "reports/Память волатильности от механизма к проверке.md": "948d66746a24621554c8c4d1cdadb1908dafb52133ed120858d609cc9c3f0900",
-    "scripts/write_research_report_v05.py": "27e4f6072b7585391687e93307b0ddb51c0854c801d50936827dfb40f7b62d9b"
-  }
+    "scripts/write_research_report_v05.py": "bd84ec32ac2762a28452a32d8ae165594e2cb877e942a707decbb5956ec33630"
+  },
+  "final_builder_cleanup": "Removed only an extra trailing blank line from docs/research-results-v05.md; regenerated main Markdown and standalone research report remain byte-identical to reviewed outputs."
 }
