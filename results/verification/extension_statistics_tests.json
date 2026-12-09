@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-12-09T08:52:45.470099+00:00",
+  "command": "PYTHONPATH=src MPLCONFIGDIR=/tmp/volmemory-extension-mpl /opt/miniconda3/bin/python -m unittest discover -s tests -p test_extension_statistics.py -v",
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "scope": "Synthetic arithmetic and integration fixtures only; no agent-based market runs",
+  "source_sha256": {
+    "scripts/analyze_extension.py": "61a35ee440f459a744297050c81dba9779a73368656d9f2c768f8117ec86b8b6",
+    "tests/test_extension_statistics.py": "909a11df66e54bceb553838b1365f7abf97fe48c102fa9782bed1048842225d2"
+  }
+}

@@ -24,3 +24,9 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Independently check the frozen experiment
         run: python scripts/audit_results.py
+      - name: Check the independent scalar engine
+        run: python scripts/audit_engine.py
+      - name: Recompute follow-up inference from all recorded runs
+        run: python scripts/analyze_extension.py --out /tmp/extension-check
+      - name: Independently verify primary statistics and very small tails
+        run: python scripts/audit_extension_statistics.py

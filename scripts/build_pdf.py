@@ -120,6 +120,11 @@ def md_blocks(path, width, st):
             widths = [width / ncols] * ncols
             if ncols > 2:
                 widths = [width * .34] + [width * .66 / (ncols - 1)] * (ncols - 1)
+            if ncols == 6 and rows[0][0] == "Гипотеза":
+                proportions = ([.10, .12, .25, .25, .12, .16]
+                               if "bootstrap" in " ".join(rows[0])
+                               else [.10, .14, .28, .16, .16, .16])
+                widths = [width * value for value in proportions]
             data = [[Paragraph(inline(c), st["cell"]) for c in row] for row in rows]
             tab = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
             tab.setStyle(TableStyle([

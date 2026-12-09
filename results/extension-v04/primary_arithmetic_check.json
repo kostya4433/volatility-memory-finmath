@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "primary_tests_checked": 3,
+  "rows": 5000,
+  "method": "Scalar paired moments; direct HC3 slope influence; independently scaled Student-tail quadrature; log-space Holm",
+  "results": {
+    "H1": {
+      "effect_size": 0.0019164555804795915,
+      "standard_error": 0.0002339720668539618,
+      "statistic": 8.190958887736732,
+      "degrees_of_freedom": 499,
+      "log_p_value": -34.44819690119165,
+      "log_p_value_holm": -34.44819690119165
+    },
+    "H2": {
+      "effect_size": 0.0053467252900409505,
+      "standard_error": 5.039923437275995e-05,
+      "statistic": 106.08743082277411,
+      "degrees_of_freedom": 499,
+      "log_p_value": -792.2504647938017,
+      "log_p_value_holm": -791.1518525051335
+    },
+    "H3": {
+      "effect_size": 0.003395513552275888,
+      "standard_error": 0.0002619377412445769,
+      "statistic": 12.963055786242823,
+      "degrees_of_freedom": 2498,
+      "log_p_value": -84.76949561577693,
+      "log_p_value_holm": -84.07634843521699
+    }
+  },
+  "scope": "Arithmetic verification on the same recorded observations; not new independent research data"
+}

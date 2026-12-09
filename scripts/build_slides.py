@@ -203,7 +203,7 @@ class Slides:
         self.c.setFillColor(fill)
         self.c.roundRect(x, PAGE[1] - top - height, width, height, 7, fill=1, stroke=0)
 
-    def start(self, title: str, *, subtitle: str = "", sources: str = ""):
+    def start(self, title: str, *, subtitle: str = "", sources: str = "", badge: str | None = None):
         if self.page:
             self.c.showPage()
         self.page += 1
@@ -211,7 +211,7 @@ class Slides:
         self.c.rect(0, 0, *PAGE, fill=1, stroke=0)
         self.c.setFillColor(ACCENT)
         self.c.rect(MARGIN, PAGE[1] - 29, 34, 3, fill=1, stroke=0)
-        badge = "ЭКСПЕРИМЕНТ ПО ЗАФИКСИРОВАННОМУ ПРОТОКОЛУ" if self.e["confirmatory"] else "ИССЛЕДОВАТЕЛЬСКИЙ ПИЛОТ"
+        badge = badge or ("ЭКСПЕРИМЕНТ ПО ЗАФИКСИРОВАННОМУ ПРОТОКОЛУ" if self.e["confirmatory"] else "ИССЛЕДОВАТЕЛЬСКИЙ ПИЛОТ")
         self.text(badge, MARGIN + 47, 21, 780, size=10.5, color=MUTED, max_height=15)
         self.text(escaped(title), MARGIN, 46, CONTENT, size=29, bold=True, max_height=72)
         if subtitle:
