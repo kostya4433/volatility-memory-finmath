@@ -1,0 +1,474 @@
+{
+  "scope": "independent baseline diagnostic; no short/long comparison",
+  "period": "train",
+  "config": {
+    "n_fundamental": 30,
+    "n_momentum": 30,
+    "n_noise": 20,
+    "n_hedgers": 20,
+    "steps": 2009,
+    "burn_in": 500,
+    "window": 20,
+    "exposure": 1.0,
+    "initial_price": 100.0,
+    "initial_cash": 100000.0,
+    "contract_size": 0.25,
+    "maturity_days": 63,
+    "hedge_every": 1,
+    "price_impact": 0.01,
+    "kappa": 0.002389984563158129,
+    "beta": 0.016176225817699806,
+    "noise_sigma": 0.00444329330533044,
+    "momentum_alpha": 0.09523809523809523,
+    "momentum_scale": 0.012748447386674057,
+    "heterogeneity": 0.2,
+    "fundamental_drift": 0.00035184756445369913,
+    "risk_free_rate": 0.0,
+    "annualization": 252.0,
+    "sigma_floor": 0.0001,
+    "initial_sigma": 0.20237532832398505,
+    "max_abs_log_return": 20.0
+  },
+  "original_config_sha256": "88671985b53152db72eefe136f862699ece16b1c506d83a6abca9f142d66d648",
+  "data_sha256": "c953a834947844fadd96daaa6860e862fb16dc8b4952bf77c2456569e7c1bcd2",
+  "repetitions": 30,
+  "n_real_returns": 1509,
+  "target": {
+    "method": "circular_moving_block_bootstrap",
+    "moments": {
+      "realized_volatility": 0.20237532832398505,
+      "excess_kurtosis": 15.4619061534295,
+      "abs_acf_1_5": 0.4278558726177014,
+      "return_acf_1": -0.17972272309212806
+    },
+    "standard_errors": {
+      "realized_volatility": 0.026887106686545904,
+      "excess_kurtosis": 5.824060141778884,
+      "abs_acf_1_5": 0.0855184838080756,
+      "return_acf_1": 0.08530989849133623
+    },
+    "intervals": {
+      "realized_volatility": [
+        0.1559720506212443,
+        0.25348899726592805
+      ],
+      "excess_kurtosis": [
+        2.753041230790259,
+        20.377987988955976
+      ],
+      "abs_acf_1_5": [
+        0.18591401128796944,
+        0.4740219307365064
+      ],
+      "return_acf_1": [
+        -0.30118681227802235,
+        -0.00638871596166845
+      ]
+    },
+    "valid_counts": {
+      "realized_volatility": 500,
+      "excess_kurtosis": 500,
+      "abs_acf_1_5": 500,
+      "return_acf_1": 500
+    },
+    "undefined_counts": {
+      "realized_volatility": 0,
+      "excess_kurtosis": 0,
+      "abs_acf_1_5": 0,
+      "return_acf_1": 0
+    },
+    "repetitions": 500,
+    "block_length": 20,
+    "confidence": 0.95,
+    "seed": 6200001000100000
+  },
+  "gate": {
+    "passed": true,
+    "interpretation": "Engineering diagnostic only; not a PDF grading threshold or proof of market realism.",
+    "scope": "Independent train diagnostic with matched empirical sample length; not proof of model validity",
+    "primary_fact": "abs_acf_1_5",
+    "excess_kurtosis_role": "descriptive diagnostic and calibration target; cannot substitute for the primary fact",
+    "minimum_repetitions": 30,
+    "observed_repetitions": 30,
+    "volatility_relative_error": 0.15162439616743073,
+    "volatility_relative_error_tolerance": 0.25,
+    "volatility_passed": true,
+    "facts": {
+      "abs_acf_1_5": {
+        "observed": 0.4278558726177014,
+        "simulated_mean": 0.4058154641005079,
+        "empirical_block_bootstrap_interval": [
+          0.18591401128796944,
+          0.4740219307365064
+        ],
+        "simulated_mean_t_interval": [
+          0.3951430857314998,
+          0.416487842469516
+        ],
+        "simulated_per_run_95_percent_range": [
+          0.3544787048466956,
+          0.4496448173403605
+        ],
+        "positive_empirical_interval": true,
+        "positive_simulated_mean_interval": true,
+        "intervals_overlap": true,
+        "passed": true
+      },
+      "excess_kurtosis": {
+        "observed": 15.4619061534295,
+        "simulated_mean": -1.072000646343602,
+        "empirical_block_bootstrap_interval": [
+          2.753041230790259,
+          20.377987988955976
+        ],
+        "simulated_mean_t_interval": [
+          -1.0911637668252994,
+          -1.0528375258619047
+        ],
+        "simulated_per_run_95_percent_range": [
+          -1.1609043440724678,
+          -0.9771359902176061
+        ],
+        "positive_empirical_interval": true,
+        "positive_simulated_mean_interval": false,
+        "intervals_overlap": false,
+        "passed": false
+      }
+    },
+    "unresolved": []
+  },
+  "runs": [
+    {
+      "replication": 0,
+      "seed": 6200001000000000,
+      "status": "ok",
+      "realized_volatility": 0.16926686556130024,
+      "excess_kurtosis": -1.0559973886676297,
+      "abs_acf_1_5": 0.36408056048623066,
+      "return_acf_1": 0.83847379958438,
+      "hedge_turnover": 0.020715719887580652,
+      "hedge_turnover_total": 0.0345655098380716
+    },
+    {
+      "replication": 1,
+      "seed": 6200001000000001,
+      "status": "ok",
+      "realized_volatility": 0.16950192234137398,
+      "excess_kurtosis": -1.107822086229056,
+      "abs_acf_1_5": 0.4124282388710617,
+      "return_acf_1": 0.8472897660617602,
+      "hedge_turnover": 0.021945200524963644,
+      "hedge_turnover_total": 0.03696053508103613
+    },
+    {
+      "replication": 2,
+      "seed": 6200001000000002,
+      "status": "ok",
+      "realized_volatility": 0.17736431755123927,
+      "excess_kurtosis": -1.203689535487116,
+      "abs_acf_1_5": 0.4180990261943299,
+      "return_acf_1": 0.872299930495673,
+      "hedge_turnover": 0.02347799577862554,
+      "hedge_turnover_total": 0.04016864430361675
+    },
+    {
+      "replication": 3,
+      "seed": 6200001000000003,
+      "status": "ok",
+      "realized_volatility": 0.16765916742537532,
+      "excess_kurtosis": -1.031824639723818,
+      "abs_acf_1_5": 0.4162898868633057,
+      "return_acf_1": 0.8409914232096198,
+      "hedge_turnover": 0.025941821881768242,
+      "hedge_turnover_total": 0.043041266681199494
+    },
+    {
+      "replication": 4,
+      "seed": 6200001000000004,
+      "status": "ok",
+      "realized_volatility": 0.1643903196280332,
+      "excess_kurtosis": -1.0790856751649192,
+      "abs_acf_1_5": 0.3291647217970122,
+      "return_acf_1": 0.8243528087360801,
+      "hedge_turnover": 0.018685072978641443,
+      "hedge_turnover_total": 0.032159026978390015
+    },
+    {
+      "replication": 5,
+      "seed": 6200001000000005,
+      "status": "ok",
+      "realized_volatility": 0.17066797967273395,
+      "excess_kurtosis": -1.0298469253268856,
+      "abs_acf_1_5": 0.4128408451963902,
+      "return_acf_1": 0.8387768005992118,
+      "hedge_turnover": 0.02634233571836232,
+      "hedge_turnover_total": 0.043609152484916064
+    },
+    {
+      "replication": 6,
+      "seed": 6200001000000006,
+      "status": "ok",
+      "realized_volatility": 0.1705946158785158,
+      "excess_kurtosis": -1.0269511491338001,
+      "abs_acf_1_5": 0.41877419892203527,
+      "return_acf_1": 0.8501123087127551,
+      "hedge_turnover": 0.022156042026301618,
+      "hedge_turnover_total": 0.03758269805776769
+    },
+    {
+      "replication": 7,
+      "seed": 6200001000000007,
+      "status": "ok",
+      "realized_volatility": 0.17513537382316421,
+      "excess_kurtosis": -1.1446754783634634,
+      "abs_acf_1_5": 0.3787500441286714,
+      "return_acf_1": 0.8455939844326056,
+      "hedge_turnover": 0.021029318680792716,
+      "hedge_turnover_total": 0.03600067370844345
+    },
+    {
+      "replication": 8,
+      "seed": 6200001000000008,
+      "status": "ok",
+      "realized_volatility": 0.16507991325084467,
+      "excess_kurtosis": -1.0804070863732906,
+      "abs_acf_1_5": 0.4513402329650922,
+      "return_acf_1": 0.8556377889766128,
+      "hedge_turnover": 0.022876758146705048,
+      "hedge_turnover_total": 0.03870189694475598
+    },
+    {
+      "replication": 9,
+      "seed": 6200001000000009,
+      "status": "ok",
+      "realized_volatility": 0.17638810352080947,
+      "excess_kurtosis": -1.0875126519495548,
+      "abs_acf_1_5": 0.4048691615825185,
+      "return_acf_1": 0.854399255452207,
+      "hedge_turnover": 0.019545045877605183,
+      "hedge_turnover_total": 0.03361882685990115
+    },
+    {
+      "replication": 10,
+      "seed": 6200001000000010,
+      "status": "ok",
+      "realized_volatility": 0.1625948125971302,
+      "excess_kurtosis": -0.9468917349004764,
+      "abs_acf_1_5": 0.38969363190870676,
+      "return_acf_1": 0.8336910361915892,
+      "hedge_turnover": 0.02183402603639555,
+      "hedge_turnover_total": 0.03646516899772425
+    },
+    {
+      "replication": 11,
+      "seed": 6200001000000011,
+      "status": "ok",
+      "realized_volatility": 0.17219478855201018,
+      "excess_kurtosis": -1.0733946559518999,
+      "abs_acf_1_5": 0.4133848061543475,
+      "return_acf_1": 0.8376602522200866,
+      "hedge_turnover": 0.021652207388334465,
+      "hedge_turnover_total": 0.03597595031127876
+    },
+    {
+      "replication": 12,
+      "seed": 6200001000000012,
+      "status": "ok",
+      "realized_volatility": 0.16966220735735577,
+      "excess_kurtosis": -1.108820821991673,
+      "abs_acf_1_5": 0.446736500470316,
+      "return_acf_1": 0.8518766746033036,
+      "hedge_turnover": 0.021765005019873503,
+      "hedge_turnover_total": 0.03652607043876283
+    },
+    {
+      "replication": 13,
+      "seed": 6200001000000013,
+      "status": "ok",
+      "realized_volatility": 0.16852912377379897,
+      "excess_kurtosis": -1.0472625046309718,
+      "abs_acf_1_5": 0.3786216581373929,
+      "return_acf_1": 0.8400850054017461,
+      "hedge_turnover": 0.020906169538114788,
+      "hedge_turnover_total": 0.03546441519193614
+    },
+    {
+      "replication": 14,
+      "seed": 6200001000000014,
+      "status": "ok",
+      "realized_volatility": 0.17470061746484666,
+      "excess_kurtosis": -1.1239412683065502,
+      "abs_acf_1_5": 0.42123596224084847,
+      "return_acf_1": 0.8503216151429481,
+      "hedge_turnover": 0.02179922281589315,
+      "hedge_turnover_total": 0.036825345518463594
+    },
+    {
+      "replication": 15,
+      "seed": 6200001000000015,
+      "status": "ok",
+      "realized_volatility": 0.17022898330611466,
+      "excess_kurtosis": -1.0457557148499181,
+      "abs_acf_1_5": 0.38790028689974276,
+      "return_acf_1": 0.8425882392653582,
+      "hedge_turnover": 0.02378618367447539,
+      "hedge_turnover_total": 0.03999268408611365
+    },
+    {
+      "replication": 16,
+      "seed": 6200001000000016,
+      "status": "ok",
+      "realized_volatility": 0.17386124871237083,
+      "excess_kurtosis": -1.1291237931144946,
+      "abs_acf_1_5": 0.41798831385318475,
+      "return_acf_1": 0.8538080886149984,
+      "hedge_turnover": 0.02162178079083347,
+      "hedge_turnover_total": 0.03687862588021228
+    },
+    {
+      "replication": 17,
+      "seed": 6200001000000017,
+      "status": "ok",
+      "realized_volatility": 0.17012061420835428,
+      "excess_kurtosis": -1.0230486986292266,
+      "abs_acf_1_5": 0.4039620528895174,
+      "return_acf_1": 0.8289480268349176,
+      "hedge_turnover": 0.024155714755802176,
+      "hedge_turnover_total": 0.04048781269280082
+    },
+    {
+      "replication": 18,
+      "seed": 6200001000000018,
+      "status": "ok",
+      "realized_volatility": 0.17281534553223507,
+      "excess_kurtosis": -1.045812704536126,
+      "abs_acf_1_5": 0.41984096842230006,
+      "return_acf_1": 0.8502323994370109,
+      "hedge_turnover": 0.025660716681225753,
+      "hedge_turnover_total": 0.04366642845829323
+    },
+    {
+      "replication": 19,
+      "seed": 6200001000000019,
+      "status": "ok",
+      "realized_volatility": 0.17823369451258814,
+      "excess_kurtosis": -1.1241075850578577,
+      "abs_acf_1_5": 0.44900172865511745,
+      "return_acf_1": 0.8621092110922773,
+      "hedge_turnover": 0.019841882792831538,
+      "hedge_turnover_total": 0.03425782955217297
+    },
+    {
+      "replication": 20,
+      "seed": 6200001000000020,
+      "status": "ok",
+      "realized_volatility": 0.17482906246909596,
+      "excess_kurtosis": -1.0505367405701718,
+      "abs_acf_1_5": 0.4286575503979028,
+      "return_acf_1": 0.8564236700698568,
+      "hedge_turnover": 0.023738869364698646,
+      "hedge_turnover_total": 0.039844852790481014
+    },
+    {
+      "replication": 21,
+      "seed": 6200001000000021,
+      "status": "ok",
+      "realized_volatility": 0.1753243270522289,
+      "excess_kurtosis": -1.108340057993871,
+      "abs_acf_1_5": 0.3687295528675675,
+      "return_acf_1": 0.841720686669515,
+      "hedge_turnover": 0.022470876730810916,
+      "hedge_turnover_total": 0.038322713405117004
+    },
+    {
+      "replication": 22,
+      "seed": 6200001000000022,
+      "status": "ok",
+      "realized_volatility": 0.17258472922347057,
+      "excess_kurtosis": -1.1157180882649007,
+      "abs_acf_1_5": 0.4319884429047677,
+      "return_acf_1": 0.8580265087914478,
+      "hedge_turnover": 0.025616904281826128,
+      "hedge_turnover_total": 0.04298831636793634
+    },
+    {
+      "replication": 23,
+      "seed": 6200001000000023,
+      "status": "ok",
+      "realized_volatility": 0.17281208228396708,
+      "excess_kurtosis": -1.0374519767472725,
+      "abs_acf_1_5": 0.4396704974476968,
+      "return_acf_1": 0.8464186962581517,
+      "hedge_turnover": 0.021727999716253884,
+      "hedge_turnover_total": 0.036115463351313395
+    },
+    {
+      "replication": 24,
+      "seed": 6200001000000024,
+      "status": "ok",
+      "realized_volatility": 0.175881381643933,
+      "excess_kurtosis": -1.1122319575831112,
+      "abs_acf_1_5": 0.4005351137862638,
+      "return_acf_1": 0.844711787555429,
+      "hedge_turnover": 0.02179419988402728,
+      "hedge_turnover_total": 0.036619094504547756
+    },
+    {
+      "replication": 25,
+      "seed": 6200001000000025,
+      "status": "ok",
+      "realized_volatility": 0.16843074495841595,
+      "excess_kurtosis": -0.988607949131,
+      "abs_acf_1_5": 0.43808328125160384,
+      "return_acf_1": 0.8414874182208918,
+      "hedge_turnover": 0.0252450539290548,
+      "hedge_turnover_total": 0.04185634984478783
+    },
+    {
+      "replication": 26,
+      "seed": 6200001000000026,
+      "status": "ok",
+      "realized_volatility": 0.1724435800930135,
+      "excess_kurtosis": -1.0874303065681683,
+      "abs_acf_1_5": 0.37732783856242214,
+      "return_acf_1": 0.8407266762841118,
+      "hedge_turnover": 0.022642524793750916,
+      "hedge_turnover_total": 0.03772065135331035
+    },
+    {
+      "replication": 27,
+      "seed": 6200001000000027,
+      "status": "ok",
+      "realized_volatility": 0.1759359565607726,
+      "excess_kurtosis": -1.0604665234009454,
+      "abs_acf_1_5": 0.3841679044985452,
+      "return_acf_1": 0.8512527877039834,
+      "hedge_turnover": 0.024121700152062626,
+      "hedge_turnover_total": 0.04053654166423303
+    },
+    {
+      "replication": 28,
+      "seed": 6200001000000028,
+      "status": "ok",
+      "realized_volatility": 0.1702178415930593,
+      "excess_kurtosis": -1.0230631708184337,
+      "abs_acf_1_5": 0.397597868390054,
+      "return_acf_1": 0.8370665533925291,
+      "hedge_turnover": 0.024675359147368174,
+      "hedge_turnover_total": 0.041277167496105355
+    },
+    {
+      "replication": 29,
+      "seed": 6200001000000029,
+      "status": "ok",
+      "realized_volatility": 0.1732590204821071,
+      "excess_kurtosis": -1.060200520841457,
+      "abs_acf_1_5": 0.3727030462702902,
+      "return_acf_1": 0.8375135204069559,
+      "hedge_turnover": 0.021560314840275506,
+      "hedge_turnover_total": 0.03649345858964361
+    }
+  ],
+  "production_scale_valid": true,
+  "gate_does_not_automatically_establish_model_validity": true
+}

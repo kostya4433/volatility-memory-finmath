@@ -1,0 +1,2052 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-08T13:14:19.936629+00:00",
+  "status": "calibration_gate_unresolved",
+  "calibration_completed": true,
+  "success": false,
+  "scope": "train-only calibration, not confirmatory hypothesis analysis",
+  "base_config": {
+    "n_fundamental": 30,
+    "n_momentum": 30,
+    "n_noise": 20,
+    "n_hedgers": 20,
+    "steps": 2500,
+    "burn_in": 500,
+    "window": 20,
+    "exposure": 1.0,
+    "initial_price": 100.0,
+    "initial_cash": 100000.0,
+    "contract_size": 0.25,
+    "maturity_days": 63,
+    "hedge_every": 1,
+    "price_impact": 0.01,
+    "kappa": 0.03,
+    "beta": 0.006,
+    "noise_sigma": 0.009,
+    "momentum_alpha": 0.09523809523809523,
+    "momentum_scale": 0.012748447386674057,
+    "heterogeneity": 0.2,
+    "fundamental_drift": 0.00035184756445369913,
+    "risk_free_rate": 0.0,
+    "annualization": 252.0,
+    "sigma_floor": 0.0001,
+    "initial_sigma": 0.20237532832398505,
+    "max_abs_log_return": 20.0
+  },
+  "best_config": {
+    "n_fundamental": 30,
+    "n_momentum": 30,
+    "n_noise": 20,
+    "n_hedgers": 20,
+    "steps": 2500,
+    "burn_in": 500,
+    "window": 20,
+    "exposure": 1.0,
+    "initial_price": 100.0,
+    "initial_cash": 100000.0,
+    "contract_size": 0.25,
+    "maturity_days": 63,
+    "hedge_every": 1,
+    "price_impact": 0.01,
+    "kappa": 0.007021352871775652,
+    "beta": 0.014933870644582903,
+    "noise_sigma": 0.009842598808748463,
+    "momentum_alpha": 0.09523809523809523,
+    "momentum_scale": 0.012748447386674057,
+    "heterogeneity": 0.2,
+    "fundamental_drift": 0.00035184756445369913,
+    "risk_free_rate": 0.0,
+    "annualization": 252.0,
+    "sigma_floor": 0.0001,
+    "initial_sigma": 0.20237532832398505,
+    "max_abs_log_return": 20.0
+  },
+  "best_candidate_id": 11,
+  "best_objective": 20.469198243637795,
+  "target_sample_size": 1509,
+  "uncertainty_notes": [
+    "Empirical intervals resample the real training series in circular blocks, with its original sample length.",
+    "Simulated per-run ranges and mean intervals use finite independent finalist runs; they have Monte Carlo uncertainty.",
+    "If simulated post-burn lengths differ from the real series length, these diagnostic distributions are not directly sample-length matched.",
+    "A t interval for a mean across runs is distinct from a predictive range of individual-run moments."
+  ],
+  "target_moments": {
+    "realized_volatility": 0.20237532832398505,
+    "excess_kurtosis": 15.4619061534295,
+    "abs_acf_1_5": 0.4278558726177014,
+    "return_acf_1": -0.17972272309212806
+  },
+  "target_uncertainty": {
+    "method": "circular_moving_block_bootstrap",
+    "moments": {
+      "realized_volatility": 0.20237532832398505,
+      "excess_kurtosis": 15.4619061534295,
+      "abs_acf_1_5": 0.4278558726177014,
+      "return_acf_1": -0.17972272309212806
+    },
+    "standard_errors": {
+      "realized_volatility": 0.027504926290515343,
+      "excess_kurtosis": 6.0237406019364865,
+      "abs_acf_1_5": 0.0906821896203013,
+      "return_acf_1": 0.08649022442113527
+    },
+    "intervals": {
+      "realized_volatility": [
+        0.1586726865299085,
+        0.2588362065578072
+      ],
+      "excess_kurtosis": [
+        2.676382977172988,
+        20.73802765511079
+      ],
+      "abs_acf_1_5": [
+        0.17787663054362776,
+        0.47325956376018447
+      ],
+      "return_acf_1": [
+        -0.291868870316546,
+        -0.0022875984896233506
+      ]
+    },
+    "valid_counts": {
+      "realized_volatility": 200,
+      "excess_kurtosis": 200,
+      "abs_acf_1_5": 200,
+      "return_acf_1": 200
+    },
+    "undefined_counts": {
+      "realized_volatility": 0,
+      "excess_kurtosis": 0,
+      "abs_acf_1_5": 0,
+      "return_acf_1": 0
+    },
+    "repetitions": 200,
+    "block_length": 20,
+    "confidence": 0.95,
+    "seed": 61001
+  },
+  "objective": {
+    "definition": "sum_j ((mean_simulated_moment_j - train_moment_j) / scale_j)^2",
+    "moment_keys": [
+      "realized_volatility",
+      "excess_kurtosis",
+      "abs_acf_1_5"
+    ],
+    "diagnostic_only_keys": [
+      "return_acf_1"
+    ],
+    "scales": {
+      "realized_volatility": 0.027504926290515343,
+      "excess_kurtosis": 6.0237406019364865,
+      "abs_acf_1_5": 0.0906821896203013,
+      "return_acf_1": 0.08649022442113527
+    },
+    "scale_floors": {
+      "realized_volatility": 0.01,
+      "excess_kurtosis": 0.5,
+      "abs_acf_1_5": 0.02,
+      "return_acf_1": 0.02
+    },
+    "scale_method": "maximum of real-train circular-block bootstrap standard error and prespecified floor",
+    "failure_rule": "any invalid replication disqualifies the candidate; seeds are never replaced"
+  },
+  "parameter_bounds": {
+    "kappa": [
+      0.001,
+      0.15
+    ],
+    "beta": [
+      0.0,
+      0.02
+    ],
+    "noise_sigma": [
+      0.001,
+      0.03
+    ]
+  },
+  "base_point_included": true,
+  "search": {
+    "method": "bounded_random_search_then_fresh_seed_finalist_ranking",
+    "seed": 61001
+  },
+  "seed_sets": {
+    "screening": [
+      [
+        6000061001000000,
+        6000061001000001,
+        6000061001000002
+      ],
+      [
+        6000061001000003,
+        6000061001000004,
+        6000061001000005
+      ],
+      [
+        6000061001000006,
+        6000061001000007,
+        6000061001000008
+      ],
+      [
+        6000061001000009,
+        6000061001000010,
+        6000061001000011
+      ],
+      [
+        6000061001000012,
+        6000061001000013,
+        6000061001000014
+      ],
+      [
+        6000061001000015,
+        6000061001000016,
+        6000061001000017
+      ],
+      [
+        6000061001000018,
+        6000061001000019,
+        6000061001000020
+      ],
+      [
+        6000061001000021,
+        6000061001000022,
+        6000061001000023
+      ],
+      [
+        6000061001000024,
+        6000061001000025,
+        6000061001000026
+      ],
+      [
+        6000061001000027,
+        6000061001000028,
+        6000061001000029
+      ],
+      [
+        6000061001000030,
+        6000061001000031,
+        6000061001000032
+      ],
+      [
+        6000061001000033,
+        6000061001000034,
+        6000061001000035
+      ]
+    ],
+    "finalists": [
+      [
+        6000061001500000,
+        6000061001500001,
+        6000061001500002,
+        6000061001500003,
+        6000061001500004,
+        6000061001500005,
+        6000061001500006,
+        6000061001500007,
+        6000061001500008,
+        6000061001500009,
+        6000061001500010,
+        6000061001500011,
+        6000061001500012,
+        6000061001500013,
+        6000061001500014,
+        6000061001500015,
+        6000061001500016,
+        6000061001500017,
+        6000061001500018,
+        6000061001500019,
+        6000061001500020,
+        6000061001500021,
+        6000061001500022,
+        6000061001500023,
+        6000061001500024,
+        6000061001500025,
+        6000061001500026,
+        6000061001500027,
+        6000061001500028,
+        6000061001500029
+      ],
+      [
+        6000061001500030,
+        6000061001500031,
+        6000061001500032,
+        6000061001500033,
+        6000061001500034,
+        6000061001500035,
+        6000061001500036,
+        6000061001500037,
+        6000061001500038,
+        6000061001500039,
+        6000061001500040,
+        6000061001500041,
+        6000061001500042,
+        6000061001500043,
+        6000061001500044,
+        6000061001500045,
+        6000061001500046,
+        6000061001500047,
+        6000061001500048,
+        6000061001500049,
+        6000061001500050,
+        6000061001500051,
+        6000061001500052,
+        6000061001500053,
+        6000061001500054,
+        6000061001500055,
+        6000061001500056,
+        6000061001500057,
+        6000061001500058,
+        6000061001500059
+      ]
+    ],
+    "namespace": "reserved calibration seeds >= 6000000000000000; disjoint from protocol pilot/confirmatory seeds"
+  },
+  "screening": [
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.03,
+        "beta": 0.006,
+        "noise_sigma": 0.009,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 30.538333783130103,
+      "mean_metrics": {
+        "realized_volatility": 0.1550038291994515,
+        "excess_kurtosis": -0.006039687638643265,
+        "abs_acf_1_5": 0.012512717637232352,
+        "return_acf_1": 0.2924844246034046
+      },
+      "runs": [
+        {
+          "seed": 6000061001000000,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.15418277542322678,
+            "excess_kurtosis": 0.06421955794231105,
+            "abs_acf_1_5": 0.009386976523929284,
+            "return_acf_1": 0.28513274311461234
+          }
+        },
+        {
+          "seed": 6000061001000001,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.15580686149895404,
+            "excess_kurtosis": 0.05185483968079074,
+            "abs_acf_1_5": 0.02193968771224427,
+            "return_acf_1": 0.2957204617704732
+          }
+        },
+        {
+          "seed": 6000061001000002,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.15502185067617363,
+            "excess_kurtosis": -0.13419346053903158,
+            "abs_acf_1_5": 0.006211488675523498,
+            "return_acf_1": 0.29660006892512836
+          }
+        }
+      ],
+      "candidate_id": 0,
+      "parameters": {
+        "kappa": 0.03,
+        "beta": 0.006,
+        "noise_sigma": 0.009
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.0024946091300978223,
+        "beta": 0.0005954496690601641,
+        "noise_sigma": 0.009806756132564107,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 31.74436363441243,
+      "mean_metrics": {
+        "realized_volatility": 0.15902472443336976,
+        "excess_kurtosis": 0.03415632260527168,
+        "abs_acf_1_5": -0.004202017533525511,
+        "return_acf_1": 0.19364401627624198
+      },
+      "runs": [
+        {
+          "seed": 6000061001000003,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.16149332743364922,
+            "excess_kurtosis": 0.11960552161791194,
+            "abs_acf_1_5": -0.006939504054899506,
+            "return_acf_1": 0.1879140878280888
+          }
+        },
+        {
+          "seed": 6000061001000004,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.15955278924270458,
+            "excess_kurtosis": 0.06768906020249021,
+            "abs_acf_1_5": 0.0036303863530116076,
+            "return_acf_1": 0.19680387241147645
+          }
+        },
+        {
+          "seed": 6000061001000005,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.15602805662375543,
+            "excess_kurtosis": -0.0848256140045871,
+            "abs_acf_1_5": -0.009296934898688634,
+            "return_acf_1": 0.19621408858916067
+          }
+        }
+      ],
+      "candidate_id": 1,
+      "parameters": {
+        "kappa": 0.0024946091300978223,
+        "beta": 0.0005954496690601641,
+        "noise_sigma": 0.009806756132564107
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.019185241846698516,
+        "beta": 0.0083431067897559,
+        "noise_sigma": 0.0012136322434229392,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 40.69823174261801,
+      "mean_metrics": {
+        "realized_volatility": 0.042124305227288404,
+        "excess_kurtosis": 0.39486258596534896,
+        "abs_acf_1_5": 0.36396081403812114,
+        "return_acf_1": 0.7881053539802605
+      },
+      "runs": [
+        {
+          "seed": 6000061001000006,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.04221629453523664,
+            "excess_kurtosis": 0.31951220947715564,
+            "abs_acf_1_5": 0.3751878448452322,
+            "return_acf_1": 0.7859139943597924
+          }
+        },
+        {
+          "seed": 6000061001000007,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.04232886947460003,
+            "excess_kurtosis": 0.25851392936917206,
+            "abs_acf_1_5": 0.36444215697350474,
+            "return_acf_1": 0.7902279306936019
+          }
+        },
+        {
+          "seed": 6000061001000008,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.041827751672028554,
+            "excess_kurtosis": 0.6065616190497192,
+            "abs_acf_1_5": 0.35225244029562647,
+            "return_acf_1": 0.7881741368873874
+          }
+        }
+      ],
+      "candidate_id": 2,
+      "parameters": {
+        "kappa": 0.019185241846698516,
+        "beta": 0.0083431067897559,
+        "noise_sigma": 0.0012136322434229392
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.030672818072260345,
+        "beta": 0.01495645548327534,
+        "noise_sigma": 0.00309645499742016,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 23.799747000228802,
+      "mean_metrics": {
+        "realized_volatility": 0.09282294523143526,
+        "excess_kurtosis": -0.6182627906645397,
+        "abs_acf_1_5": 0.3462754073242798,
+        "return_acf_1": 0.7651081433746109
+      },
+      "runs": [
+        {
+          "seed": 6000061001000009,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09576771018877096,
+            "excess_kurtosis": -0.7074122593059515,
+            "abs_acf_1_5": 0.3533879938401389,
+            "return_acf_1": 0.7756724581596153
+          }
+        },
+        {
+          "seed": 6000061001000010,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.08782666111411301,
+            "excess_kurtosis": -0.4396460535055393,
+            "abs_acf_1_5": 0.3276644343970264,
+            "return_acf_1": 0.740102480698718
+          }
+        },
+        {
+          "seed": 6000061001000011,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0948744643914218,
+            "excess_kurtosis": -0.7077300591821283,
+            "abs_acf_1_5": 0.3577737937356743,
+            "return_acf_1": 0.7795494912654993
+          }
+        }
+      ],
+      "candidate_id": 3,
+      "parameters": {
+        "kappa": 0.030672818072260345,
+        "beta": 0.01495645548327534,
+        "noise_sigma": 0.00309645499742016
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.05594978607156857,
+        "beta": 0.012424368365433005,
+        "noise_sigma": 0.01651919988872647,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 34.3298017844473,
+      "mean_metrics": {
+        "realized_volatility": 0.2759041749495328,
+        "excess_kurtosis": 0.03901922801877866,
+        "abs_acf_1_5": 0.015996088665090943,
+        "return_acf_1": 0.21865351438753597
+      },
+      "runs": [
+        {
+          "seed": 6000061001000012,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.2800642413652094,
+            "excess_kurtosis": -0.020064056729396818,
+            "abs_acf_1_5": 0.0073331466214285514,
+            "return_acf_1": 0.20583656592801153
+          }
+        },
+        {
+          "seed": 6000061001000013,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.27237865391621846,
+            "excess_kurtosis": -0.10903619399068232,
+            "abs_acf_1_5": 0.020982963776313694,
+            "return_acf_1": 0.18690103491598395
+          }
+        },
+        {
+          "seed": 6000061001000014,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.27526962956717055,
+            "excess_kurtosis": 0.24615793477641512,
+            "abs_acf_1_5": 0.019672155597530584,
+            "return_acf_1": 0.2632229423186125
+          }
+        }
+      ],
+      "candidate_id": 4,
+      "parameters": {
+        "kappa": 0.05594978607156857,
+        "beta": 0.012424368365433005,
+        "noise_sigma": 0.01651919988872647
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.002541763943787026,
+        "beta": 0.010737321247200863,
+        "noise_sigma": 0.010963733072447345,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 26.88246610535562,
+      "mean_metrics": {
+        "realized_volatility": 0.19058991459047966,
+        "excess_kurtosis": 0.005245716167838014,
+        "abs_acf_1_5": 0.02115124075320754,
+        "return_acf_1": 0.26716992695197805
+      },
+      "runs": [
+        {
+          "seed": 6000061001000015,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.1875597665567346,
+            "excess_kurtosis": -0.029161011198646225,
+            "abs_acf_1_5": 0.03020317943273245,
+            "return_acf_1": 0.26090572278801927
+          }
+        },
+        {
+          "seed": 6000061001000016,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19525647699584497,
+            "excess_kurtosis": 0.11967166587178735,
+            "abs_acf_1_5": 0.011814425408400197,
+            "return_acf_1": 0.28782144207006227
+          }
+        },
+        {
+          "seed": 6000061001000017,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.18895350021885934,
+            "excess_kurtosis": -0.07477350616962708,
+            "abs_acf_1_5": 0.021436117418489973,
+            "return_acf_1": 0.2527826159978526
+          }
+        }
+      ],
+      "candidate_id": 5,
+      "parameters": {
+        "kappa": 0.002541763943787026,
+        "beta": 0.010737321247200863,
+        "noise_sigma": 0.010963733072447345
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.0016127354724379673,
+        "beta": 0.008769810410329851,
+        "noise_sigma": 0.003626299471405322,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 44.06731525439678,
+      "mean_metrics": {
+        "realized_volatility": 0.06939386665741969,
+        "excess_kurtosis": 0.12019547672244506,
+        "abs_acf_1_5": 0.08607629231015661,
+        "return_acf_1": 0.4598655972682469
+      },
+      "runs": [
+        {
+          "seed": 6000061001000018,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.06763359905356593,
+            "excess_kurtosis": 0.10397172431068125,
+            "abs_acf_1_5": 0.07397263454596352,
+            "return_acf_1": 0.42984915513970623
+          }
+        },
+        {
+          "seed": 6000061001000019,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.07171903533363452,
+            "excess_kurtosis": 0.1977033258087899,
+            "abs_acf_1_5": 0.10831625676188483,
+            "return_acf_1": 0.48677229122798255
+          }
+        },
+        {
+          "seed": 6000061001000020,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0688289655850586,
+            "excess_kurtosis": 0.058911380047864004,
+            "abs_acf_1_5": 0.07593998562262141,
+            "return_acf_1": 0.4629753454370521
+          }
+        }
+      ],
+      "candidate_id": 6,
+      "parameters": {
+        "kappa": 0.0016127354724379673,
+        "beta": 0.008769810410329851,
+        "noise_sigma": 0.003626299471405322
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.006631622792114576,
+        "beta": 0.0041909600172849995,
+        "noise_sigma": 0.00679765111821523,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 36.220601822539436,
+      "mean_metrics": {
+        "realized_volatility": 0.1164678312007405,
+        "excess_kurtosis": -0.0548185768247218,
+        "abs_acf_1_5": 0.02404122416224941,
+        "return_acf_1": 0.32299158113140175
+      },
+      "runs": [
+        {
+          "seed": 6000061001000021,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.11503148635203923,
+            "excess_kurtosis": -0.015236932400642278,
+            "abs_acf_1_5": 0.036595776201844774,
+            "return_acf_1": 0.313803965602839
+          }
+        },
+        {
+          "seed": 6000061001000022,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.1171675438172606,
+            "excess_kurtosis": -0.11387722647062803,
+            "abs_acf_1_5": 0.019950709692430207,
+            "return_acf_1": 0.34102944812668023
+          }
+        },
+        {
+          "seed": 6000061001000023,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.11720446343292168,
+            "excess_kurtosis": -0.03534157160289508,
+            "abs_acf_1_5": 0.01557718659247324,
+            "return_acf_1": 0.31414132966468605
+          }
+        }
+      ],
+      "candidate_id": 7,
+      "parameters": {
+        "kappa": 0.006631622792114576,
+        "beta": 0.0041909600172849995,
+        "noise_sigma": 0.00679765111821523
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.018051109899601278,
+        "beta": 0.013485565392262162,
+        "noise_sigma": 0.017831929500026763,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 40.260618247776286,
+      "mean_metrics": {
+        "realized_volatility": 0.3043188667000807,
+        "excess_kurtosis": 0.0982591709316097,
+        "abs_acf_1_5": 0.022127507012661123,
+        "return_acf_1": 0.2530062331772685
+      },
+      "runs": [
+        {
+          "seed": 6000061001000024,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.301270534510281,
+            "excess_kurtosis": -0.011498121807130612,
+            "abs_acf_1_5": 0.033466584593523196,
+            "return_acf_1": 0.20955075311568946
+          }
+        },
+        {
+          "seed": 6000061001000025,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.3077607944683242,
+            "excess_kurtosis": 0.013174670179911807,
+            "abs_acf_1_5": 0.01062841608810019,
+            "return_acf_1": 0.29660135642381974
+          }
+        },
+        {
+          "seed": 6000061001000026,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.30392527112163675,
+            "excess_kurtosis": 0.2931009644220479,
+            "abs_acf_1_5": 0.02228752035635998,
+            "return_acf_1": 0.2528665899922964
+          }
+        }
+      ],
+      "candidate_id": 8,
+      "parameters": {
+        "kappa": 0.018051109899601278,
+        "beta": 0.013485565392262162,
+        "noise_sigma": 0.017831929500026763
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.0011130000748771887,
+        "beta": 0.013063460377955001,
+        "noise_sigma": 0.001187000515911744,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 34.44714303635,
+      "mean_metrics": {
+        "realized_volatility": 0.06938230028275742,
+        "excess_kurtosis": -1.2143887968577025,
+        "abs_acf_1_5": 0.5951482417989165,
+        "return_acf_1": 0.9111296859934935
+      },
+      "runs": [
+        {
+          "seed": 6000061001000027,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.06846623281282535,
+            "excess_kurtosis": -1.2109095743687333,
+            "abs_acf_1_5": 0.5976301713737469,
+            "return_acf_1": 0.911880306188013
+          }
+        },
+        {
+          "seed": 6000061001000028,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.07079336701013611,
+            "excess_kurtosis": -1.2019854313939626,
+            "abs_acf_1_5": 0.617308819815779,
+            "return_acf_1": 0.9126814832596812
+          }
+        },
+        {
+          "seed": 6000061001000029,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.06888730102531081,
+            "excess_kurtosis": -1.2302713848104117,
+            "abs_acf_1_5": 0.5705057342072235,
+            "return_acf_1": 0.9088272685327867
+          }
+        }
+      ],
+      "candidate_id": 9,
+      "parameters": {
+        "kappa": 0.0011130000748771887,
+        "beta": 0.013063460377955001,
+        "noise_sigma": 0.001187000515911744
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.030015497148197078,
+        "beta": 0.014973389661698476,
+        "noise_sigma": 0.0022192496843923206,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 25.58026190648272,
+      "mean_metrics": {
+        "realized_volatility": 0.085435199407057,
+        "excess_kurtosis": -0.8118718920927499,
+        "abs_acf_1_5": 0.46895637234796816,
+        "return_acf_1": 0.8435156018203278
+      },
+      "runs": [
+        {
+          "seed": 6000061001000030,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.08586623652568362,
+            "excess_kurtosis": -0.8099459421547435,
+            "abs_acf_1_5": 0.4509950831966183,
+            "return_acf_1": 0.8425671201773616
+          }
+        },
+        {
+          "seed": 6000061001000031,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.08654658427136798,
+            "excess_kurtosis": -0.8142931827955002,
+            "abs_acf_1_5": 0.4879274601868273,
+            "return_acf_1": 0.8472591369144742
+          }
+        },
+        {
+          "seed": 6000061001000032,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0838927774241194,
+            "excess_kurtosis": -0.811376551328006,
+            "abs_acf_1_5": 0.46794657366045883,
+            "return_acf_1": 0.8407205483691477
+          }
+        }
+      ],
+      "candidate_id": 10,
+      "parameters": {
+        "kappa": 0.030015497148197078,
+        "beta": 0.014973389661698476,
+        "noise_sigma": 0.0022192496843923206
+      },
+      "stage": "calibration_screening_only"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.007021352871775652,
+        "beta": 0.014933870644582903,
+        "noise_sigma": 0.009842598808748463,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 3,
+      "valid_repetitions": 3,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 20.10470846907017,
+      "mean_metrics": {
+        "realized_volatility": 0.20176945991803408,
+        "excess_kurtosis": -0.21355881991971812,
+        "abs_acf_1_5": 0.09674345122978815,
+        "return_acf_1": 0.47351477535181036
+      },
+      "runs": [
+        {
+          "seed": 6000061001000033,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19681111511604074,
+            "excess_kurtosis": -0.26269068113690963,
+            "abs_acf_1_5": 0.09307706804002461,
+            "return_acf_1": 0.47239457746083524
+          }
+        },
+        {
+          "seed": 6000061001000034,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20658274632157234,
+            "excess_kurtosis": -0.13165114682476453,
+            "abs_acf_1_5": 0.09913922911612921,
+            "return_acf_1": 0.4811581313260594
+          }
+        },
+        {
+          "seed": 6000061001000035,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20191451831648913,
+            "excess_kurtosis": -0.24633463179748016,
+            "abs_acf_1_5": 0.09801405653321063,
+            "return_acf_1": 0.4669916172685365
+          }
+        }
+      ],
+      "candidate_id": 11,
+      "parameters": {
+        "kappa": 0.007021352871775652,
+        "beta": 0.014933870644582903,
+        "noise_sigma": 0.009842598808748463
+      },
+      "stage": "calibration_screening_only"
+    }
+  ],
+  "finalists": [
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.007021352871775652,
+        "beta": 0.014933870644582903,
+        "noise_sigma": 0.009842598808748463,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 30,
+      "valid_repetitions": 30,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 20.469198243637795,
+      "mean_metrics": {
+        "realized_volatility": 0.20019054381801873,
+        "excess_kurtosis": -0.18322651106012883,
+        "abs_acf_1_5": 0.09199855720136446,
+        "return_acf_1": 0.4739555489526206
+      },
+      "runs": [
+        {
+          "seed": 6000061001500000,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.1994146872114579,
+            "excess_kurtosis": -0.08950150591490136,
+            "abs_acf_1_5": 0.08356514133573434,
+            "return_acf_1": 0.477799282905863
+          }
+        },
+        {
+          "seed": 6000061001500001,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19716243881106857,
+            "excess_kurtosis": -0.13012424875829787,
+            "abs_acf_1_5": 0.08581404001091794,
+            "return_acf_1": 0.4812451948993524
+          }
+        },
+        {
+          "seed": 6000061001500002,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19497191150300228,
+            "excess_kurtosis": -0.144140348984497,
+            "abs_acf_1_5": 0.08975402430258929,
+            "return_acf_1": 0.4676408954936442
+          }
+        },
+        {
+          "seed": 6000061001500003,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20973653831604508,
+            "excess_kurtosis": -0.3078508714071866,
+            "abs_acf_1_5": 0.10804719820234773,
+            "return_acf_1": 0.5056962747593128
+          }
+        },
+        {
+          "seed": 6000061001500004,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20300769257350296,
+            "excess_kurtosis": -0.20023819624173544,
+            "abs_acf_1_5": 0.09456169654788922,
+            "return_acf_1": 0.4824185125936019
+          }
+        },
+        {
+          "seed": 6000061001500005,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.2095901480818658,
+            "excess_kurtosis": -0.18139305750937806,
+            "abs_acf_1_5": 0.091290046619933,
+            "return_acf_1": 0.5121107695025583
+          }
+        },
+        {
+          "seed": 6000061001500006,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.18941839169762395,
+            "excess_kurtosis": -0.18584786803095277,
+            "abs_acf_1_5": 0.06549987791234449,
+            "return_acf_1": 0.40259994385527315
+          }
+        },
+        {
+          "seed": 6000061001500007,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20035147126700784,
+            "excess_kurtosis": -0.25412417017534317,
+            "abs_acf_1_5": 0.09270813825217913,
+            "return_acf_1": 0.5004848772084318
+          }
+        },
+        {
+          "seed": 6000061001500008,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.2028535792709183,
+            "excess_kurtosis": -0.11491122930212416,
+            "abs_acf_1_5": 0.08506590306004752,
+            "return_acf_1": 0.4729783061370513
+          }
+        },
+        {
+          "seed": 6000061001500009,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19792355092174405,
+            "excess_kurtosis": -0.21118724829705426,
+            "abs_acf_1_5": 0.080144777642667,
+            "return_acf_1": 0.44761694022796356
+          }
+        },
+        {
+          "seed": 6000061001500010,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20627794427830023,
+            "excess_kurtosis": -0.09367046136667856,
+            "abs_acf_1_5": 0.09178845818018991,
+            "return_acf_1": 0.5034185135474275
+          }
+        },
+        {
+          "seed": 6000061001500011,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19485562993766709,
+            "excess_kurtosis": -0.06118096951360075,
+            "abs_acf_1_5": 0.10300358787412374,
+            "return_acf_1": 0.48940024911248653
+          }
+        },
+        {
+          "seed": 6000061001500012,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20637804936902365,
+            "excess_kurtosis": -0.1823733912641763,
+            "abs_acf_1_5": 0.09924740392300113,
+            "return_acf_1": 0.47865974084235874
+          }
+        },
+        {
+          "seed": 6000061001500013,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.1948420774405852,
+            "excess_kurtosis": -0.1252633406872956,
+            "abs_acf_1_5": 0.08507493124307261,
+            "return_acf_1": 0.4383866020911043
+          }
+        },
+        {
+          "seed": 6000061001500014,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19839052071408608,
+            "excess_kurtosis": 0.0052032133098660616,
+            "abs_acf_1_5": 0.08506878295670281,
+            "return_acf_1": 0.46169427542244384
+          }
+        },
+        {
+          "seed": 6000061001500015,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19922164693645514,
+            "excess_kurtosis": -0.4366428984949531,
+            "abs_acf_1_5": 0.08178158007384714,
+            "return_acf_1": 0.4721994381212224
+          }
+        },
+        {
+          "seed": 6000061001500016,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20742623113400366,
+            "excess_kurtosis": -0.11185718151081536,
+            "abs_acf_1_5": 0.11318387788958928,
+            "return_acf_1": 0.4784503130960946
+          }
+        },
+        {
+          "seed": 6000061001500017,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19794228996685598,
+            "excess_kurtosis": -0.15914483150233938,
+            "abs_acf_1_5": 0.07957558605127225,
+            "return_acf_1": 0.46628888488774367
+          }
+        },
+        {
+          "seed": 6000061001500018,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20384563919779558,
+            "excess_kurtosis": -0.23314538848937438,
+            "abs_acf_1_5": 0.12011151342067872,
+            "return_acf_1": 0.5124828748843575
+          }
+        },
+        {
+          "seed": 6000061001500019,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20076171011593488,
+            "excess_kurtosis": -0.3451253919210755,
+            "abs_acf_1_5": 0.11532652922526224,
+            "return_acf_1": 0.49379725125154206
+          }
+        },
+        {
+          "seed": 6000061001500020,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19024904820388458,
+            "excess_kurtosis": -0.21172489499388725,
+            "abs_acf_1_5": 0.08169242895515814,
+            "return_acf_1": 0.4635540562065355
+          }
+        },
+        {
+          "seed": 6000061001500021,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19715876459645656,
+            "excess_kurtosis": -0.049737846431921806,
+            "abs_acf_1_5": 0.05590220535004076,
+            "return_acf_1": 0.4244747630245992
+          }
+        },
+        {
+          "seed": 6000061001500022,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.2038109244396566,
+            "excess_kurtosis": -0.23880207149316224,
+            "abs_acf_1_5": 0.08908493048702393,
+            "return_acf_1": 0.4980928333919126
+          }
+        },
+        {
+          "seed": 6000061001500023,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19697036497455586,
+            "excess_kurtosis": -0.14839584289729135,
+            "abs_acf_1_5": 0.11332372106820716,
+            "return_acf_1": 0.4739137755353098
+          }
+        },
+        {
+          "seed": 6000061001500024,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.1879706547454911,
+            "excess_kurtosis": -0.04568796316274559,
+            "abs_acf_1_5": 0.10763191221396504,
+            "return_acf_1": 0.43045745683409775
+          }
+        },
+        {
+          "seed": 6000061001500025,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20098796116605536,
+            "excess_kurtosis": -0.25789798809410014,
+            "abs_acf_1_5": 0.08631200759092025,
+            "return_acf_1": 0.4803240285223893
+          }
+        },
+        {
+          "seed": 6000061001500026,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20605025816566816,
+            "excess_kurtosis": -0.2066003473493736,
+            "abs_acf_1_5": 0.09947743355384113,
+            "return_acf_1": 0.4862346532766887
+          }
+        },
+        {
+          "seed": 6000061001500027,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20442774323343765,
+            "excess_kurtosis": -0.19938347855298177,
+            "abs_acf_1_5": 0.0759012688812624,
+            "return_acf_1": 0.4714457528790405
+          }
+        },
+        {
+          "seed": 6000061001500028,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.20626236599781422,
+            "excess_kurtosis": -0.35338199707210816,
+            "abs_acf_1_5": 0.10508454264814797,
+            "return_acf_1": 0.4609432365899906
+          }
+        },
+        {
+          "seed": 6000061001500029,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.19745608027259837,
+            "excess_kurtosis": -0.22266351569437948,
+            "abs_acf_1_5": 0.09493317056797745,
+            "return_acf_1": 0.4838567714782196
+          }
+        }
+      ],
+      "candidate_id": 11,
+      "parameters": {
+        "kappa": 0.007021352871775652,
+        "beta": 0.014933870644582903,
+        "noise_sigma": 0.009842598808748463
+      },
+      "stage": "calibration_finalist_fresh_seeds"
+    },
+    {
+      "config": {
+        "n_fundamental": 30,
+        "n_momentum": 30,
+        "n_noise": 20,
+        "n_hedgers": 20,
+        "steps": 2500,
+        "burn_in": 500,
+        "window": 20,
+        "exposure": 1.0,
+        "initial_price": 100.0,
+        "initial_cash": 100000.0,
+        "contract_size": 0.25,
+        "maturity_days": 63,
+        "hedge_every": 1,
+        "price_impact": 0.01,
+        "kappa": 0.030672818072260345,
+        "beta": 0.01495645548327534,
+        "noise_sigma": 0.00309645499742016,
+        "momentum_alpha": 0.09523809523809523,
+        "momentum_scale": 0.012748447386674057,
+        "heterogeneity": 0.2,
+        "fundamental_drift": 0.00035184756445369913,
+        "risk_free_rate": 0.0,
+        "annualization": 252.0,
+        "sigma_floor": 0.0001,
+        "initial_sigma": 0.20237532832398505,
+        "max_abs_log_return": 20.0
+      },
+      "repetitions": 30,
+      "valid_repetitions": 30,
+      "invalid_repetitions": 0,
+      "invalid_fraction": 0.0,
+      "eligible_for_selection": true,
+      "objective": 23.954613863845243,
+      "mean_metrics": {
+        "realized_volatility": 0.0926978556043975,
+        "excess_kurtosis": -0.5460934431402426,
+        "abs_acf_1_5": 0.3375474366507208,
+        "return_acf_1": 0.7603863100128654
+      },
+      "runs": [
+        {
+          "seed": 6000061001500030,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.08861236571599286,
+            "excess_kurtosis": -0.5388144496411522,
+            "abs_acf_1_5": 0.2991893307056472,
+            "return_acf_1": 0.7452187283688886
+          }
+        },
+        {
+          "seed": 6000061001500031,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09625692005968531,
+            "excess_kurtosis": -0.5513505889235542,
+            "abs_acf_1_5": 0.3875906172522177,
+            "return_acf_1": 0.7803151705247662
+          }
+        },
+        {
+          "seed": 6000061001500032,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09382847595712025,
+            "excess_kurtosis": -0.5598690955328283,
+            "abs_acf_1_5": 0.3209621016797285,
+            "return_acf_1": 0.76059006991499
+          }
+        },
+        {
+          "seed": 6000061001500033,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09230455709568126,
+            "excess_kurtosis": -0.5068086265429712,
+            "abs_acf_1_5": 0.3362265660176776,
+            "return_acf_1": 0.7627189990664982
+          }
+        },
+        {
+          "seed": 6000061001500034,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0942281026740638,
+            "excess_kurtosis": -0.5339166453221802,
+            "abs_acf_1_5": 0.3208824120175239,
+            "return_acf_1": 0.7660372835211555
+          }
+        },
+        {
+          "seed": 6000061001500035,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0923911794875057,
+            "excess_kurtosis": -0.4791446698728814,
+            "abs_acf_1_5": 0.293615022774144,
+            "return_acf_1": 0.7376572750637265
+          }
+        },
+        {
+          "seed": 6000061001500036,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0936826142994129,
+            "excess_kurtosis": -0.49189932024308014,
+            "abs_acf_1_5": 0.34452824779420427,
+            "return_acf_1": 0.7683895230492735
+          }
+        },
+        {
+          "seed": 6000061001500037,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.08554369153042791,
+            "excess_kurtosis": -0.403206819295034,
+            "abs_acf_1_5": 0.30603877740653146,
+            "return_acf_1": 0.7225483868240657
+          }
+        },
+        {
+          "seed": 6000061001500038,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09081979684613442,
+            "excess_kurtosis": -0.6263661637829845,
+            "abs_acf_1_5": 0.31128852386690625,
+            "return_acf_1": 0.7495620667048509
+          }
+        },
+        {
+          "seed": 6000061001500039,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09112752388933078,
+            "excess_kurtosis": -0.6074299045797722,
+            "abs_acf_1_5": 0.34055141875948497,
+            "return_acf_1": 0.7693806341550805
+          }
+        },
+        {
+          "seed": 6000061001500040,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09196488214536575,
+            "excess_kurtosis": -0.488231262453493,
+            "abs_acf_1_5": 0.3567806418577545,
+            "return_acf_1": 0.7743206146621701
+          }
+        },
+        {
+          "seed": 6000061001500041,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09255439384125469,
+            "excess_kurtosis": -0.4435340270394672,
+            "abs_acf_1_5": 0.31489041578407684,
+            "return_acf_1": 0.7471044600334129
+          }
+        },
+        {
+          "seed": 6000061001500042,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.08773486807932006,
+            "excess_kurtosis": -0.43386430524477504,
+            "abs_acf_1_5": 0.3032682729049443,
+            "return_acf_1": 0.731879954667331
+          }
+        },
+        {
+          "seed": 6000061001500043,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09571736471219058,
+            "excess_kurtosis": -0.5994436654007895,
+            "abs_acf_1_5": 0.3845755658021401,
+            "return_acf_1": 0.7855561629046991
+          }
+        },
+        {
+          "seed": 6000061001500044,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09842516217840601,
+            "excess_kurtosis": -0.6827953114492189,
+            "abs_acf_1_5": 0.3873651175924505,
+            "return_acf_1": 0.795145575276533
+          }
+        },
+        {
+          "seed": 6000061001500045,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09522298634338003,
+            "excess_kurtosis": -0.5082009815877861,
+            "abs_acf_1_5": 0.3621396365440774,
+            "return_acf_1": 0.7710276868962725
+          }
+        },
+        {
+          "seed": 6000061001500046,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09201044059108285,
+            "excess_kurtosis": -0.5462417872006835,
+            "abs_acf_1_5": 0.3430501044744361,
+            "return_acf_1": 0.7533928015736301
+          }
+        },
+        {
+          "seed": 6000061001500047,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0992020938283487,
+            "excess_kurtosis": -0.6465274654374973,
+            "abs_acf_1_5": 0.3489603943259662,
+            "return_acf_1": 0.7895367190315495
+          }
+        },
+        {
+          "seed": 6000061001500048,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.08838042114983155,
+            "excess_kurtosis": -0.5585948803359555,
+            "abs_acf_1_5": 0.3583947804087798,
+            "return_acf_1": 0.7588607750729202
+          }
+        },
+        {
+          "seed": 6000061001500049,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09390290271687803,
+            "excess_kurtosis": -0.5600990135239776,
+            "abs_acf_1_5": 0.3414364502158648,
+            "return_acf_1": 0.7662412621156034
+          }
+        },
+        {
+          "seed": 6000061001500050,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09229310237794906,
+            "excess_kurtosis": -0.5351320126500649,
+            "abs_acf_1_5": 0.334946266636816,
+            "return_acf_1": 0.7601030190595509
+          }
+        },
+        {
+          "seed": 6000061001500051,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09531867729293758,
+            "excess_kurtosis": -0.6027975561867907,
+            "abs_acf_1_5": 0.31812998570162215,
+            "return_acf_1": 0.7671075961498035
+          }
+        },
+        {
+          "seed": 6000061001500052,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.08771312949853292,
+            "excess_kurtosis": -0.5736220560146834,
+            "abs_acf_1_5": 0.31974742583285576,
+            "return_acf_1": 0.7308295780637956
+          }
+        },
+        {
+          "seed": 6000061001500053,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0988204937392272,
+            "excess_kurtosis": -0.691654841072491,
+            "abs_acf_1_5": 0.36695802854601584,
+            "return_acf_1": 0.7847656208685413
+          }
+        },
+        {
+          "seed": 6000061001500054,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09155480652085711,
+            "excess_kurtosis": -0.5263309184807814,
+            "abs_acf_1_5": 0.3166367808026846,
+            "return_acf_1": 0.743606385238256
+          }
+        },
+        {
+          "seed": 6000061001500055,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0916479676442899,
+            "excess_kurtosis": -0.4945059009528987,
+            "abs_acf_1_5": 0.33407119758089865,
+            "return_acf_1": 0.760988806063617
+          }
+        },
+        {
+          "seed": 6000061001500056,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09410464913698893,
+            "excess_kurtosis": -0.577511150289733,
+            "abs_acf_1_5": 0.3583691194064859,
+            "return_acf_1": 0.7703883064616568
+          }
+        },
+        {
+          "seed": 6000061001500057,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09405293653249808,
+            "excess_kurtosis": -0.6101768701708843,
+            "abs_acf_1_5": 0.34677087386773103,
+            "return_acf_1": 0.7573754780280932
+          }
+        },
+        {
+          "seed": 6000061001500058,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.0903808976298605,
+            "excess_kurtosis": -0.5071285121248041,
+            "abs_acf_1_5": 0.32664559784211755,
+            "return_acf_1": 0.7475494690646322
+          }
+        },
+        {
+          "seed": 6000061001500059,
+          "valid": true,
+          "metrics": {
+            "realized_volatility": 0.09113826461737033,
+            "excess_kurtosis": -0.4976044928540646,
+            "abs_acf_1_5": 0.34241342511983974,
+            "return_acf_1": 0.7533908919605952
+          }
+        }
+      ],
+      "candidate_id": 3,
+      "parameters": {
+        "kappa": 0.030672818072260345,
+        "beta": 0.01495645548327534,
+        "noise_sigma": 0.00309645499742016
+      },
+      "stage": "calibration_finalist_fresh_seeds"
+    }
+  ],
+  "invalid_candidate_fraction_screening": 0.0,
+  "invalid_candidate_fraction_finalists": 0.0,
+  "stylized_fact_gate": {
+    "passed": false,
+    "interpretation": "Engineering diagnostic only; not a PDF grading threshold or proof of market realism.",
+    "scope": "train-series calibration diagnostic; untouched validation must be assessed separately",
+    "primary_fact": "abs_acf_1_5",
+    "excess_kurtosis_role": "descriptive diagnostic and calibration target; cannot substitute for the primary fact",
+    "minimum_repetitions": 30,
+    "observed_repetitions": 30,
+    "volatility_relative_error": 0.010795705800998978,
+    "volatility_relative_error_tolerance": 0.25,
+    "volatility_passed": true,
+    "facts": {
+      "abs_acf_1_5": {
+        "observed": 0.4278558726177014,
+        "simulated_mean": 0.09199855720136446,
+        "empirical_block_bootstrap_interval": [
+          0.17787663054362776,
+          0.47325956376018447
+        ],
+        "simulated_mean_t_interval": [
+          0.08652726313614265,
+          0.09746985126658628
+        ],
+        "simulated_per_run_95_percent_range": [
+          0.06286051795771097,
+          0.11664239987900177
+        ],
+        "positive_empirical_interval": true,
+        "positive_simulated_mean_interval": true,
+        "intervals_overlap": false,
+        "passed": false
+      },
+      "excess_kurtosis": {
+        "observed": 15.4619061534295,
+        "simulated_mean": -0.18322651106012883,
+        "empirical_block_bootstrap_interval": [
+          2.676382977172988,
+          20.73802765511079
+        ],
+        "simulated_mean_t_interval": [
+          -0.2198230479567822,
+          -0.14662997416347545
+        ],
+        "simulated_per_run_95_percent_range": [
+          -0.3762787449633905,
+          -0.03169288963277746
+        ],
+        "positive_empirical_interval": true,
+        "positive_simulated_mean_interval": false,
+        "intervals_overlap": false,
+        "passed": false
+      }
+    },
+    "unresolved": [
+      "The prespecified absolute-return autocorrelation gate remains unresolved."
+    ]
+  },
+  "assumptions": [
+    "Only kappa, beta, noise_sigma are fitted; impact, agent counts, option exposure and trading rules are fixed.",
+    "These coefficients are conditional calibration values, not identified real population shares or true structural parameters.",
+    "All fitted comparisons use window=20 and exposure=1; parameters must remain locked across other windows.",
+    "Finalists are selected using fresh seeds, so their gate remains a calibration diagnostic; independent validation is still required.",
+    "No validation-period data or short-versus-long-window effect enters the objective."
+  ],
+  "sources": [
+    "https://fred.stlouisfed.org/series/SP500",
+    "https://arxiv.org/abs/2208.14207",
+    "https://doi.org/10.1007/978-3-030-77967-2_27"
+  ]
+}
