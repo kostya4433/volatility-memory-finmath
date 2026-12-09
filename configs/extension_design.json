@@ -1,0 +1,544 @@
+{
+  "version": "0.4",
+  "phase": "follow_up_after_v03",
+  "base_config": {
+    "n_fundamental": 30,
+    "n_momentum": 30,
+    "n_noise": 20,
+    "n_hedgers": 20,
+    "steps": 2500,
+    "burn_in": 500,
+    "window": 20,
+    "exposure": 1.0,
+    "initial_price": 100.0,
+    "initial_cash": 100000.0,
+    "contract_size": 0.05,
+    "maturity_days": 63,
+    "hedge_every": 1,
+    "price_impact": 0.01,
+    "kappa": 0.008878804371673458,
+    "beta": 0.0008499751177351304,
+    "noise_sigma": 0.005327130304241975,
+    "momentum_alpha": 0.09523809523809523,
+    "momentum_scale": 0.012748447386674057,
+    "heterogeneity": 0.2,
+    "fundamental_drift": 0.00035184756445369913,
+    "risk_free_rate": 0.0,
+    "annualization": 252.0,
+    "sigma_floor": 0.0001,
+    "initial_sigma": 0.20237532832398505,
+    "max_abs_log_return": 20.0,
+    "two_stage": true,
+    "correlation_strength": 10,
+    "uncertainty_memory": 0.8712,
+    "correlation_slope": 3.95,
+    "correlation_threshold": 0.0001475
+  },
+  "bootstrap_repetitions": 20000,
+  "bootstrap_seed": 904002,
+  "groups": [
+    {
+      "block": "replication",
+      "scenario": "baseline",
+      "repetitions": 500,
+      "seed_base": 900000000,
+      "overrides": {},
+      "configurations": [
+        {
+          "exposure": 0.5,
+          "window": 10
+        },
+        {
+          "exposure": 0.5,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "replication",
+      "scenario": "baseline",
+      "repetitions": 500,
+      "seed_base": 900010000,
+      "overrides": {},
+      "configurations": [
+        {
+          "exposure": 0.75,
+          "window": 10
+        },
+        {
+          "exposure": 0.75,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "replication",
+      "scenario": "baseline",
+      "repetitions": 500,
+      "seed_base": 900020000,
+      "overrides": {},
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 20
+        },
+        {
+          "exposure": 1.0,
+          "window": 40
+        },
+        {
+          "exposure": 1.0,
+          "window": 60
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "replication",
+      "scenario": "baseline",
+      "repetitions": 500,
+      "seed_base": 900030000,
+      "overrides": {},
+      "configurations": [
+        {
+          "exposure": 1.25,
+          "window": 10
+        },
+        {
+          "exposure": 1.25,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "replication",
+      "scenario": "baseline",
+      "repetitions": 500,
+      "seed_base": 900040000,
+      "overrides": {},
+      "configurations": [
+        {
+          "exposure": 1.5,
+          "window": 10
+        },
+        {
+          "exposure": 1.5,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "baseline",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {},
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "kappa_low",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "kappa": 0.007103043497338767
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "kappa_high",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "kappa": 0.01065456524600815
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "beta_low",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "beta": 0.0006799800941881044
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "beta_high",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "beta": 0.0010199701412821566
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "noise_sigma_low",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "noise_sigma": 0.00426170424339358
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "noise_sigma_high",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "noise_sigma": 0.006392556365090369
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "maturity_21",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "maturity_days": 21
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "maturity_126",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "maturity_days": 126
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "weekly_hedge",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "hedge_every": 5
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "uncorrelated_noise",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "correlation_strength": 0
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "background_memory_075",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "uncertainty_memory": 0.75
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "background_memory_095",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "uncertainty_memory": 0.95
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "long_burn",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "steps": 3500,
+        "burn_in": 1500
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "long_horizon",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "steps": 5500,
+        "burn_in": 500
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "zero_drift",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "fundamental_drift": 0
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "initial_sigma_low",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "initial_sigma": 0.10118766416199253
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "initial_sigma_high",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "initial_sigma": 0.4047506566479701
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "calibration_46",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "kappa": 0.005850504821724432,
+        "beta": 0.0006011079460456156,
+        "noise_sigma": 0.005169759240898813
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "robustness",
+      "scenario": "calibration_4",
+      "repetitions": 100,
+      "seed_base": 910000000,
+      "overrides": {
+        "kappa": 0.0024880231534171937,
+        "beta": 0.0029433528229415545,
+        "noise_sigma": 0.005152586988253133
+      },
+      "configurations": [
+        {
+          "exposure": 1.0,
+          "window": 10
+        },
+        {
+          "exposure": 1.0,
+          "window": 120
+        }
+      ]
+    },
+    {
+      "block": "control",
+      "scenario": "zero_exposure",
+      "repetitions": 30,
+      "seed_base": 920000000,
+      "overrides": {},
+      "configurations": [
+        {
+          "exposure": 0.0,
+          "window": 10
+        },
+        {
+          "exposure": 0.0,
+          "window": 120
+        }
+      ]
+    }
+  ],
+  "previous_final_analysis_sha256": "4097bb50b568de5dec9f876bfeb9afeea421c194745b9f36fccf0c7280e194b0",
+  "previous_release_commit": "06b5a92",
+  "unit_of_independence": "seed; shared across windows and robustness scenarios, independent between replication exposure levels",
+  "failure_policy": "retain all failures; incomplete block prevents complete inference; no replacement seeds",
+  "raw_path_policy": "save all post-burn price/return and turnover arrays locally; exclude NPZ paths from Git"
+}
