@@ -118,7 +118,7 @@ def run_simulation(config: MarketConfig, seed: int,
     signal = 0.0
     option_quantity = cfg.contract_size * cfg.exposure
     active_options = bool(nh and option_quantity > 0)
-    strikes = np.full(nh, cfg.initial_price)
+    strikes = np.full(nh, cfg.initial_price, dtype=float)
     phases = (np.floor(np.arange(nh) * cfg.maturity_days / nh).astype(int)
               if nh else np.empty(0, dtype=int))
     remaining = cfg.maturity_days - phases

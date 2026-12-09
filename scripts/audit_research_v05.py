@@ -2,7 +2,8 @@
 """Independent arithmetic/provenance audit of the frozen v0.5 CSV results.
 
 Original AI-assisted implementation, OpenAI tools. No project implementation is
-imported, no market path is generated, and no NPZ or raw market data is needed.
+imported except a pure byte-provenance helper; no market path is generated,
+and no NPZ or raw market data is needed.
 Bootstrap draws use the prescribed PCG64 indices but are evaluated through
 multinomial block counts and centered weighted sums, independently of the
 production analyzers' sampled-array formulas. This is a double-precision
@@ -24,6 +25,8 @@ import numpy as np
 from scipy.stats import t as student_t
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from volmemory.provenance import historical_source_hash, historical_source_provenance
 IDS = [50, 46, 4, 0, 41, 23, 24, 11, 35, 36]
 MOMENTS = ['realized_volatility', 'excess_kurtosis', 'abs_acf_1_5']
 ALL_MOMENTS = MOMENTS + ['return_acf_1']
@@ -201,7 +204,7 @@ def audit_mechanism(root, audit):
     audit.check('mechanism.output_hashes', published['runs_csv_sha256'] == file_hash(folder / 'runs.csv')
                 and published['design_sha256'] == spec['design_sha256']
                 and published['analysis_script_sha256'] == file_hash(root / 'scripts/analyze_mechanism_v05.py'))
-    audit.check('mechanism.source_hashes', all(file_hash(root / path) == digest for path, digest in spec['engine_files_sha256'].items())
+    audit.check('mechanism.source_hashes', all(historical_source_hash(root, path) == digest for path, digest in spec['engine_files_sha256'].items())
                 and file_hash(root / 'scripts/run_mechanism_v05.py') == spec['runner_sha256'])
     audit.check('mechanism.baseline_unchanged', design['base_config'] == read_json(root / 'configs/baseline.json'))
     audit.check('mechanism.control_statuses', all(r['block_control_status'] == 'ok' and not r['block_control_error'].strip() for r in rows))
@@ -343,7 +346,7 @@ def audit_calibration(root, audit):
     audit.check('calibration.planned_task_hash', json_hash({'tasks': tasks}) == spec['task_design_sha256'] and spec['planned_runs'] == 1600)
     index = verify_coordinates(audit, 'calibration', rows, tasks,
                                ['candidate_id', 'replication', 'seed', 'window', 'exposure'], ['stage', 'config_sha256'])
-    core_hash = json_hash({name: file_hash(root / 'src/volmemory' / name)
+    core_hash = json_hash({name: historical_source_hash(root, 'src/volmemory/' + name)
                           for name in ['config.py', 'market.py', 'black_scholes.py', 'metrics.py']})
     audit.check('calibration.source_hashes', core_hash == design['engine_sha256'] == spec['engine_sha256']
                 and spec['runner_sha256'] == file_hash(root / 'scripts/calibration_ensemble_v05.py')
@@ -453,7 +456,8 @@ def audit_calibration(root, audit):
 
 
 def source_review(root, audit):
-    digest = file_hash(root / 'src/volmemory/experimental_v05.py')
+    provenance = historical_source_provenance(root, 'src/volmemory/experimental_v05.py')
+    digest = provenance['historical_sha256']
     audit.check('source_review.applies_to_reviewed_engine_bytes', digest == REVIEWED_EXPERIMENTAL_HASH)
     tests = read_json(root / 'results/verification/tests-v05.json')
     transcript = (root / 'results/verification/tests-v05.txt').read_text()
@@ -468,13 +472,17 @@ def source_review(root, audit):
                 evidence_tests=passed_names, scope='Previously executed evidence inspected; not rerun by this audit.')
     return {
         'experimental_source_sha256': digest,
+        'source_provenance': provenance,
         'routing': 'a=0 selects donor rolling sigma; b=0 selects donor EWMA correlation. All factorial branches retain their own S*, strikes and background signals.',
         'lag': 'sigma uses history[t-window:t]. Correlation for step t uses stored variance from earlier returns; donor[t] updates variance only after step-t orders and price.',
         'impact_switch': 'eta=0 computes and executes dealer orders and updates stocks/cash/reserve. Only dealer price impact is removed. Background price impact and all shocks remain.',
         'baseline_parity': 'eta=1 and own histories retain frozen aggregate-order summation and price arithmetic. Saved regression evidence checks exact legacy metrics, diagnostics and all legacy arrays on three full 2500-step paths.',
         'baseline_parity_scope': 'Code review plus recorded regression evidence; this auditor does not generate or independently replay market paths.',
         'model_scope': 'D00 still includes time-varying input sigma, gamma/vanna, moneyness, roll and own fundamental/momentum propagation. Contrasts are interventions in this model, not additive causal shares.',
-        'material_code_defects_found': []}
+        'material_code_defects_found': [{'issue': 'Integer initial_price caused integer strike storage',
+                                         'corrected_by': 'research/dtype-fix-v07.json',
+                                         'published_float_baseline_affected': False}]}
+
 
 
 def audit_all(root):

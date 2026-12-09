@@ -26,6 +26,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from volmemory.provenance import historical_source_hash, historical_source_provenance
+
 
 EXPOSURES = (0.5, 0.75, 1.0, 1.25, 1.5)
 WINDOWS = (10, 20, 40, 60, 120)
@@ -162,10 +165,12 @@ def audit(project: Path) -> dict:
         protocol_hash = sha256_file(project / "PROTOCOL.md")
         require("protocol_hash_matches_all_rows_and_manifest", frame.protocol_sha256.eq(protocol_hash).all() and protocol_hash == spec["protocol_sha256"])
         engine_sources = {
-            name: sha256_file(project / "src/volmemory" / name)
+            name: historical_source_hash(project, "src/volmemory/" + name)
             for name in ("config.py", "market.py", "black_scholes.py", "metrics.py")
         }
-        require("market_engine_hash", canonical_hash(engine_sources) == spec["engine_sha256"])
+        require("market_engine_hash", canonical_hash(engine_sources) == spec["engine_sha256"],
+                {"scope": "Historical bytes verified; only exact documented dtype correction accepted",
+                 "market": historical_source_provenance(project, "src/volmemory/market.py")})
         require("evidence_record_hash", canonical_hash(manifest["confirmatory_evidence"]) == spec["confirmation_evidence_sha256"])
         design_columns = ["run_id", "phase", "planned_repetitions", "replication", "seed", "exposure", "window"]
         require("ordered_design_hash", canonical_hash({"runs": frame[design_columns].to_dict("records")}) == spec["design_sha256"])

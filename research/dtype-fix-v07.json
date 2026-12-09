@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-12-09",
+  "source_commit_before_fix": "c10d44e94289b677f78b9a52baf0762895ca1669",
+  "change": "Only np.full(nh, cfg.initial_price) -> np.full(nh, cfg.initial_price, dtype=float) in both engines.",
+  "reason": "Positive integer initial_price was valid but truncated rolled strikes; float100.0 published baseline is unaffected.",
+  "sources": {
+    "src/volmemory/market.py": {
+      "archived_file": "research/archive/v0.5.1/frozen-engine/market.py",
+      "before_sha256": "d5791eaf7b2b0206571ec461c74cb63908b458ad6b24127f75e88b3474028d79",
+      "after_sha256": "565845c1a69766c551af9c989a9c0507058045e4bac22f4eb6619e1a802b39a0"
+    },
+    "src/volmemory/experimental_v05.py": {
+      "archived_file": "research/archive/v0.5.1/frozen-engine/experimental_v05.py",
+      "before_sha256": "9b55b8c273323564efa85ae950d139233140a132d27a5b7a2252df56396755ca",
+      "after_sha256": "d4f260195210c5460ed4e3ea05cd92233986e041c373189150ed2f96de02c9d6"
+    }
+  },
+  "float_baseline_bitwise_verified": true,
+  "compatibility_evidence": [
+    {
+      "engine": "market.py",
+      "seed": 82507001,
+      "steps": 2500,
+      "all_metrics_diagnostics_series_exact": true,
+      "series_fingerprint_sha256": "6cbaaccbcb2ec2746e9717d879260a3817e67867de38d8215a31a0f33b9fb94f"
+    },
+    {
+      "engine": "market.py",
+      "seed": 82507002,
+      "steps": 2500,
+      "all_metrics_diagnostics_series_exact": true,
+      "series_fingerprint_sha256": "a98a3aeae87f9eae0f6deb644d5174587139548976efd4873adb83cff1bb0fb5"
+    },
+    {
+      "engine": "market.py",
+      "seed": 82507003,
+      "steps": 2500,
+      "all_metrics_diagnostics_series_exact": true,
+      "series_fingerprint_sha256": "59e82a3e761f6408e4ebbed34132d8394e9b4bf242b2448f3517b79e33ffb5e5"
+    },
+    {
+      "engine": "experimental_v05.py",
+      "seed": 82507001,
+      "steps": 2500,
+      "all_metrics_diagnostics_series_exact": true,
+      "series_fingerprint_sha256": "b8498b20eba2f76eb4df214ab9dc2398023d5c969f2bf90a1482085f9f7048f2"
+    },
+    {
+      "engine": "experimental_v05.py",
+      "seed": 82507002,
+      "steps": 2500,
+      "all_metrics_diagnostics_series_exact": true,
+      "series_fingerprint_sha256": "69ecc270efc7837e45e470b4027ad93d5bc975bbf3e819c10a7d0eb6fa03724c"
+    },
+    {
+      "engine": "experimental_v05.py",
+      "seed": 82507003,
+      "steps": 2500,
+      "all_metrics_diagnostics_series_exact": true,
+      "series_fingerprint_sha256": "d2dac736df68bc835adb6fd5d96639a889b7d453834ca3275c4acf2f17096ff4"
+    }
+  ],
+  "new_market_inference_samples": 0,
+  "scope": "Technical regression against exact archived source bytes; saved scientific paths and their values are not rewritten."
+}
