@@ -283,18 +283,21 @@ def make_figures(result, blocks, target, study='precision'):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':10,
-        'axes.titlesize':13, 'axes.titleweight':'semibold', 'pdf.fonttype':42,
+        'axes.titlesize':13, 'axes.titleweight':'bold', 'pdf.fonttype':42,
         'axes.spines.top':False, 'axes.spines.right':False})
     names = result['family']
     n = result['n_seed_blocks']
     colors = ['#197990','#197990','#B76632','#B76632','#6C577D'] if study == 'precision' else ['#197990','#B76632','#6C577D']
-    labels = (['S0 · своя σ при донорской ρ','S1 · своя σ при собственной ρ',
-               'R0 · своя ρ при донорской σ','R1 · своя ρ при собственной σ',
-               'I = S1 − S0 = R1 − R0'] if study == 'precision' else
-              ['T_own · изменение при собственной ρ','T_donor · изменение при донорской ρ',
-               'T_interaction = T_own − T_donor'])
+    labels = ([r'$S_0$ · своя $\sigma$ при внешней $\rho$',r'$S_1$ · своя $\sigma$ при собственной $\rho$',
+               r'$R_0$ · своя $\rho$ при внешней $\sigma$',r'$R_1$ · своя $\rho$ при собственной $\sigma$',
+               r'$I = S_1 - S_0 = R_1 - R_0$'] if study == 'precision' else
+              [r'$T_{\mathrm{own}}$ · изменение при собственной $\rho$',
+               r'$T_{\mathrm{donor}}$ · изменение при внешней $\rho$',
+               r'$T_{\mathrm{interaction}} = T_{\mathrm{own}} - T_{\mathrm{donor}}$'])
+    symbolic_names = ([r'$S_0$',r'$S_1$',r'$R_0$',r'$R_1$',r'$I$'] if study=='precision' else
+                      [r'$T_{\mathrm{own}}$',r'$T_{\mathrm{donor}}$',r'$T_{\mathrm{interaction}}$'])
     unit = 'Процентные пункты годовой волатильности'
-    foot = (f'{n} независимых seed-блоков · B=50 000 · одновременные 95% интервалы семьи из {len(names)}.\n'
+    foot = (f'{n} независимых сценариев (seed-блоков) · 50 000 перевыборок · одновременные 95% интервалы ({len(names)}).\n'
             'Фиксированная калибровка. Интервалы не включают неопределённость спецификации модели.')
     def save(fig, suffix, caption):
         fig.savefig(target / f'{study}_{suffix}.pdf', bbox_inches='tight')
@@ -315,17 +318,41 @@ def make_figures(result, blocks, target, study='precision'):
     ax.set_yticks(range(len(names)), labels)
     ax.invert_yaxis(); style(ax)
     ax.set_title('Условные эффекты собственной истории' if study == 'precision' else
-                 'Как начальная цена меняет эффект короткого окна',loc='left',pad=14)
+                 'Как цена начала дня меняет эффект короткого окна',loc='left',pad=14)
     fig.supxlabel(foot,fontsize=9)
     save(fig,'contrasts',foot + '\nD=V(10)−V(120). ' + ('I — взаимодействие, не третий аддитивный канал.' if study=='precision' else
         'Каждый T сравнивает start с post_background; sigma всегда own. Это отдельная вторичная семья, без общей гарантии с основной.'))
     if study == 'precision':
+        # A presentation view of two already computed family-five intervals.
+        # No new bootstrap, subfamily critical value, or outcome selection.
+        fig,ax=plt.subplots(figsize=(10.2,3.8),layout='constrained')
+        for k,name in enumerate(('S1','R1')):
+            item=result['estimates'][name]
+            lo,hi=item['interval_percentage_points'];mean=item['estimate_percentage_points']
+            color=['#197990','#B76632'][k]
+            ax.plot([lo,hi],[k,k],lw=3.5,color=color)
+            ax.scatter(mean,k,s=55,color=color,zorder=3)
+            ax.annotate(f'{mean:+.3f}  [{lo:+.3f}; {hi:+.3f}]',(mean,k),
+                        xytext=(0,14),textcoords='offset points',ha='center',fontsize=10,color=color)
+        ax.set_yticks([0,1],[r'$S_1$ · оценка волатильности дилером',
+                             r'$R_1$ · согласованность шумовых заявок'])
+        ax.set_ylim(1.45,-.5);style(ax)
+        ax.set_xlabel('Изменение эффекта короткого окна, п.п. годовой волатильности')
+        ax.set_title('Два эффекта собственной истории',loc='left',pad=14)
+        fig.supxlabel('Переход от внешней к собственной истории; другой источник истории остаётся собственным.\n'
+                      f'{n} независимых сценариев. Показаны 2 из 5 одновременных 95% интервалов; общая поправка сохранена.',fontsize=9)
+        save(fig,'s1_r1_focus',
+             'Презентационный вид заранее выбранных S1 и R1. Точки и интервалы точно перенесены из основной семьи пяти; '
+             'никакой новой интервальной семьи, bootstrap или отбора по результату не создаётся. '
+             'S1=D11−D01, R1=D11−D10. В каждом случае второй источник истории остаётся own. '
+             'Единицы — п.п. годовой волатильности; показано изменение разности V10−V120, а не уровень волатильности. '
+             f'{n} независимых seed-блоков, B=50000; неопределённость калибровки и спецификации не включена.')
         fig,ax = plt.subplots(figsize=(8,2.7),layout='constrained')
         item=result['estimates']['S0'];lo,hi=item['interval_percentage_points']
         ax.plot([lo,hi],[0,0],lw=3,color=colors[0]);ax.scatter(item['estimate_percentage_points'],0,color=colors[0],s=40)
-        ax.set_yticks([0],['S0']); ax.set_ylim(-.5,.5);style(ax)
+        ax.set_yticks([0],[r'$S_0$']); ax.set_ylim(-.5,.5);style(ax)
         ax.ticklabel_format(axis='x',style='plain',useOffset=False)
-        ax.set_title('S0 крупнее: отдельная шкала',loc='left')
+        ax.set_title(r'$S_0$ крупнее: отдельная шкала',loc='left')
         fig.supxlabel('Тот же интервал общей семьи из пяти. Масштаб отличается от основного рисунка.',fontsize=9)
         save(fig,'sigma_donor_zoom',foot + '\nУвеличенная шкала S0; интервал не пересчитан и не является отдельным тестом.')
     fig,axes = plt.subplots(len(names),1,figsize=(10,1.35*len(names)+1.4),sharex=True,layout='constrained')
@@ -335,7 +362,7 @@ def make_figures(result, blocks, target, study='precision'):
         ax.scatter(values,jitter,s=7,alpha=.43,color=colors[k],linewidths=0,rasterized=False)
         ax.axvline(float(values.mean()),color=colors[k],lw=1.6)
         ax.axvline(0,color='#999999',lw=.6,ls='--')
-        ax.set_yticks([]);ax.set_ylabel(name,rotation=0,labelpad=15)
+        ax.set_yticks([]);ax.set_ylabel(symbolic_names[k],rotation=0,labelpad=15)
         ax.set_ylim(-.35,.35);ax.spines['left'].set_visible(False)
         ax.grid(axis='x',color='#e4e6e8',lw=.5)
     axes[-1].set_xlabel(unit)
@@ -351,7 +378,7 @@ def make_figures(result, blocks, target, study='precision'):
         selected=[x for x in prefixes if x['contrast']==name]
         ax.plot([x['n_seed_blocks'] for x in selected],
                 [x['standard_error_percentage_points'] for x in selected],
-                marker='o',ms=4,color=colors[k],ls='--' if k%2 else '-',label=name)
+                marker='o',ms=4,color=colors[k],ls='--' if k%2 else '-',label=symbolic_names[k])
     ax.set_xticks(sorted({x['n_seed_blocks'] for x in prefixes}))
     ax.set_ylim(bottom=0);ax.set_xlabel('Число независимых seed-блоков в фиксированном префиксе')
     ax.set_ylabel('MCSE среднего, п.п. годовой волатильности')
@@ -365,7 +392,14 @@ def make_figures(result, blocks, target, study='precision'):
     for k,(name,item) in enumerate(result['descriptive_D'].items()):
         ax.plot(item['interval_percentage_points'],[k,k],lw=2.5,color='#5D7180')
         ax.scatter(item['estimate_percentage_points'],k,color='#5D7180',s=30)
-    ax.set_yticks(range(4),list(result['descriptive_D']));ax.invert_yaxis();style(ax)
+    d_labels=([r'$D_{00}$ · внешние $\sigma$ и $\rho$',r'$D_{01}$ · внешняя $\sigma$, своя $\rho$',
+               r'$D_{10}$ · своя $\sigma$, внешняя $\rho$',r'$D_{11}$ · свои $\sigma$ и $\rho$']
+              if study=='precision' else
+              [r'$D_{\mathrm{post},0}$ · цена после фона; внешняя $\rho$',
+               r'$D_{\mathrm{post},1}$ · цена после фона; своя $\rho$',
+               r'$D_{\mathrm{start},0}$ · цена начала дня; внешняя $\rho$',
+               r'$D_{\mathrm{start},1}$ · цена начала дня; своя $\rho$'])
+    ax.set_yticks(range(4),d_labels);ax.invert_yaxis();style(ax)
     ax.set_title('Эффект окна 10 дней минус 120 дней',loc='left')
     fig.supxlabel(f'{n} seed-блоков · отдельные описательные 95% t-интервалы.\n'
                   'Нет совместного покрытия четырёх D или покрытия вместе с основной интервальной семьёй.',fontsize=9)
@@ -381,7 +415,7 @@ def make_figures(result, blocks, target, study='precision'):
                 ax.plot([item['lower_percentage_points'],item['upper_percentage_points']],[y,y],color=color,lw=2.5,
                         label=['v0.5: 200 блоков, семья 3','v0.7: 800 новых блоков, семья 5'][j] if k==0 else None)
                 ax.scatter(item['estimate_percentage_points'],y,color=color,s=32)
-        ax.set_yticks(range(3),['S1 / прежний C_sigma','R1 / прежний C_rho','I / прежнее взаимодействие'])
+        ax.set_yticks(range(3),[r'$S_1$ / прежний $C_\sigma$',r'$R_1$ / прежний $C_\rho$',r'$I$ / прежнее взаимодействие'])
         ax.invert_yaxis();style(ax);ax.legend(frameon=False,loc='lower right',fontsize=9)
         ax.set_title('Независимый повтор: старые и новые блоки отдельно',loc='left')
         fig.supxlabel('95% max-|t| интервалы имеют разный состав семьи. Данные не объединены.',fontsize=9)
