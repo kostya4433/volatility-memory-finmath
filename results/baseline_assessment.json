@@ -1,0 +1,27 @@
+{
+  "version": "0.3",
+  "recorded_date": "2026-12-09",
+  "accepted_for_prespecified_simulation": true,
+  "scope": "Conditional research baseline; not a claim that the model reproduces all properties or regimes of the real market",
+  "train_report": "results/validation-train-v03/validation_report.json",
+  "other_period_report": "results/validation-period-v03/validation_report.json",
+  "independent_train_repetitions": 30,
+  "mean_return_acf_1": 0.00653841662759474,
+  "prespecified_signed_acf_absolute_limit": 0.1,
+  "train_volatility_relative_error": 0.0004611895154200685,
+  "clustering_mean": 0.20746572836513846,
+  "clustering_mean_interval": [
+    0.1975411956316011,
+    0.21739026109867582
+  ],
+  "stylized_fact_reproduced": "Positive absolute-return dependence; weaker than the training point estimate, not exact equivalence",
+  "limitations": [
+    "Heavy tails substantially underestimated",
+    "The 2023\u20132025 volatility level is overestimated without recalibration",
+    "No order book, capital constraints or empirical estimate of dealer exposure",
+    "The 2023\u20132025 period was already viewed during development"
+  ],
+  "other_period_volatility_relative_error": 0.3963404675662603,
+  "config_sha256": "ca219a7af6ba2ec52505671f2989e399fefbd41d9c4d0deb1cb03f9909cc5729",
+  "protocol_sha256": "f612b2b27ade1c45d1790bc76a7691c6b7da5656c656530ff12a1c602acffb35"
+}

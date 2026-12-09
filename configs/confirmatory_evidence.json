@@ -1,0 +1,9 @@
+{
+  "teacher_approved": true,
+  "teacher_approval_reference": "User confirmation in this chat, 2026-12-09",
+  "model_validated": true,
+  "model_validation_reference": "results/baseline_assessment.json; conditional baseline assessment, with recorded limitations",
+  "locked_config_sha256": "ca219a7af6ba2ec52505671f2989e399fefbd41d9c4d0deb1cb03f9909cc5729",
+  "protocol_sha256": "f612b2b27ade1c45d1790bc76a7691c6b7da5656c656530ff12a1c602acffb35",
+  "scope": "Independent prespecified simulation tests conditional on v0.3; teacher approval is reported by the user"
+}

@@ -192,7 +192,7 @@ def assess_stylized_fact_gate(
     return {
         "passed": bool(enough_repetitions and volatility_passed and fact_passed),
         "interpretation": "Engineering diagnostic only; not a PDF grading threshold or proof of market realism.",
-        "scope": "train-series calibration diagnostic; untouched validation must be assessed separately",
+        "scope": "training-series calibration diagnostic; separate-period checks do not imply that the other period was previously untouched",
         "primary_fact": "abs_acf_1_5",
         "excess_kurtosis_role": "descriptive diagnostic and calibration target; cannot substitute for the primary fact",
         "minimum_repetitions": minimum_repetitions,
