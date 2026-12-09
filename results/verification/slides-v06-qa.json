@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-12-09",
+  "passed": true,
+  "scope": "Presentation-only release. AI-assisted numerical audit and visual inspection; no new model simulations or human peer review.",
+  "input_sha256": {
+    "deliverables/slides.pptx": "727a3d01c96604d18d1e8e0e0ddb35b482e07657e383cecfb74d0354d8e53652",
+    "deliverables/slides.pdf": "c3e3a15775c9d707baf2134fd08b43bd71a5b1c2e3985e9397cac95bd345baff",
+    "deliverables/report.pdf": "23d05154a866783116c81accefd3892a591080e54bbdbb2f1d2768112eb3e30d",
+    "presentation/evidence.json": "8a2e099bf6c992a71c7890c460a1a9a69ebc8e0e800b815cb57e51b66e31bbe0",
+    "docs/presentation-content-v06.json": "d1167970da445a44192678b3ad83c6844c8f455d07a6da901054cf147f229754",
+    "results/verification/presentation-data-v06.json": "725412a56187da975bbfba266df8f25f57f383cab376a317d03454ccac8b007d",
+    "results/verification/presentation-package-v06.json": "1dd9a92b9a70d385e000777bfd3ecebfbd1cd8eb53cef7d8cbdf08f84d6aa066"
+  },
+  "slides": 19,
+  "main_slides": 13,
+  "backup_slides": 6,
+  "main_duration_seconds": 600,
+  "notes_slides": 19,
+  "data_audit": {
+    "checks": 292,
+    "numeric_comparisons": 1812,
+    "max_absolute_error": 4.9961812464971445e-11,
+    "passed": true
+  },
+  "native_application": {
+    "application": "Microsoft PowerPoint for Mac",
+    "reopened_final_pptx_without_repair_warning": true,
+    "observed_slideshow_pages": [
+      1,
+      10,
+      11,
+      14,
+      17,
+      19
+    ],
+    "latest_rebuild_reopened_and_page_11_checked": true,
+    "pdf_export": "File > Export > PDF > Optimize for print (local)",
+    "no_pptx_changes_saved_by_application": true
+  },
+  "visual_review": {
+    "pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "render_tool": "pdftoppm -scale-to 1600 -png",
+    "initial_native_pdf_all_pages_individually_reviewed": true,
+    "after_final_label_fix_individually_rechecked_pages": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16
+    ],
+    "unchanged_render_sha256_pages": [
+      1,
+      3,
+      9,
+      13,
+      17,
+      18,
+      19
+    ],
+    "clipping_or_missing_content_found": false,
+    "native_tables_readable": true,
+    "h3_all_five_intervals_caps_zero_line_visible": true,
+    "page_11_numeric_labels_single_line": true
+  },
+  "resolved_export_issues": [
+    {
+      "issue": "Image paths produced zero-byte PNG package members despite correct builder previews.",
+      "resolution": "Use byte blobs with explicit image/png content type; all 3 PNGs pass Pillow verification; final file opens without repair."
+    },
+    {
+      "issue": "LibreOffice PDF export omitted interval/cap/zero series on page 14.",
+      "resolution": "Rejected that PDF. Final PDF exported locally from PowerPoint; all intervals visually verified."
+    },
+    {
+      "issue": "PowerPoint wrapped last digit of 3 column-chart labels on page 11.",
+      "resolution": "Volatility and kurtosis display formats use one decimal; ACF retains two decimals. Full chart/evidence data unchanged."
+    },
+    {
+      "issue": "Heuristic geometry warning predicts table 17 overflow.",
+      "resolution": "Explicit cell padding retained. Table with all 10 candidates, its footnote and footer fit in native PowerPoint and final PDF."
+    }
+  ],
+  "pdf_readability": {
+    "pages": 19,
+    "page_size_points": [
+      960,
+      540
+    ],
+    "all_pages_rendered": true,
+    "all_pages_have_extractable_text": true,
+    "note": "Quartz PDF has unused object-offset entries that pypdf warns about; all pages render with Poppler and text extraction succeeds."
+  },
+  "render_sha256": {
+    "1": "83d998ab05bbec85f7869f531f946fc108b384be46b31a3c35a536971e6b12b9",
+    "2": "e1bd03dc1d8608aed71cde49462ec3deaeb24ecde805e6dad050ad9823fba189",
+    "3": "b514387a7fcb96acecce265cbd744a24b5e0309641eb5e8618998bbb8d6f7b83",
+    "4": "e8f169ededcfcbb1b495b17014e39835164380f3e26c09ad8375f677019fdcc0",
+    "5": "49f38744fc16d87164b0c3e4494fc17c41c3cff5a1478f77805bd40d9a569da9",
+    "6": "c8fcf58b5c440689216a6e62f07df73eee37895380370a6526d89a745e5c72f5",
+    "7": "4e1929efe4f0e27b0eb64a093bd8bd2e81b4e24931cc26d7c8617cba0ffb341e",
+    "8": "95a4b97ff3171c983bc7bf003a2e3960ff3b4d76c53e73d502d2fea72f92c162",
+    "9": "88f9d965b5db1bfd95eabef78a2c4058033f544cbe8a81042d15e1fe6347d7f0",
+    "10": "1dea78a1a3ab5eecf2ac312012cd6419b942dc19314eaa372e10b6a277280b19",
+    "11": "d2e8d9893b8ad315e4d6753bf7bad1578ec9708f7a59185467c77e6d8da19f67",
+    "12": "e944039633a90c3dcda666a1df2470f6999ff1844a36e37946ff24bab6bdac94",
+    "13": "09b1474d51e6493e8f3fefaeef85e111ec9dfd23dcb058d6cd01f0dd9a47981a",
+    "14": "6a5972012cdabe2631b6f15195d088d00ce794980f1f27054ac22bf198263b7b",
+    "15": "ad03e06fe79bc36a6aaf4b5c32b89b94f9ccbcc66d03b839670eaddb8c0c7f00",
+    "16": "9931720c1263f902bad9ce0c4346ef56ff0eef4d02965dcf45d0349920850dce",
+    "17": "965d02c283f4bc9a58a9be6250da81894f21998505e4aabeb5d853c3ffd99f08",
+    "18": "c14eb20d0335a948ce10b2f35a44773b2f891886d994bd952d02e3ca3e86bae2",
+    "19": "e82f663effee0e1d6831b0e6a2cc74b514fea1737bc5377dcacb01b88fd90ad5"
+  },
+  "limits": [
+    "Application inspection was visual, not a full native edit-save round trip for every object.",
+    "Quantitative model limitations and scientific estimates are inherited unchanged from research v0.5.",
+    "Page layout inspection does not certify screen-reader accessibility."
+  ]
+}

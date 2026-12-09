@@ -1,0 +1,9 @@
+/** Finalize this new native deck and materialize its literal scatter series. AI-assisted. */
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const skill=process.env.PRESENTATIONS_SKILL_DIR;
+const python=process.env.PRESENTATION_PYTHON||'python3';
+const {finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')));
+const r=await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,'build/presentation-v06-final/with-sources.pptx'),finalPath:path.join(root,'deliverables/slides.pptx'),pythonExecutable:python,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',...[15,16,17,18,19].flatMap(n=>['--require-native-table-slide',String(n)])],requiredNativeTableOwnerSlides:[15,16,17,18,19],requiredNativeChartOwnerSlides:[3,10,11,14],fontPolicy:{basis:'design',families:['Arial']},materializeLiteralChartWorkbooks:true,chartSources:{'ppt/slides/charts/chart2.xml':'results/mechanism-v05/analysis.json: primary_C. Three contrasts, percentage points annualized volatility. Simultaneous 95% max-|t| bootstrap intervals. Horizontal interval segments and estimate points, not independent observed data.','ppt/slides/charts/chart6.xml':'results/extension-v04/analysis.json: simultaneous_exposure_intervals. Window volatility difference in percentage points at five exposure multipliers. Joint 95% intervals; endpoints drawn as separate series.'},verifyArtifactToolImport:true,receiptPath:path.join(root,'build/presentation-v06-final/validation.json')});
+console.log(JSON.stringify({finalPath:r.finalPath,receiptPath:r.receiptPath}));

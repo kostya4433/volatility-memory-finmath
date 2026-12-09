@@ -34,3 +34,5 @@ jobs:
         run: python scripts/analyze_mechanism_v05.py --out /tmp/mechanism-check
       - name: Independently verify mechanism and calibration comparisons
         run: python scripts/audit_research_v05.py --out /tmp/research-v05-audit.json
+      - name: Check presentation values and editable chart data
+        run: python scripts/audit_presentation_v06.py --out /tmp/presentation-data-v06.json

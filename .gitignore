@@ -16,3 +16,5 @@ dist/
 data/raw/*.csv
 data/processed/*.csv
 results/
+.chart-data-*/
+~$*.pptx

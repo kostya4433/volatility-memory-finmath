@@ -23,9 +23,9 @@
 ## Материалы
 
 - [Основной отчёт PDF](deliverables/report.pdf) — объединяет исходные результаты и исследование v0.5; текст в `docs/report.md`.
-- `deliverables/slides.pdf` — 15 слайдов (12 основных и 3 запасных); `docs/defense-notes.md` — сценарий на 10 минут.
+- [Презентация PowerPoint](deliverables/slides.pptx) и [PDF](deliverables/slides.pdf) — 19 слайдов: 13 основных на 10 минут и 6 резервных. Редактируемые графики, таблицы и схемы; речь и источники встроены в заметки. [Сценарий защиты](docs/defense-notes.md).
 - `deliverables/contributions-to-sign.pdf` — неподписанный бланк фактического вклада.
-- `deliverables/archive/v0.3/` и `deliverables/archive/v0.4/` — прежние отчёты и слайды; тексты и прежние README/STATUS сохранены в `docs/archive/`.
+- `deliverables/archive/v0.3/`, `deliverables/archive/v0.4/` и `deliverables/archive/v0.5/` — прежние отчёты и слайды; тексты и прежние README/STATUS сохранены в `docs/archive/`.
 - `MODEL.md`, `PROTOCOL.md` — модель и первоначальный план.
 - `research/extension-protocol-v04.md` и `research/calibration-protocol-correction-v04.md` — план расширения и опубликованная поправка к независимости калибровочных seeds.
 - `results/final/` — исходные 650; `results/extension-v04/` — все новые записи, анализ и аудиты.
@@ -79,6 +79,14 @@ python scripts/build_pdf.py --source docs/report.md
 ```
 
 На компьютере разработки расчёты выполняются `/opt/miniconda3/bin/python`, PDF — средой с ReportLab. Прежние `write_report.py` и `build_slides.py` относятся к архивной версии 0.3, `write_extension_report.py` и `build_extension_slides.py` — к v0.4. Их запуск не предназначен для пересборки актуального отчёта v0.5.
+
+## Презентация по референсам, оформление v0.6
+
+Переработана по двум предоставленным пользователем презентациям о ликвидности: тёмно-синяя обложка, белые аналитические страницы, крупные сравнения. Образцы служат только источниками дизайна. Научные расчёты и отчёт остаются версии 0.5; новых рыночных симуляций в этом обновлении нет.
+
+Содержание и время выступления: `docs/presentation-content-v06.json`. Данные с происхождением: `presentation/evidence.json`. Система оформления: `presentation/design.md`. `presentation/deck.mjs` и `presentation/backup.mjs` создают редактируемые элементы. В числах native-графиков сохраняются 12 значащих цифр для совместимости с Excel; полные значения остаются в evidence и научных JSON. Ни оценок, ни выводов такое округление не меняет.
+
+Для восстановления графика окна из исходного FRED CSV: `python scripts/prepare_presentation_v06.py`. Для сборки уже проверенные данные включены в Git; CSV не нужен. Самостоятельная сборка требует runtime `@oai/artifact-tool`, использованного при выпуске. Подробный порядок — [presentation/README.md](presentation/README.md). Старые PDF-сборщики сохраняются для архива; они не создают новую презентацию.
 
 ## Данные и доступ
 
