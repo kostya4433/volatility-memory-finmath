@@ -1,0 +1,118 @@
+{
+  "version": "v0.5-mechanism",
+  "stage": "follow-up-after-v0.4",
+  "base_config": {
+    "n_fundamental": 30,
+    "n_momentum": 30,
+    "n_noise": 20,
+    "n_hedgers": 20,
+    "steps": 2500,
+    "burn_in": 500,
+    "window": 20,
+    "exposure": 1.0,
+    "initial_price": 100.0,
+    "initial_cash": 100000.0,
+    "contract_size": 0.05,
+    "maturity_days": 63,
+    "hedge_every": 1,
+    "price_impact": 0.01,
+    "kappa": 0.008878804371673458,
+    "beta": 0.0008499751177351304,
+    "noise_sigma": 0.005327130304241975,
+    "momentum_alpha": 0.09523809523809523,
+    "momentum_scale": 0.012748447386674057,
+    "heterogeneity": 0.2,
+    "fundamental_drift": 0.00035184756445369913,
+    "risk_free_rate": 0.0,
+    "annualization": 252.0,
+    "sigma_floor": 0.0001,
+    "initial_sigma": 0.20237532832398505,
+    "max_abs_log_return": 20.0,
+    "two_stage": true,
+    "correlation_strength": 10,
+    "uncertainty_memory": 0.8712,
+    "correlation_slope": 3.95,
+    "correlation_threshold": 0.0001475
+  },
+  "repetitions": 200,
+  "seed_base": 930000000,
+  "windows": [
+    10,
+    120
+  ],
+  "factorial_axes": {
+    "sigma_mode": [
+      "donor",
+      "own"
+    ],
+    "rho_mode": [
+      "donor",
+      "own"
+    ]
+  },
+  "donor": {
+    "window": 10,
+    "hedge_impact_scale": 0.0,
+    "sigma_mode": "own",
+    "rho_mode": "own"
+  },
+  "controls": [
+    {
+      "name": "zero_impact",
+      "window": 120,
+      "hedge_impact_scale": 0.0,
+      "sigma_mode": "own",
+      "rho_mode": "own"
+    },
+    {
+      "name": "fixed_sigma",
+      "window": 10,
+      "hedge_impact_scale": 1.0,
+      "sigma_mode": "fixed",
+      "rho_mode": "own"
+    },
+    {
+      "name": "fixed_sigma",
+      "window": 120,
+      "hedge_impact_scale": 1.0,
+      "sigma_mode": "fixed",
+      "rho_mode": "own"
+    }
+  ],
+  "bootstrap": {
+    "repetitions": 20000,
+    "seed": 930990001,
+    "bit_generator": "PCG64",
+    "confidence": 0.95,
+    "family": [
+      "C_sigma",
+      "C_rho",
+      "C_interaction"
+    ],
+    "method": "paired-seed-block-studentized-max-absolute-t",
+    "quantile_method": "higher"
+  },
+  "primary_metric": "realized_volatility",
+  "primary_units": "annualized volatility fraction; multiply by100 for percentage points",
+  "primary_contrasts": {
+    "C_sigma": {
+      "D11": 1,
+      "D01": -1
+    },
+    "C_rho": {
+      "D11": 1,
+      "D10": -1
+    },
+    "C_interaction": {
+      "D11": 1,
+      "D10": -1,
+      "D01": -1,
+      "D00": 1
+    }
+  },
+  "planned_runs_per_block": 12,
+  "planned_runs": 2400,
+  "workers_default": 6,
+  "failure_policy": "retain explicit failure rows; no replacement seeds; no complete-case inferential analysis",
+  "interpretation": "Controlled model interventions; not additive causal shares; D00 is not a pure gamma effect."
+}
