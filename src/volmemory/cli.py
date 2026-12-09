@@ -73,7 +73,8 @@ def calibrate(args):
     # These three empirical nuisance inputs use training observations only.
     base = replace(load_config(args.config), fundamental_drift=float(values.mean()), initial_sigma=daily_sigma * np.sqrt(252), momentum_scale=daily_sigma, window=20, exposure=1.0)
     save_json(args.out / "calibration_inputs.json", {"data_sha256": file_hash(args.data), "train": "2017–2022", "validation_used_for_fitting": False, "empirical_inputs": {"fundamental_drift": base.fundamental_drift, "initial_sigma": base.initial_sigma, "momentum_scale": base.momentum_scale}, "config_sha256": canonical_hash(base.to_dict())})
-    report = run_calibration(base, values, candidate_count=args.candidates, repetitions=args.screen_reps, finalist_count=args.finalists, finalist_repetitions=args.final_reps, seed=args.seed, output_dir=args.out)
+    bounds = None if args.bounds is None else json.loads(args.bounds.read_text(encoding="utf-8"))
+    report = run_calibration(base, values, candidate_count=args.candidates, repetitions=args.screen_reps, finalist_count=args.finalists, finalist_repetitions=args.final_reps, seed=args.seed, output_dir=args.out, parameter_bounds=bounds)
     if report["best_config"] is not None:
         plot_calibration_comparison(report, args.out / "calibration_comparison.png")
     return {"output": str(args.out), "status": report["status"], "best_candidate_id": report["best_candidate_id"], "best_config": report["best_config"], "gate": report["stylized_fact_gate"]}
@@ -157,6 +158,7 @@ def parser():
     cal.add_argument("--finalists", type=int, default=2)
     cal.add_argument("--final-reps", type=int, default=30)
     cal.add_argument("--seed", type=int, default=61001)
+    cal.add_argument("--bounds", type=Path, help="JSON parameter bounds fixed before the calibration run")
     val = commands.choices["validate"]
     val.add_argument("--period", choices=("train", "validation"), default="validation")
     val.add_argument("--reps", type=int, default=30)

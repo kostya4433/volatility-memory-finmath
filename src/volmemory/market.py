@@ -1,15 +1,21 @@
 """An original, simplified market with explicit aggregate-order price impact.
 
-AI-assisted original implementation, OpenAI tools, 2026-12-08.
+AI-assisted original implementation, OpenAI tools, 2026-12-08; revised 2026-12-09.
 Method references: https://arxiv.org/abs/1807.11751 (heterogeneous
 rules; NOT an exact replication), https://doi.org/10.1086/260062 (BS hedging),
 https://doi.org/10.2307/2171927 (rolling variance),
-https://doi.org/10.1016/j.jimonfin.2022.102627 (hedging feedback).
+https://doi.org/10.1016/j.jimonfin.2022.102627 (hedging feedback),
+https://doi.org/10.1080/14697688.2016.1267391 (endogenous signal correlation).
 
-All agents submit orders using information available before the price update.
-The log-price change equals price_impact * aggregate submitted shares. All
-orders execute at the geometric midpoint of the old and new price; a passive
-external liquidity reserve absorbs the unmatched residual. This is not a limit
+In the legacy mode all agents submit orders before one price update. In the
+revised two-stage mode non-dealers trade first; dealers observe that executed
+intermediate quote before submitting hedges. Each stage executes at its own
+geometric midpoint, and a passive external liquidity reserve absorbs its
+unmatched residual. Dealer sigma and noise correlation use only previous final
+daily returns, never the current day's intermediate or final return. The
+correlation adaptation follows Schmitt-Westerhoff's mechanism, not their full
+market model: individual Gaussian innovation variances stay fixed while their
+cross-agent correlation responds to past uncertainty. This is not a limit
 order book: there are no bid-ask spreads, partial fills, queues, or calibrated
 order-book depth. Borrowing and shorting are unrestricted. With the default
 risk-free rate, financing is free. At a nonzero rate, every cash account,
@@ -30,6 +36,7 @@ from numbers import Integral
 from typing import Any
 
 import numpy as np
+from scipy.special import expit
 
 from .black_scholes import call_price_delta
 from .config import MarketConfig
@@ -49,6 +56,19 @@ class SimulationResult:
     metrics: dict[str, float]
     diagnostics: dict[str, Any]
     series: dict[str, np.ndarray] | None = None
+
+
+def equicorrelated_innovations(idiosyncratic, common, correlation: float):
+    """Mix independent unit Gaussian shocks without changing marginal variance.
+
+    For independent eps_i and z, Var(sqrt(1-rho)*eps_i+sqrt(rho)*z)=1,
+    and pairwise covariance is rho. This function accepts broadcastable arrays
+    to permit independent engineering verification of those identities.
+    """
+    if not math.isfinite(correlation) or not 0 <= correlation <= 1:
+        raise ValueError("correlation must be a finite number in [0, 1]")
+    return (math.sqrt(1 - correlation) * np.asarray(idiosyncratic)
+            + math.sqrt(correlation) * np.asarray(common))
 
 
 def run_simulation(config: MarketConfig, seed: int,
@@ -82,6 +102,10 @@ def run_simulation(config: MarketConfig, seed: int,
     noise_weights = (weights[noise_slice] / np.linalg.norm(weights[noise_slice])
                      if nn else np.empty(0))
     noise_shocks = rng.standard_normal((cfg.steps, nn))
+    # A separate, pre-generated stream preserves the legacy idiosyncratic
+    # shocks and supplies identical external innovations across paired windows.
+    common_noise = np.random.default_rng(int(seed) ^ 77110033).standard_normal(cfg.steps)
+    perceived_variance = cfg.initial_sigma ** 2 / cfg.annualization
 
     stocks = np.zeros(n)
     cash = np.full(n, cfg.initial_cash, dtype=float)
@@ -102,6 +126,8 @@ def run_simulation(config: MarketConfig, seed: int,
     prices[0] = cfg.initial_price
     returns = np.empty(cfg.steps)
     estimated_vol = np.empty(cfg.steps)
+    noise_correlations = np.zeros(cfg.steps)
+    perceived_variances = np.empty(cfg.steps)
     annual_root = math.sqrt(cfg.annualization)
     nominal_option_notional = nh * option_quantity * cfg.initial_price
     turnover_rebalance = 0.0
@@ -128,6 +154,13 @@ def run_simulation(config: MarketConfig, seed: int,
             "option_strikes": np.empty((cfg.steps, nh)),
             "option_remaining_days": np.empty((cfg.steps, nh), dtype=int),
             "execution_prices": np.empty(cfg.steps),
+            "base_execution_prices": np.empty(cfg.steps),
+            "hedge_execution_prices": np.empty(cfg.steps),
+            "intermediate_prices": np.empty(cfg.steps),
+            "noise_correlation": noise_correlations,
+            "perceived_variance": perceived_variances,
+            "base_cash_conservation_error": np.zeros(cfg.steps),
+            "base_stock_conservation_error": np.zeros(cfg.steps),
             "aggregate_orders": np.empty(cfg.steps),
             "fundamental_orders": np.empty(cfg.steps),
             "momentum_orders": np.empty(cfg.steps),
@@ -154,6 +187,12 @@ def run_simulation(config: MarketConfig, seed: int,
 
     for t in range(cfg.steps):
         spot = prices[t]
+        perceived_variances[t] = perceived_variance
+        if cfg.correlation_strength > 0:
+            noise_correlations[t] = (cfg.correlation_strength / (nn - 1)
+                                     * expit(cfg.correlation_slope *
+                                             (perceived_variance /
+                                              cfg.correlation_threshold - 1)))
         if t < cfg.window:
             sigma = cfg.initial_sigma
         else:
@@ -198,10 +237,49 @@ def run_simulation(config: MarketConfig, seed: int,
             orders[m_slice] = (cfg.beta * math.tanh(signal / cfg.momentum_scale)
                                / cfg.price_impact) * momentum_weights
         if nn:
+            innovations = noise_shocks[t]
+            if cfg.correlation_strength > 0:
+                innovations = equicorrelated_innovations(
+                    innovations, common_noise[t], float(noise_correlations[t]))
             orders[noise_slice] = (cfg.noise_sigma / cfg.price_impact
-                                   * noise_weights * noise_shocks[t])
+                                   * noise_weights * innovations)
+        base_order = float(orders.sum())
+        base_log_return = cfg.price_impact * base_order
+        intermediate_price = spot
+        intermediate_log_price = log_price
+        base_execution_price = spot
+        if cfg.two_stage:
+            if not math.isfinite(base_log_return):
+                fail("Nonfinite first-stage log return", t)
+            if abs(base_log_return) > cfg.max_abs_log_return:
+                fail("Numerical log-return safety limit exceeded; no clipping applied",
+                     t, stage="non_dealers", log_return=base_log_return)
+            intermediate_log_price = log_price + base_log_return
+            try:
+                intermediate_price = (spot if base_log_return == 0
+                                      else math.exp(intermediate_log_price))
+                base_execution_price = math.exp(log_price + 0.5 * base_log_return)
+            except OverflowError:
+                fail("First-stage price exponent overflow; no clipping applied", t)
+            if (not math.isfinite(intermediate_price) or intermediate_price <= 0
+                    or not math.isfinite(base_execution_price)
+                    or base_execution_price <= 0):
+                fail("Nonfinite or underflowed first-stage price", t)
+            # Stage one actually executes before dealers observe its price.
+            stocks[:nf + nm + nn] += orders[:nf + nm + nn]
+            cash[:nf + nm + nn] -= orders[:nf + nm + nn] * base_execution_price
+            reserve_stock -= base_order
+            reserve_cash += base_order * base_execution_price
+            if series is not None:
+                series["base_cash_conservation_error"][t] = (
+                    math.fsum([*cash, reserve_cash]) - expected_cash)
+                series["base_stock_conservation_error"][t] = math.fsum([*stocks, reserve_stock])
         if active_options:
             rebalance = np.full(nh, t % cfg.hedge_every == 0) | option_events
+            if cfg.two_stage:
+                _, deltas = call_price_delta(
+                    intermediate_price, strikes, remaining / cfg.annualization,
+                    sigma, cfg.risk_free_rate)
             targets = option_quantity * deltas
             hedge_order = np.where(rebalance, targets - stocks[hedge_slice], 0.0)
             orders[hedge_slice] = hedge_order
@@ -218,7 +296,15 @@ def run_simulation(config: MarketConfig, seed: int,
         next_log_price = log_price + log_return
         try:
             next_price = spot if log_return == 0 else math.exp(next_log_price)
-            execution_price = math.exp(log_price + 0.5 * log_return)
+            if cfg.two_stage:
+                hedge_log_return = cfg.price_impact * float(hedge_order.sum())
+                if abs(hedge_log_return) > cfg.max_abs_log_return:
+                    fail("Numerical log-return safety limit exceeded; no clipping applied",
+                         t, stage="hedgers", log_return=hedge_log_return)
+                execution_price = math.exp(intermediate_log_price + 0.5 * hedge_log_return)
+            else:
+                execution_price = math.exp(log_price + 0.5 * log_return)
+                base_execution_price = execution_price
         except OverflowError:
             fail("Price exponent overflow; no clipping applied", t,
                  log_price=next_log_price)
@@ -226,10 +312,16 @@ def run_simulation(config: MarketConfig, seed: int,
                 or not math.isfinite(execution_price) or execution_price <= 0):
             fail("Nonfinite or underflowed price", t, log_price=next_log_price)
 
-        stocks += orders
-        cash -= orders * execution_price
-        reserve_stock -= aggregate_order
-        reserve_cash += aggregate_order * execution_price
+        if cfg.two_stage:
+            stocks[hedge_slice] += hedge_order
+            cash[hedge_slice] -= hedge_order * execution_price
+            reserve_stock -= float(hedge_order.sum())
+            reserve_cash += float(hedge_order.sum()) * execution_price
+        else:
+            stocks += orders
+            cash -= orders * execution_price
+            reserve_stock -= aggregate_order
+            reserve_cash += aggregate_order * execution_price
         if interest_factor != 1.0:
             cash *= interest_factor
             reserve_cash *= interest_factor
@@ -258,6 +350,8 @@ def run_simulation(config: MarketConfig, seed: int,
         prices[t + 1] = next_price
         log_price = next_log_price
         signal = (1 - cfg.momentum_alpha) * signal + cfg.momentum_alpha * log_return
+        perceived_variance = (cfg.uncertainty_memory * perceived_variance
+                              + (1 - cfg.uncertainty_memory) * log_return ** 2)
 
         if series is not None:
             series["hedge_orders"][t] = hedge_order
@@ -267,6 +361,9 @@ def run_simulation(config: MarketConfig, seed: int,
             series["option_strikes"][t] = strikes
             series["option_remaining_days"][t] = remaining
             series["execution_prices"][t] = execution_price
+            series["base_execution_prices"][t] = base_execution_price
+            series["hedge_execution_prices"][t] = execution_price
+            series["intermediate_prices"][t] = intermediate_price
             series["aggregate_orders"][t] = aggregate_order
             series["fundamental_orders"][t] = float(orders[f_slice].sum())
             series["momentum_orders"][t] = float(orders[m_slice].sum())
@@ -320,6 +417,9 @@ def run_simulation(config: MarketConfig, seed: int,
         "analysis_steps": cfg.analysis_steps,
         "nominal_option_notional": nominal_option_notional,
         "mean_estimated_volatility": float(estimated_vol[cfg.burn_in:].mean()),
+        "two_stage": cfg.two_stage,
+        "mean_noise_correlation": float(noise_correlations[cfg.burn_in:].mean()),
+        "max_noise_correlation": float(noise_correlations.max()),
         "sigma_floor_hits": sigma_floor_hits,
         "max_abs_return": float(np.max(np.abs(returns))),
         "min_price": float(prices.min()), "max_price": float(prices.max()),

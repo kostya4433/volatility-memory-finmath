@@ -11,7 +11,8 @@ import unittest
 import numpy as np
 
 from volmemory.config import MarketConfig
-from volmemory.market import SimulationError, run_simulation
+from volmemory.market import SimulationError, run_simulation, equicorrelated_innovations
+from volmemory.black_scholes import call_delta
 
 
 def small_config(**overrides):
@@ -168,6 +169,119 @@ class MarketTests(unittest.TestCase):
             run_simulation(cfg, 0)
         self.assertEqual(caught.exception.diagnostics["step"], 0)
         self.assertIn("no clipping", str(caught.exception))
+
+
+def revised_small_config(**overrides):
+    values = dict(steps=80, burn_in=20, window=5, two_stage=True,
+                  correlation_strength=10.0, contract_size=0.05,
+                  kappa=0.02, beta=0.002, noise_sigma=0.005364)
+    values.update(overrides)
+    return MarketConfig(**values)
+
+
+class RevisedMarketTests(unittest.TestCase):
+    def test_correlation_configuration_limits(self):
+        revised_small_config().validate()
+        for overrides in ({"correlation_strength": 20},
+                          {"uncertainty_memory": 1},
+                          {"correlation_threshold": 0},
+                          {"two_stage": 1}):
+            with self.assertRaises(ValueError):
+                revised_small_config(**overrides)
+
+    def test_each_stage_conserves_assets_and_uses_its_own_price(self):
+        cfg = revised_small_config()
+        result = run_simulation(cfg, 8899, True)
+        s = result.series
+        np.testing.assert_allclose(s["base_cash_conservation_error"], 0, atol=1e-7)
+        np.testing.assert_allclose(s["base_stock_conservation_error"], 0, atol=1e-12)
+        np.testing.assert_allclose(s["cash_conservation_error"], 0, atol=1e-7)
+        np.testing.assert_allclose(s["stock_conservation_error"], 0, atol=1e-12)
+        np.testing.assert_allclose(s["base_execution_prices"],
+                                   np.sqrt(s["prices"][:-1] * s["intermediate_prices"]))
+        np.testing.assert_allclose(s["hedge_execution_prices"],
+                                   np.sqrt(s["intermediate_prices"] * s["prices"][1:]))
+        np.testing.assert_array_equal(s["execution_prices"], s["hedge_execution_prices"])
+        self.assertTrue(np.any(np.abs(s["base_execution_prices"]
+                                      - s["hedge_execution_prices"]) > 1e-6))
+        dealer_indices = np.array(result.diagnostics["option_hedger_indices"])
+        customer_indices = np.array(result.diagnostics["option_customer_indices"])
+        for step in range(cfg.steps):
+            transfers = np.zeros(cfg.n_agents)
+            option_transfer = s["option_premiums"][step] - s["option_settlements"][step]
+            if step == cfg.steps - 1:
+                option_transfer = option_transfer - s["terminal_option_settlements"]
+            transfers[dealer_indices] += option_transfer
+            np.add.at(transfers, customer_indices, -option_transfer)
+            executions = np.full(cfg.n_agents, s["base_execution_prices"][step])
+            executions[dealer_indices] = s["hedge_execution_prices"][step]
+            share_changes = s["stock_holdings"][step + 1] - s["stock_holdings"][step]
+            np.testing.assert_allclose(s["cash"][step + 1],
+                                       s["cash"][step] + transfers - share_changes * executions,
+                                       atol=1e-8, rtol=0)
+        self.assertAlmostEqual(result.metrics["hedge_turnover_total"],
+                               float((np.abs(s["hedge_orders"][cfg.burn_in:])
+                                      * s["hedge_execution_prices"][cfg.burn_in:, None]).sum())
+                               / (cfg.analysis_steps * cfg.n_hedgers * cfg.contract_size
+                                  * cfg.exposure * cfg.initial_price))
+
+    def test_dealers_observe_intermediate_but_not_final_price(self):
+        cfg = revised_small_config()
+        result = run_simulation(cfg, 8899, True)
+        s = result.series
+        expected_targets = cfg.contract_size * cfg.exposure * call_delta(
+            s["intermediate_prices"][0], s["option_strikes"][0],
+            s["option_remaining_days"][0] / cfg.annualization,
+            cfg.initial_sigma, cfg.risk_free_rate)
+        np.testing.assert_allclose(s["hedge_orders"][0], expected_targets,
+                                   atol=1e-15, rtol=0)
+        lookahead_targets = cfg.contract_size * cfg.exposure * call_delta(
+            s["prices"][1], s["option_strikes"][0],
+            s["option_remaining_days"][0] / cfg.annualization,
+            cfg.initial_sigma, cfg.risk_free_rate)
+        self.assertGreater(float(np.max(np.abs(lookahead_targets - expected_targets))), 1e-6)
+
+    def test_uncertainty_and_dealer_sigma_are_both_lagged(self):
+        cfg = revised_small_config()
+        result = run_simulation(cfg, 1919, True)
+        s = result.series
+        expected_variance = cfg.initial_sigma ** 2 / cfg.annualization
+        for step in range(cfg.steps):
+            self.assertAlmostEqual(s["perceived_variance"][step], expected_variance, places=14)
+            expected_variance = (cfg.uncertainty_memory * expected_variance
+                                 + (1 - cfg.uncertainty_memory) * s["returns"][step] ** 2)
+            if step >= cfg.window:
+                expected_sigma = max(cfg.sigma_floor, np.std(
+                    s["returns"][step - cfg.window:step], ddof=1)
+                    * np.sqrt(cfg.annualization))
+                self.assertAlmostEqual(s["estimated_volatility"][step], expected_sigma, places=14)
+        longer = run_simulation(replace(cfg, steps=110), 1919, True)
+        for key in ("prices", "noise_correlation", "perceived_variance"):
+            length = len(s[key])
+            np.testing.assert_array_equal(s[key], longer.series[key][:length])
+
+    def test_correlated_noise_keeps_individual_variance_constant(self):
+        # This samples the innovation transform, not a financial-model run.
+        rng = np.random.default_rng(20261209)
+        individual = rng.standard_normal((100000, 3))
+        common = rng.standard_normal((100000, 1))
+        for correlation in (0.0, 0.25, 0.75):
+            innovations = equicorrelated_innovations(individual, common, correlation)
+            covariance = np.cov(innovations, rowvar=False)
+            np.testing.assert_allclose(np.diag(covariance), 1.0, atol=0.02)
+            self.assertAlmostEqual(covariance[0, 1], correlation, delta=0.02)
+            self.assertAlmostEqual(np.var(innovations.sum(axis=1), ddof=1),
+                                   3 * (1 + 2 * correlation), delta=0.12)
+
+    def test_revised_zero_exposure_placebo_and_reproducibility(self):
+        cfg = revised_small_config(exposure=0)
+        short = run_simulation(cfg, 27, True)
+        long = run_simulation(replace(cfg, window=15), 27, True)
+        repeated = run_simulation(cfg, 27, True)
+        for key in ("prices", "noise_correlation", "intermediate_prices"):
+            np.testing.assert_array_equal(short.series[key], long.series[key])
+            np.testing.assert_array_equal(short.series[key], repeated.series[key])
+        self.assertEqual(short.metrics["hedge_turnover"], 0)
 
 
 if __name__ == "__main__":

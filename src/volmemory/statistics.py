@@ -227,6 +227,72 @@ def exposure_regression(exposure: Sequence[float], contrasts: Sequence[float], *
     return json_safe(result)
 
 
+def sensitivity_summary(exposure: Sequence[float], contrasts: Sequence[float], *, alpha: float = ALPHA, bootstrap_repetitions: int = 2000, bootstrap_seed: int = 43120, planned_pairs_per_level: int | None = None) -> dict[str, Any]:
+    """Describe window effects at all five registered exposure levels.
+
+    Each input row is an already matched independent seed-pair contrast
+    V(window=10)-V(window=120), not a market time step.  This conditional
+    sensitivity description adds no hypothesis tests to the three-test Holm
+    family.  Its intervals are pointwise, not simultaneous; neither the
+    intervals nor the normality diagnostics are five extra rejection rules.
+    Original project implementation, AI-assisted by OpenAI tools, 2026-12-09.
+    """
+    e, d = _vector(exposure, "exposure"), _vector(contrasts, "contrasts")
+    if len(e) != len(d):
+        raise ValueError("exposure and contrast arrays must have equal lengths")
+    if not 0 < alpha < 1 or bootstrap_repetitions < 0:
+        raise ValueError("alpha must be in (0, 1) and bootstrap repetitions nonnegative")
+    if not set(np.unique(e)).issubset(EXPOSURES):
+        raise ValueError("sensitivity exposures must belong to the five registered levels")
+    if planned_pairs_per_level is not None and (
+            isinstance(planned_pairs_per_level, bool)
+            or not isinstance(planned_pairs_per_level, (int, np.integer))
+            or planned_pairs_per_level < 1):
+        raise ValueError("planned pairs must be a positive integer when supplied")
+    result: dict[str, Any] = {
+        "status": "exploratory_conditional",
+        "metric": "V(window=10) - V(window=120)",
+        "effect_units": "annualized volatility as a fraction",
+        "unit_of_analysis": "independent seed pair; not time step",
+        "ci_level": 1 - alpha,
+        "ci_scope": "individual, two-sided; pointwise, not simultaneous",
+        "inference_note": "Conditional sensitivity description; no additional hypothesis tests or rejection decisions. The Holm family remains H1, H2, H3.",
+        "levels": [],
+    }
+    for index, level in enumerate(EXPOSURES):
+        values = d[e == level]
+        n = len(values)
+        if planned_pairs_per_level is not None and n > planned_pairs_per_level:
+            raise ValueError("more complete pairs than the registered count at an exposure level")
+        record: dict[str, Any] = {
+            "exposure": level, "n_pairs": n,
+            "mean_difference": float(np.mean(values)) if n else None,
+            "confidence_interval": None, "bootstrap_confidence_interval": None,
+            "diagnostics": sample_diagnostics(values),
+        }
+        if planned_pairs_per_level is not None:
+            record.update(planned_pairs=planned_pairs_per_level, unavailable_pairs=planned_pairs_per_level - n)
+        if n < 2:
+            record.update(status="not_estimable", reason="fewer than two independent complete pairs")
+        else:
+            mean, sd = float(np.mean(values)), float(np.std(values, ddof=1))
+            if sd <= np.finfo(float).eps * max(1.0, float(np.max(np.abs(values)))):
+                record.update(status="not_estimable", reason="zero or numerically degenerate contrast variance; uncertainty not estimated")
+            else:
+                se = sd / np.sqrt(n)
+                critical = stats.t.ppf(1 - alpha / 2, n - 1)
+                record.update(
+                    status="estimated", standard_error=float(se), degrees_of_freedom=n - 1,
+                    confidence_interval=[float(mean - critical * se), float(mean + critical * se)],
+                    bootstrap_confidence_interval=bootstrap_mean_ci(values, repetitions=bootstrap_repetitions, seed=bootstrap_seed + index, alpha=alpha),
+                )
+        record["mean_difference_percentage_points"] = None if record["mean_difference"] is None else 100 * record["mean_difference"]
+        for name in ("confidence_interval", "bootstrap_confidence_interval"):
+            record[name + "_percentage_points"] = None if record[name] is None else [100 * value for value in record[name]]
+        result["levels"].append(record)
+    return json_safe(result)
+
+
 def _configuration_keys() -> set[tuple[float, int]]:
     return {(1.0, w) for w in WINDOWS} | {(e, w) for e in EXPOSURES for w in (10, 120)}
 
@@ -270,7 +336,7 @@ def analyze_study(frame: pd.DataFrame, production: bool = True, *, diagnostic: b
         "status": "blocked", "production_requested": bool(production), "diagnostic_mode": bool(diagnostic),
         "n_rows": len(df), "alpha_familywise": alpha, "multiplicity": "Holm across the three prespecified hypotheses",
         "confidence_intervals": "95% individual two-sided intervals; not simultaneous Holm intervals" if alpha == .05 else f"{100*(1-alpha):g}% individual two-sided intervals",
-        "descriptive": _descriptive(df), "tests": {}, "issues": [], "warnings": [],
+        "descriptive": _descriptive(df), "tests": {}, "sensitivity_summary": {}, "issues": [], "warnings": [],
         "unit_of_analysis": "independent seed replication; windows within a seed are paired",
         "design_note": "Raw annualized volatility differences; independent seed ensembles between exposure levels.",
     }
@@ -384,6 +450,12 @@ def analyze_study(frame: pd.DataFrame, production: bool = True, *, diagnostic: b
     if production and not diagnostic and any(v < 30 for v in result["complete_pairs_by_exposure"].values()):
         issues.append("at least one tested configuration has fewer than 30 complete valid repetitions")
         return json_safe(result)
+    result["sensitivity_summary"] = sensitivity_summary(
+        pairs["exposure"], pairs["realized_volatility_short"] - pairs["realized_volatility_long"],
+        alpha=alpha, bootstrap_repetitions=bootstrap_repetitions, bootstrap_seed=bootstrap_seed + 3,
+        planned_pairs_per_level=int(expected_repetitions),
+    )
+    result["sensitivity_summary"]["complete_pair_selection_after_issues"] = bool(issues)
     h1 = paired_greater(baseline["realized_volatility_short"], baseline["realized_volatility_long"], alpha=alpha, bootstrap_repetitions=bootstrap_repetitions, bootstrap_seed=bootstrap_seed)
     h1.update(hypothesis="H1", description="Short volatility memory increases market realized volatility at baseline exposure.", effect_units="annualized volatility as a fraction")
     h2 = paired_greater(baseline["hedge_turnover_short"], baseline["hedge_turnover_long"], alpha=alpha, bootstrap_repetitions=bootstrap_repetitions, bootstrap_seed=bootstrap_seed + 1)

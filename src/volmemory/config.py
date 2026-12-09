@@ -1,9 +1,10 @@
 """Configuration for an original, deliberately simplified agent-based market.
 
-AI-assisted original implementation, OpenAI tools, 2026-12-08.
+AI-assisted original implementation, OpenAI tools, 2026-12-08; revised 2026-12-09.
 Method references: https://arxiv.org/abs/1807.11751 (heterogeneous
 trading rules; the present model is NOT an exact replication),
-https://doi.org/10.2307/2171927 (rolling variance estimation).
+https://doi.org/10.2307/2171927 (rolling variance estimation),
+https://doi.org/10.1080/14697688.2016.1267391 (correlated trading signals).
 Parameter values are hypotheses/calibration inputs, not empirical findings.
 """
 
@@ -43,6 +44,11 @@ class MarketConfig:
     sigma_floor: float = 1e-4
     initial_sigma: float = 0.20
     max_abs_log_return: float = 20.0
+    two_stage: bool = False
+    correlation_strength: float = 0.0
+    uncertainty_memory: float = 0.8712
+    correlation_slope: float = 3.95
+    correlation_threshold: float = 0.0001475
 
     def __post_init__(self) -> None:
         self.validate()
@@ -97,10 +103,12 @@ class MarketConfig:
             raise ValueError("At least one agent is required")
         if self.n_hedgers and not self.n_noise:
             raise ValueError("Option hedgers require noise-agent counterparties")
+        if not isinstance(self.two_stage, bool):
+            raise ValueError("two_stage must be a boolean")
 
         integer_names = set(count_names + positive_int_names + ("burn_in",))
         for field in fields(self):
-            if field.name in integer_names:
+            if field.name in integer_names or field.name == "two_stage":
                 continue
             value = getattr(self, field.name)
             if (isinstance(value, bool) or not isinstance(value, Real)
@@ -108,10 +116,12 @@ class MarketConfig:
                 raise ValueError(f"{field.name} must be a finite real number")
         for name in ("initial_price", "contract_size", "price_impact",
                      "momentum_scale", "annualization", "sigma_floor",
-                     "initial_sigma", "max_abs_log_return"):
+                     "initial_sigma", "max_abs_log_return",
+                     "correlation_slope", "correlation_threshold"):
             if getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be strictly positive")
-        for name in ("exposure", "initial_cash", "kappa", "beta", "noise_sigma"):
+        for name in ("exposure", "initial_cash", "kappa", "beta", "noise_sigma",
+                     "correlation_strength"):
             if getattr(self, name) < 0:
                 raise ValueError(f"{name} must be nonnegative")
         if not 0 < self.momentum_alpha <= 1:
@@ -120,6 +130,13 @@ class MarketConfig:
             raise ValueError("heterogeneity must be in [0, 1)")
         if self.initial_sigma < self.sigma_floor:
             raise ValueError("initial_sigma must not be below sigma_floor")
+        if not 0 <= self.uncertainty_memory < 1:
+            raise ValueError("uncertainty_memory must be in [0, 1)")
+        if self.correlation_strength > 0:
+            if self.n_noise < 2:
+                raise ValueError("Correlated noise requires at least two noise agents")
+            if self.correlation_strength > self.n_noise - 1:
+                raise ValueError("correlation_strength must not exceed n_noise - 1")
         if production:
             if self.n_agents < 100:
                 raise ValueError("Production configurations require >= 100 agents")

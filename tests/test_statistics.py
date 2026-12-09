@@ -24,7 +24,7 @@ from volmemory.experiments import (
     file_hash, run_study, validate_confirmatory_evidence,
 )
 from volmemory.market import SimulationError
-from volmemory.statistics import analyze_study, exposure_regression, holm_adjust, ols_hc3, paired_greater
+from volmemory.statistics import analyze_study, exposure_regression, holm_adjust, ols_hc3, paired_greater, sensitivity_summary
 
 
 def synthetic_frame(repetitions: int = 40, phase: str = "confirmatory") -> pd.DataFrame:
@@ -100,6 +100,37 @@ class StatisticalArithmeticTests(unittest.TestCase):
         self.assertAlmostEqual(result["standard_error"], 4 * np.sqrt(106 / 1225))
         self.assertAlmostEqual(result["p_value"], stats.t.sf(35 / np.sqrt(106), 3))
 
+    def test_sensitivity_intervals_match_hand_reference_without_extra_tests(self):
+        summary = sensitivity_summary([.5, .5, .5, .5], [.001, .002, .003, .006], bootstrap_repetitions=200, planned_pairs_per_level=4)
+        self.assertEqual(len(summary["levels"]), 5)
+        first = summary["levels"][0]
+        mean = .003
+        se = np.sqrt((4e-6 + 1e-6 + 0 + 9e-6) / 3) / 2
+        margin = stats.t.ppf(.975, 3) * se
+        self.assertAlmostEqual(first["mean_difference"], mean)
+        np.testing.assert_allclose(first["confidence_interval"], [mean - margin, mean + margin])
+        np.testing.assert_allclose(first["confidence_interval_percentage_points"], 100 * np.array(first["confidence_interval"]))
+        self.assertEqual(first["n_pairs"], 4)
+        self.assertEqual(first["unavailable_pairs"], 0)
+        self.assertEqual(summary["levels"][1]["n_pairs"], 0)
+        self.assertEqual(summary["levels"][1]["unavailable_pairs"], 4)
+        self.assertIsNone(summary["levels"][1]["confidence_interval"])
+        for item in summary["levels"]:
+            self.assertNotIn("p_value", item)
+            self.assertNotIn("reject_h0_holm", item)
+        json.dumps(summary, allow_nan=False)
+
+    def test_sensitivity_does_not_invent_uncertainty_with_one_or_constant_pair(self):
+        summary = sensitivity_summary([.5, .75, .75], [.01, .02, .02], bootstrap_repetitions=100)
+        self.assertEqual(summary["levels"][0]["mean_difference"], .01)
+        self.assertEqual(summary["levels"][1]["mean_difference"], .02)
+        for item in summary["levels"]:
+            self.assertEqual(item["status"], "not_estimable")
+            self.assertIsNone(item["confidence_interval"])
+            self.assertIsNone(item["bootstrap_confidence_interval"])
+        with self.assertRaises(ValueError):
+            sensitivity_summary([.6], [.01])
+
 
 class DesignIntegrityTests(unittest.TestCase):
     def test_thirteen_configs_and_independent_exposure_seed_sets(self):
@@ -128,6 +159,41 @@ class DesignIntegrityTests(unittest.TestCase):
             np.testing.assert_allclose(a["tests"][hypothesis]["bootstrap_confidence_interval"], b["tests"][hypothesis]["bootstrap_confidence_interval"])
         self.assertEqual(a["test_kinds"], ["paired_t_test", "ols_hc3_regression"])
         json.dumps(a, allow_nan=False)
+
+    def test_full_sensitivity_preserves_pairing_counts_and_primary_holm_family(self):
+        frame = synthetic_frame(50)
+        result = analyze_study(frame, bootstrap_repetitions=100)
+        shuffled = analyze_study(frame.sample(frac=1, random_state=72), bootstrap_repetitions=100)
+        self.assertEqual(result["sensitivity_summary"], shuffled["sensitivity_summary"])
+        self.assertEqual(set(result["tests"]), {"H1", "H2", "H3"})
+        self.assertEqual(result["sensitivity_summary"]["status"], "exploratory_conditional")
+        self.assertFalse(result["sensitivity_summary"]["complete_pair_selection_after_issues"])
+        self.assertEqual([x["exposure"] for x in result["sensitivity_summary"]["levels"]], [.5, .75, 1, 1.25, 1.5])
+        for row in result["sensitivity_summary"]["levels"]:
+            self.assertEqual(row["n_pairs"], 50)
+            self.assertEqual(row["unavailable_pairs"], 0)
+            by_window = frame.loc[frame["exposure"] == row["exposure"]].pivot(index="seed", columns="window", values="realized_volatility")
+            self.assertAlmostEqual(row["mean_difference"], (by_window[10] - by_window[120]).mean())
+            self.assertNotIn("p_value", row)
+        adjusted = holm_adjust([result["tests"][h]["p_value"] for h in ("H1", "H2", "H3")])
+        np.testing.assert_allclose([result["tests"][h]["p_value_holm"] for h in ("H1", "H2", "H3")], adjusted)
+
+    def test_sensitivity_reports_missing_and_failed_pairs_only_in_explicit_diagnostics(self):
+        frame = synthetic_frame()
+        frame = frame.loc[frame["exposure"] != .5].copy()
+        failure = (frame["exposure"] == .75) & (frame["window"] == 10) & (frame["replication"] == 0)
+        frame.loc[failure, "status"] = "failed"
+        blocked = analyze_study(frame, bootstrap_repetitions=0)
+        self.assertEqual(blocked["status"], "blocked")
+        self.assertFalse(blocked["sensitivity_summary"])
+        result = analyze_study(frame, diagnostic=True, bootstrap_repetitions=20)
+        self.assertEqual(result["status"], "exploratory")
+        self.assertTrue(result["sensitivity_summary"]["complete_pair_selection_after_issues"])
+        first, second = result["sensitivity_summary"]["levels"][:2]
+        self.assertEqual((first["n_pairs"], first["unavailable_pairs"]), (0, 40))
+        self.assertEqual((second["n_pairs"], second["unavailable_pairs"]), (39, 1))
+        self.assertEqual(result["failed_run_count"], 1)
+        self.assertEqual(result["missing_run_count"], 80)
 
     def test_failed_or_missing_run_blocks_inference(self):
         frame = synthetic_frame()
