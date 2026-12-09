@@ -1,0 +1,10 @@
+{
+  "recorded_date": "2026-12-09",
+  "tests_run": 144,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "import_setup": "src inserted on sys.path; equivalent to PYTHONPATH=src or editable installation",
+  "earlier_invocation": "Without src on sys.path two modules could not import; retained separately. No production code change."
+}

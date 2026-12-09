@@ -1,0 +1,5564 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-09T16:17:25.817190+00:00",
+  "status": "complete",
+  "recorded_runs": 1600,
+  "failed_runs": 0,
+  "train_gate_passed_ids": [],
+  "validation_gate_passed_ids": [],
+  "empirical": {
+    "train": {
+      "realized_volatility": 0.20237532832398505,
+      "excess_kurtosis": 15.4619061534295,
+      "abs_acf_1_5": 0.4278558726177014,
+      "return_acf_1": -0.17972272309212806
+    },
+    "late": {
+      "realized_volatility": 0.1502287737515936,
+      "excess_kurtosis": 14.267562218207498,
+      "abs_acf_1_5": 0.168438796152939,
+      "return_acf_1": -0.03727838129855098
+    },
+    "train_n": 1509,
+    "late_n": 752,
+    "old_seed_count": 3490,
+    "old_run_files_checked": [
+      "results/extension-v04/runs.csv",
+      "results/final/runs.csv",
+      "results/mechanism-v05/runs.csv"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": 50,
+      "parameters": {
+        "kappa": 0.008878804371673458,
+        "beta": 0.0008499751177351304,
+        "noise_sigma": 0.005327130304241975
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 10.563660778054206,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.20541546286653264,
+            "sd": 0.023897532601737066,
+            "mcse": 0.003778531673980932,
+            "mean_ci95": [
+              0.19777266115850012,
+              0.21305826457456517
+            ],
+            "target": 0.20237532832398505,
+            "error": 0.00304013454254759,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.010682936250580116,
+            "passed": true
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.5432883019531256,
+            "sd": 0.6928413605489491,
+            "mcse": 0.10954783782523035,
+            "mean_ci95": [
+              1.3217068850743725,
+              1.7648697188318787
+            ],
+            "target": 15.4619061534295,
+            "error": -13.918617851476373,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 14.140199268355126,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.20666252049936631,
+            "sd": 0.03820792124158425,
+            "mcse": 0.0060412027891867375,
+            "mean_ci95": [
+              0.19444303447157754,
+              0.2188820065271551
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.2211933521183351,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.23341283814612387,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.007608166421191995,
+            "sd": 0.030570491776978043,
+            "mcse": 0.00483361916033494,
+            "mean_ci95": [
+              -0.0021687511653331994,
+              0.01738508400771719
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.18733088951332005,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.01738508400771719,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 10.495844712964159,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.20201384927921645,
+            "sd": 0.025670067321829936,
+            "mcse": 0.004058794021342057,
+            "mean_ci95": [
+              0.1938041634659484,
+              0.2102235350924845
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.0003614790447686034,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.008571164858036662,
+            "passed": true
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.5230984239322767,
+            "sd": 0.5722346782079264,
+            "mcse": 0.09047824696352834,
+            "mean_ci95": [
+              1.3400888953383043,
+              1.706107952526249
+            ],
+            "target": 15.4619061534295,
+            "error": -13.938807729497222,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 14.121817258091195,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.20805537284038128,
+            "sd": 0.028311989512202786,
+            "mcse": 0.004476518597468016,
+            "mean_ci95": [
+              0.19900075931990702,
+              0.21710998636085554
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.21980049977732014,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.2288551132977944,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.0036701170252561232,
+            "sd": 0.03348756139969794,
+            "mcse": 0.005294848365389087,
+            "mean_ci95": [
+              -0.007039724686387868,
+              0.014379958736900116
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.1833928401173842,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.014379958736900116,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.20344961811214873,
+            "sd": 0.030727818162170125,
+            "mcse": 0.004858494645997339,
+            "mean_ci95": [
+              0.1936223851066427,
+              0.21327685111765476
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.4897518304568604,
+            "sd": 0.747278384496167,
+            "mcse": 0.11815508706094727,
+            "mean_ci95": [
+              1.2507606087025294,
+              1.7287430522111915
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.19639176645428602,
+            "sd": 0.042721505062000904,
+            "mcse": 0.006754863053316789,
+            "mean_ci95": [
+              0.18272876629025037,
+              0.21005476661832168
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": -0.0019041809697627845,
+            "sd": 0.04492346010315489,
+            "mcse": 0.007103022715083609,
+            "mean_ci95": [
+              -0.01627140052037726,
+              0.012463038580851692
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": 0.0009832367355394876,
+          "sd": 0.0029475820984083585,
+          "mcse": 0.00046605365106544924,
+          "mean_ci95": [
+            4.055424727942257e-05,
+            0.0019259192237995526
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.005187152998899772,
+          "sd": 0.001151124613373567,
+          "mcse": 0.00018200878244705967,
+          "mean_ci95": [
+            0.004819005487277158,
+            0.0055553005105223865
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": -0.0024233624069616433,
+            "turnover_difference": 0.00410248660739293
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": 0.0015564459999565794,
+            "turnover_difference": 0.007173049883319807
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": -0.001415530743602622,
+            "turnover_difference": 0.005486006817826891
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": -0.002746519667076869,
+            "turnover_difference": 0.005197618511821239
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": -0.006063348542806518,
+            "turnover_difference": 0.006123550354860695
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": 0.0006511770710580511,
+            "turnover_difference": 0.006397838010329074
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": 0.0020511309336392614,
+            "turnover_difference": 0.004609314340373122
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": -0.002214946148873631,
+            "turnover_difference": 0.004068918011513684
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": -0.0010271809260179177,
+            "turnover_difference": 0.003739779652154579
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 0.0014075447556856913,
+            "turnover_difference": 0.00498342419312843
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": 0.0026411958700778837,
+            "turnover_difference": 0.003207329798661146
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": 0.000918124743659432,
+            "turnover_difference": 0.004525060918701307
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": 0.008454953808370386,
+            "turnover_difference": 0.005651483083347758
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.0016933727752649064,
+            "turnover_difference": 0.004773251137323353
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": -0.00032603207830386727,
+            "turnover_difference": 0.0034843448697573567
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.00010010009761243777,
+            "turnover_difference": 0.005737769214998141
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": -0.003154211590990663,
+            "turnover_difference": 0.004191472034644574
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": -0.0005197429864252923,
+            "turnover_difference": 0.003802045902319487
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": -0.0012096629936418635,
+            "turnover_difference": 0.00296798616032741
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": -9.048366046149336e-05,
+            "turnover_difference": 0.005502591480448141
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": 0.0010934737299534425,
+            "turnover_difference": 0.004891862229827057
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": -0.0012106811832250375,
+            "turnover_difference": 0.004843800351094878
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": 0.0007751895467174863,
+            "turnover_difference": 0.00707431691135374
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": 0.0009513925306036675,
+            "turnover_difference": 0.005090696487151658
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.0004911195806707735,
+            "turnover_difference": 0.004234511189785968
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.0016030720793917819,
+            "turnover_difference": 0.006688416382645279
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": 0.000988935122274076,
+            "turnover_difference": 0.005576219662088676
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 0.002866069106060326,
+            "turnover_difference": 0.006422375338453967
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.0011366992714161028,
+            "turnover_difference": 0.006242439939972574
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": 0.002463447615906278,
+            "turnover_difference": 0.004569591497399675
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": 0.0013810913752041742,
+            "turnover_difference": 0.006138607312832459
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 0.0021254233623286822,
+            "turnover_difference": 0.006933784773620763
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": 0.0017421158355960253,
+            "turnover_difference": 0.004949898636725063
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": -0.000539652667155055,
+            "turnover_difference": 0.005000899890508469
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": 0.0030495117564379726,
+            "turnover_difference": 0.004706292672054316
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": 0.00434983550885909,
+            "turnover_difference": 0.007142213835269445
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": 0.007476402201241045,
+            "turnover_difference": 0.005009760997460443
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": -0.00024380479170443836,
+            "turnover_difference": 0.003619833949077368
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.009925029474823405,
+            "turnover_difference": 0.007116519011235355
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 0.0006217756560174537,
+            "turnover_difference": 0.005508757904184619
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": 0.0,
+            "sd": 0.0,
+            "mcse": 0.0,
+            "mean_ci95": [
+              0.0,
+              0.0
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": 0.0,
+            "sd": 0.0,
+            "mcse": 0.0,
+            "mean_ci95": [
+              0.0,
+              0.0
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 46,
+      "parameters": {
+        "kappa": 0.005850504821724432,
+        "beta": 0.0006011079460456156,
+        "noise_sigma": 0.005169759240898813
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 10.359044380211113,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.16925980973227342,
+            "sd": 0.019919920711247072,
+            "mcse": 0.003149616012875101,
+            "mean_ci95": [
+              0.16288911002142856,
+              0.17563050944311828
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.033115518591711635,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.0394862183025565,
+            "passed": true
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 2.1439194114924818,
+            "sd": 0.681963780114558,
+            "mcse": 0.10782794134501238,
+            "mean_ci95": [
+              1.9258168136076688,
+              2.3620220093772946
+            ],
+            "target": 15.4619061534295,
+            "error": -13.317986741937018,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 13.536089339821832,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.23041227067571546,
+            "sd": 0.025445646893317693,
+            "mcse": 0.004023310035963573,
+            "mean_ci95": [
+              0.22227435799747916,
+              0.23855018335395176
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.19744360194198596,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.20558151462022226,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.009999581459267184,
+            "sd": 0.029235858875626537,
+            "mcse": 0.004622595169911461,
+            "mean_ci95": [
+              0.0006495001820814843,
+              0.01934966273645288
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.18972230455139524,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.01934966273645288,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 11.528814252353108,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.16585711979247292,
+            "sd": 0.025878198826845677,
+            "mcse": 0.004091702501776482,
+            "mean_ci95": [
+              0.15758087029463794,
+              0.1741333692903079
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.036518208531512136,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.04479445802934712,
+            "passed": true
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.9426793523083148,
+            "sd": 0.7596161636732726,
+            "mcse": 0.12010586123433985,
+            "mean_ci95": [
+              1.6997423173464203,
+              2.1856163872702092
+            ],
+            "target": 15.4619061534295,
+            "error": -13.519226801121185,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 13.76216383608308,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.21481519785802786,
+            "sd": 0.034922207868532666,
+            "mcse": 0.005521685889320862,
+            "mean_ci95": [
+              0.20364653394640345,
+              0.22598386176965227
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.21304067475967356,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.22420933867129797,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.007761111548015123,
+            "sd": 0.03839227764262624,
+            "mcse": 0.006070352095612944,
+            "mean_ci95": [
+              -0.004517334517207302,
+              0.020039557613237547
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.18748383464014318,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.020039557613237547,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.1658397154629812,
+            "sd": 0.030492004663116485,
+            "mcse": 0.004821209257996165,
+            "mean_ci95": [
+              0.1560878992732352,
+              0.17559153165272723
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.7877312687916311,
+            "sd": 0.9295250222611997,
+            "mcse": 0.14697081062320536,
+            "mean_ci95": [
+              1.4904547446336314,
+              2.085007792949631
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.19565784854286195,
+            "sd": 0.050819949722197374,
+            "mcse": 0.00803533958486925,
+            "mean_ci95": [
+              0.17940484012513497,
+              0.21191085696058892
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.0015552658983331857,
+            "sd": 0.04697688316851937,
+            "mcse": 0.007427697409407437,
+            "mean_ci95": [
+              -0.013468670208455808,
+              0.01657920200512218
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": 0.0002263517427483968,
+          "sd": 0.00309153446985956,
+          "mcse": 0.000488814519483869,
+          "mean_ci95": [
+            -0.0007623689473937573,
+            0.0012150724328905509
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.004903587153147583,
+          "sd": 0.0010197794007410972,
+          "mcse": 0.00016124128086317344,
+          "mean_ci95": [
+            0.004577445878410545,
+            0.005229728427884621
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": -5.934103403859581e-05,
+            "turnover_difference": 0.004625584481587931
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": 0.0030848759437838436,
+            "turnover_difference": 0.006396809784407126
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 0.0003226340951818507,
+            "turnover_difference": 0.00570778630004358
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": -0.002016986947895816,
+            "turnover_difference": 0.004395487241738057
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": 0.000473247391319237,
+            "turnover_difference": 0.005964025761120116
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": -0.0008418479226662834,
+            "turnover_difference": 0.006757818557926412
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": -0.0012211355326193774,
+            "turnover_difference": 0.005841686708450686
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": -0.0010806882270532059,
+            "turnover_difference": 0.004364484995288617
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": -0.0007939373915052117,
+            "turnover_difference": 0.00367574649955682
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 0.0032121722959567167,
+            "turnover_difference": 0.004630254848814477
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": 0.00764734463739572,
+            "turnover_difference": 0.0029753746426166156
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": -0.0003084079344272128,
+            "turnover_difference": 0.004726995822875946
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": 0.0024947127984609463,
+            "turnover_difference": 0.005444047789278789
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": -0.010481762327952088,
+            "turnover_difference": 0.004842262472541811
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": -0.0004764963738025374,
+            "turnover_difference": 0.004422066940202987
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.0020971406357598588,
+            "turnover_difference": 0.003909715328343388
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": -0.0007633603053022325,
+            "turnover_difference": 0.00548900459515405
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": -0.001318815720166816,
+            "turnover_difference": 0.003502662755088079
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": -0.000494061535544349,
+            "turnover_difference": 0.003653777674405896
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": -0.00030409171351072906,
+            "turnover_difference": 0.004478178495527715
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": -0.0018635353085059703,
+            "turnover_difference": 0.004436833813378095
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": -0.002588198819297449,
+            "turnover_difference": 0.00430346996208613
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": -0.0027876800675331603,
+            "turnover_difference": 0.0057900471098818185
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": -0.00013591794444170469,
+            "turnover_difference": 0.005321129918927275
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.009404622188435935,
+            "turnover_difference": 0.0038391594356407474
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.002835121111953831,
+            "turnover_difference": 0.007252876888846405
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": -0.0010422766163134256,
+            "turnover_difference": 0.005802444268293801
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 0.002649624984152943,
+            "turnover_difference": 0.005598094191279636
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.001244817746094723,
+            "turnover_difference": 0.005912524421171912
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": 0.0011877598715420712,
+            "turnover_difference": 0.0038590384028463
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": -0.002301551210549535,
+            "turnover_difference": 0.004450180737203081
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 0.001335710279206398,
+            "turnover_difference": 0.0061548393316469
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": -0.00237293459375601,
+            "turnover_difference": 0.0044342308850582185
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": -0.0004919720012948325,
+            "turnover_difference": 0.005356582598637777
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": -0.002671733211314614,
+            "turnover_difference": 0.003780045727174955
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": 0.0004097765647703422,
+            "turnover_difference": 0.005888036161183427
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": 0.003857851190020717,
+            "turnover_difference": 0.003709828640075623
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": 0.001571917720938537,
+            "turnover_difference": 0.0035534608376580692
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.0005592783348057906,
+            "turnover_difference": 0.006103431790229541
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 0.0010821946596475673,
+            "turnover_difference": 0.00479345930971449
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": -0.0007568849927910906,
+            "sd": 0.00380643288514432,
+            "mcse": 0.0006018498838811076,
+            "mean_ci95": [
+              -0.001974241288142586,
+              0.00046047130256040474
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": -0.00028356584575218985,
+            "sd": 0.0007413189762296342,
+            "mcse": 0.00011721282187949328,
+            "mean_ci95": [
+              -0.0005206511562797271,
+              -4.6480535224652605e-05
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 4,
+      "parameters": {
+        "kappa": 0.0024880231534171937,
+        "beta": 0.0029433528229415545,
+        "noise_sigma": 0.005152586988253133
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 10.882760725986989,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.16255852986388336,
+            "sd": 0.018564337675105822,
+            "mcse": 0.0029352795152904664,
+            "mean_ci95": [
+              0.15662136664053544,
+              0.16849569308723128
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.03981679846010169,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.04575396168344961,
+            "passed": true
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 2.2713763072784614,
+            "sd": 0.678244748199232,
+            "mcse": 0.10723991076784793,
+            "mean_ci95": [
+              2.054463113502783,
+              2.48828950105414
+            ],
+            "target": 15.4619061534295,
+            "error": -13.190529846151037,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 13.407443039926715,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.230408161342511,
+            "sd": 0.02794620138711155,
+            "mcse": 0.004418682416651471,
+            "mean_ci95": [
+              0.22147053253982396,
+              0.23934579014519802
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.19744771127519042,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.20638534007787745,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.030892635070050883,
+            "sd": 0.03015384444491487,
+            "mcse": 0.004767741432817334,
+            "mean_ci95": [
+              0.021248967764808203,
+              0.04053630237529356
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.21061535816217894,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.04053630237529356,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 12.356369212713195,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.15955735556469855,
+            "sd": 0.025258032088430412,
+            "mcse": 0.003993645530652978,
+            "mean_ci95": [
+              0.1514794450120014,
+              0.1676352661173957
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.042817972759286504,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.050895883311983664,
+            "passed": true
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.9129676025676616,
+            "sd": 0.7970526069350169,
+            "mcse": 0.1260250826444786,
+            "mean_ci95": [
+              1.6580578122057923,
+              2.167877392929531
+            ],
+            "target": 15.4619061534295,
+            "error": -13.548938550861838,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 13.803848341223707,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.21109657894843253,
+            "sd": 0.04368743015786738,
+            "mcse": 0.006907589220919517,
+            "mean_ci95": [
+              0.19712466095193482,
+              0.22506849694493025
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.21675929366926888,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.2307312116657666,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.028124742462605636,
+            "sd": 0.03902861988654514,
+            "mcse": 0.006170966638721252,
+            "mean_ci95": [
+              0.015642784274614387,
+              0.040606700650596884
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.20784746555473368,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.040606700650596884,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.15941538538432218,
+            "sd": 0.031370648081378516,
+            "mcse": 0.004960134980637365,
+            "mean_ci95": [
+              0.14938256539683026,
+              0.1694482053718141
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.6116339958778312,
+            "sd": 0.9861142901353172,
+            "mcse": 0.15591835950338565,
+            "mean_ci95": [
+              1.2962593458433056,
+              1.9270086459123568
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.1872661972774654,
+            "sd": 0.05638036131190969,
+            "mcse": 0.008914517852443678,
+            "mean_ci95": [
+              0.16923488296082198,
+              0.20529751159410883
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.01823389646203292,
+            "sd": 0.05010794633712424,
+            "mcse": 0.007922761964940198,
+            "mean_ci95": [
+              0.0022085977739357762,
+              0.03425919515013006
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": -0.0003402026309995178,
+          "sd": 0.003735342135494534,
+          "mcse": 0.0005906094494080006,
+          "mean_ci95": [
+            -0.0015348230016049914,
+            0.0008544177396059558
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.0048407103145874705,
+          "sd": 0.0012773902486076982,
+          "mcse": 0.0002019731323244528,
+          "mean_ci95": [
+            0.004432181093743416,
+            0.005249239535431525
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": -0.0005321189798872805,
+            "turnover_difference": 0.0036350240051957194
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": 0.0018116798817578439,
+            "turnover_difference": 0.005709477356991059
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 0.0009401589986815506,
+            "turnover_difference": 0.0063123379903402
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": -0.0010614214306013392,
+            "turnover_difference": 0.0038004133302748586
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": 0.0007387948305421776,
+            "turnover_difference": 0.005748849115389407
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": -5.1670013044818885e-05,
+            "turnover_difference": 0.008428109510342119
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": -0.0004089093611455985,
+            "turnover_difference": 0.005085983922753785
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": -0.0011066444239413165,
+            "turnover_difference": 0.004217563436665107
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": -0.0006547967505703689,
+            "turnover_difference": 0.0036029396596928345
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 0.0005067050864569489,
+            "turnover_difference": 0.004676196099823199
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": 0.00048215984131927403,
+            "turnover_difference": 0.0034362083859984724
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": 8.028007269486603e-05,
+            "turnover_difference": 0.005032861634481842
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": -0.000637908077273569,
+            "turnover_difference": 0.00471856365207142
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.0025781636673930797,
+            "turnover_difference": 0.006751414121778869
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": -0.000598343105054161,
+            "turnover_difference": 0.004426771394351207
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.011458857533653388,
+            "turnover_difference": 0.0063692479580921835
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": 0.00013142261891858908,
+            "turnover_difference": 0.005590672446641742
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": -0.0013197668616698743,
+            "turnover_difference": 0.0033130871302528425
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": -0.0008591043257898667,
+            "turnover_difference": 0.003737745936927675
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": -9.147861120056833e-05,
+            "turnover_difference": 0.004986908619927816
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": -0.0005855953781609413,
+            "turnover_difference": 0.004348139550505614
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": -0.0035560319164625043,
+            "turnover_difference": 0.003949164651800903
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": 0.0012835137590858359,
+            "turnover_difference": 0.006321679262774042
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": -0.0006958208643882136,
+            "turnover_difference": 0.00602812598248835
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": -0.009575618623918314,
+            "turnover_difference": 0.0067098876097430385
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.0026310210741751217,
+            "turnover_difference": 0.006765079957083808
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": -0.00033189758583515583,
+            "turnover_difference": 0.0049165040668633295
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 0.004455350970003269,
+            "turnover_difference": 0.004897581848459724
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.0003985019973012649,
+            "turnover_difference": 0.004880620185737337
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": 0.0015573521933069934,
+            "turnover_difference": 0.003926523998400086
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": -0.0011701242520722188,
+            "turnover_difference": 0.00416684868300931
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 5.299375791606442e-06,
+            "turnover_difference": 0.005721507135469629
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": -0.003326842726095916,
+            "turnover_difference": 0.004204061422390742
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": 0.0002915521892179751,
+            "turnover_difference": 0.004455857457959143
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": -0.00196694607156242,
+            "turnover_difference": 0.0042975300452905915
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": 0.0015601606266565926,
+            "turnover_difference": 0.0038934961615108288
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": -0.0011137492032498586,
+            "turnover_difference": 0.0035649301784452317
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": -0.015573104271917326,
+            "turnover_difference": 0.0014349361951521075
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.00026504709897648415,
+            "turnover_difference": 0.005579320901558611
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 0.00043376577792805793,
+            "turnover_difference": 0.003986241580864018
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": -0.0013234393665390053,
+            "sd": 0.004580430692060604,
+            "mcse": 0.0007242296825726418,
+            "mean_ci95": [
+              -0.0027883321694997937,
+              0.00014145343642178276
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": -0.0003464426843123022,
+            "sd": 0.0012029105789554179,
+            "mcse": 0.00019019686255054646,
+            "mean_ci95": [
+              -0.0007311521512127724,
+              3.826678258816795e-05
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 0,
+      "parameters": {
+        "kappa": 0.02,
+        "beta": 0.002,
+        "noise_sigma": 0.005364
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 11.981301065224596,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.21872850986901157,
+            "sd": 0.024738829615299947,
+            "mcse": 0.003911552411558746,
+            "mean_ci95": [
+              0.2108166483229038,
+              0.22664037141511933
+            ],
+            "target": 0.20237532832398505,
+            "error": 0.01635318154502652,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.02426504309113428,
+            "passed": true
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.2841192871741431,
+            "sd": 0.6684308099351084,
+            "mcse": 0.10568819088130246,
+            "mean_ci95": [
+              1.0703447431234205,
+              1.4978938312248657
+            ],
+            "target": 15.4619061534295,
+            "error": -14.177786866255357,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 14.391561410306078,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.1894514194714153,
+            "sd": 0.0445076715825113,
+            "mcse": 0.007037280777574325,
+            "mean_ci95": [
+              0.1752171755408665,
+              0.20368566340196412
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.2384044531462861,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.25263869707683495,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.010305205126217663,
+            "sd": 0.030748659355133448,
+            "mcse": 0.004861789927943297,
+            "mean_ci95": [
+              0.0004713067838405787,
+              0.020139103468594745
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.19002792821834572,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.020139103468594745,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 11.425933611879076,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.21431193042376648,
+            "sd": 0.0252897040655633,
+            "mcse": 0.003998653309940013,
+            "mean_ci95": [
+              0.20622389068137587,
+              0.2223999701661571
+            ],
+            "target": 0.20237532832398505,
+            "error": 0.011936602099781424,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.020024641842172036,
+            "passed": true
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.3388095166800067,
+            "sd": 0.5849238817134108,
+            "mcse": 0.09248458620206453,
+            "mean_ci95": [
+              1.1517417839257336,
+              1.5258772494342798
+            ],
+            "target": 15.4619061534295,
+            "error": -14.123096636749493,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 14.310164369503767,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.1961063749222645,
+            "sd": 0.03239605194237501,
+            "mcse": 0.005122265566751346,
+            "mean_ci95": [
+              0.18574561487037958,
+              0.2064671349741494
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.23174949769543693,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.24211025774732184,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.004899945109200535,
+            "sd": 0.03220421218891412,
+            "mcse": 0.0050919330384162674,
+            "mean_ci95": [
+              -0.005399461613039244,
+              0.015199351831440314
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.18462266820132858,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.015199351831440314,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.21559545553100593,
+            "sd": 0.03363679843973004,
+            "mcse": 0.0053184448132772445,
+            "mean_ci95": [
+              0.20483788549847343,
+              0.22635302556353842
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 1.2312976907729851,
+            "sd": 0.7421235509712608,
+            "mcse": 0.11734003631606238,
+            "mean_ci95": [
+              0.993955064759702,
+              1.4686403167862683
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.17915998561307309,
+            "sd": 0.0483655516888193,
+            "mcse": 0.0076472651813636145,
+            "mean_ci95": [
+              0.16369193176761562,
+              0.19462803945853055
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": -0.0005416617764627616,
+            "sd": 0.04434241399473137,
+            "mcse": 0.007011151258673835,
+            "mean_ci95": [
+              -0.014723053766386635,
+              0.013639730213461113
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": 0.0028198656515394426,
+          "sd": 0.005306653687205198,
+          "mcse": 0.0008390556202649578,
+          "mean_ci95": [
+            0.0011227154670237001,
+            0.004517015836055185
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.005356388928650852,
+          "sd": 0.0012646054523361091,
+          "mcse": 0.00019995167854248028,
+          "mean_ci95": [
+            0.004951948484016868,
+            0.005760829373284836
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": 0.0005089390658735427,
+            "turnover_difference": 0.0042853023557945374
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": 0.0009041334876264406,
+            "turnover_difference": 0.006438020720667126
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 0.0018584817625924288,
+            "turnover_difference": 0.005220361606251542
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": 0.001253541000526076,
+            "turnover_difference": 0.005430919478775623
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": 0.005514663842454998,
+            "turnover_difference": 0.006265051763945435
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": 0.0031651065152048796,
+            "turnover_difference": 0.006405520569300216
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": 0.0019429791862817514,
+            "turnover_difference": 0.004843600349387536
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": -0.0005484501573759237,
+            "turnover_difference": 0.003886745536883479
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": -0.006026800737934573,
+            "turnover_difference": 0.003397549962202581
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 0.008706017559961698,
+            "turnover_difference": 0.005055275101739906
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": 0.0015884391951788424,
+            "turnover_difference": 0.00342174372896821
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": -0.007021030578809179,
+            "turnover_difference": 0.003591068452990037
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": 0.003938878328808931,
+            "turnover_difference": 0.004956365811967858
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.0015467809841918367,
+            "turnover_difference": 0.005130507418390259
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": -0.00040965579949295283,
+            "turnover_difference": 0.00382261670166599
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.0038757002854962197,
+            "turnover_difference": 0.006391735908955254
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": -0.004286649528349895,
+            "turnover_difference": 0.005080186365492775
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": -0.0007656355578093132,
+            "turnover_difference": 0.003957462784518598
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": 0.0008950850472651539,
+            "turnover_difference": 0.0037722993790999387
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": 0.00023799841466523586,
+            "turnover_difference": 0.006304190372143512
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": 0.01054015271479078,
+            "turnover_difference": 0.0052248047657940805
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": 0.0016576149005232133,
+            "turnover_difference": 0.005001380074313305
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": 0.012962946940161063,
+            "turnover_difference": 0.009169546717621616
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": 0.002670136609211532,
+            "turnover_difference": 0.00499158909160409
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.003350178132740106,
+            "turnover_difference": 0.00419351715879869
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.0016844169462998937,
+            "turnover_difference": 0.006025198998530018
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": 0.0005529895547413399,
+            "turnover_difference": 0.005778716608731596
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 0.007103953432932686,
+            "turnover_difference": 0.007239103923801407
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.024561330115809382,
+            "turnover_difference": 0.007466916333003684
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": 0.002233452232318578,
+            "turnover_difference": 0.005242479989632537
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": 0.0026804861688456416,
+            "turnover_difference": 0.005969806816803314
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 0.0031099102162083503,
+            "turnover_difference": 0.007061942482418926
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": 0.001532101058384111,
+            "turnover_difference": 0.00504442637399348
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": 0.0010099099065400408,
+            "turnover_difference": 0.0048240706395761
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": 0.011962115303889381,
+            "turnover_difference": 0.005305055963066657
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": 0.0033537406694051086,
+            "turnover_difference": 0.007544249612536066
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": 0.001290548541268921,
+            "turnover_difference": 0.004691610039657401
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": -0.00010704452348653248,
+            "turnover_difference": 0.004121423297384658
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.0031957657758266977,
+            "turnover_difference": 0.006071753996082896
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 0.0005713990488112053,
+            "turnover_difference": 0.005631439893543103
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": 0.001836628915999955,
+            "sd": 0.0055932512148560536,
+            "mcse": 0.0008843706682224473,
+            "mean_ci95": [
+              4.7820395439568094e-05,
+              0.003625437436560342
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": 0.0001692359297510786,
+            "sd": 0.0005918257529015443,
+            "mcse": 9.357586785564424e-05,
+            "mean_ci95": [
+              -2.003912849509281e-05,
+              0.00035851098799725
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 41,
+      "parameters": {
+        "kappa": 0.046187059258557976,
+        "beta": 0.0010175334960679544,
+        "noise_sigma": 0.005682987384389927
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 28.76629825632793,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.2853650630709424,
+            "sd": 0.01602477883777926,
+            "mcse": 0.002533740006392418,
+            "mean_ci95": [
+              0.28024009016627854,
+              0.29049003597560624
+            ],
+            "target": 0.20237532832398505,
+            "error": 0.08298973474695734,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.08811470765162119,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.29773092481659597,
+            "sd": 0.2671287250926082,
+            "mcse": 0.04223675998748076,
+            "mean_ci95": [
+              0.21229901389814665,
+              0.3831628357350453
+            ],
+            "target": 15.4619061534295,
+            "error": -15.164175228612903,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.249607139531353,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.0749425912994385,
+            "sd": 0.037821236445471,
+            "mcse": 0.005980062554572953,
+            "mean_ci95": [
+              0.06284677306905195,
+              0.08703840952982506
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.35291328131826294,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.36500909954864946,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": -0.012968529525592193,
+            "sd": 0.02576197952887296,
+            "mcse": 0.004073326617293503,
+            "mean_ci95": [
+              -0.021207610288735815,
+              -0.00472944876244857
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.16675419356653587,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.021207610288735815,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 28.571048007747315,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.2845284283218123,
+            "sd": 0.015334613921984949,
+            "mcse": 0.0024246153516400007,
+            "mean_ci95": [
+              0.2796241808654683,
+              0.2894326757781563
+            ],
+            "target": 0.20237532832398505,
+            "error": 0.08215309999782724,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.08705734745417124,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.32298228292291725,
+            "sd": 0.2723109999977921,
+            "mcse": 0.04305614959555648,
+            "mean_ci95": [
+              0.2358930000842407,
+              0.4100715657615938
+            ],
+            "target": 15.4619061534295,
+            "error": -15.138923870506583,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.226013153345258,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.07498663510633921,
+            "sd": 0.03984133406453262,
+            "mcse": 0.006299468033178848,
+            "mean_ci95": [
+              0.06224475831456652,
+              0.0877285118981119
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.35286923751136223,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.3656111143031349,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": -0.012499947598131788,
+            "sd": 0.02702992796209037,
+            "mcse": 0.004273806867523949,
+            "mean_ci95": [
+              -0.02114453794306323,
+              -0.0038553572532003446
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.16722277549399628,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.02114453794306323,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.2849315567053228,
+            "sd": 0.01997501295566692,
+            "mcse": 0.0031583268615639724,
+            "mean_ci95": [
+              0.2785432376399291,
+              0.29131987577071644
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.29008007274323483,
+            "sd": 0.33766336346189557,
+            "mcse": 0.0533892655466434,
+            "mean_ci95": [
+              0.18209009009460775,
+              0.3980700553918619
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.07096538216443445,
+            "sd": 0.051131504788779654,
+            "mcse": 0.008084600766217519,
+            "mean_ci95": [
+              0.05461273360248403,
+              0.08731803072638486
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": -0.016962586089587495,
+            "sd": 0.039137819018549486,
+            "mcse": 0.006188232537503608,
+            "mean_ci95": [
+              -0.029479467854272086,
+              -0.004445704324902903
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": 0.003112442132025746,
+          "sd": 0.0025436253275285706,
+          "mcse": 0.00040218247745410377,
+          "mean_ci95": [
+            0.0022989512866814408,
+            0.003925932977370051
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.005444428075835105,
+          "sd": 0.0011259954627245972,
+          "mcse": 0.00017803551486124752,
+          "mean_ci95": [
+            0.00508431725648119,
+            0.00580453889518902
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": 0.0020048624315002206,
+            "turnover_difference": 0.00530679591856989
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": 0.007017012188534566,
+            "turnover_difference": 0.005946517709354365
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 0.0014717876159863197,
+            "turnover_difference": 0.005377451131285321
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": 0.0005040828345965753,
+            "turnover_difference": 0.005081059980188693
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": 0.000961349755297547,
+            "turnover_difference": 0.006596235601535952
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": 0.002328505691429672,
+            "turnover_difference": 0.006673074271707616
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": 0.0021700513163468993,
+            "turnover_difference": 0.005251741133078303
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": 0.0018336194958814,
+            "turnover_difference": 0.0039699342868453474
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": 0.000687674167617669,
+            "turnover_difference": 0.004416371383421644
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 0.005696213974335729,
+            "turnover_difference": 0.006364767437438468
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": 0.0013436658519628275,
+            "turnover_difference": 0.003385789391974689
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": 0.0017458195031686552,
+            "turnover_difference": 0.00555234250694546
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": 0.003332718938950152,
+            "turnover_difference": 0.006511740694152057
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.005017303437410581,
+            "turnover_difference": 0.006275072923726907
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": 0.0008663009194141424,
+            "turnover_difference": 0.004223582483941418
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.001055052448212912,
+            "turnover_difference": 0.0056782181357730305
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": 0.0068426594384112804,
+            "turnover_difference": 0.004814165989414448
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": 0.008467505776406092,
+            "turnover_difference": 0.004564666101315909
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": 0.000612134745577364,
+            "turnover_difference": 0.002778294339376916
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": 0.011191595395902254,
+            "turnover_difference": 0.007353888059256769
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": 0.002641181830480177,
+            "turnover_difference": 0.005778061611877702
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": 0.009045673111482189,
+            "turnover_difference": 0.005924147284644174
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": 0.00126302834171782,
+            "turnover_difference": 0.006984233093033601
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": 0.0041244140945471686,
+            "turnover_difference": 0.004292583890356874
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.003430190388327703,
+            "turnover_difference": 0.005279281150473866
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.0019062333214449056,
+            "turnover_difference": 0.004306505847971778
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": 0.001818314546278399,
+            "turnover_difference": 0.006156992691237678
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 0.0015964710994245124,
+            "turnover_difference": 0.006278219766020443
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.001566051876176977,
+            "turnover_difference": 0.0061167463326907145
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": 0.0019311327003029288,
+            "turnover_difference": 0.004510979898332296
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": 0.0040115565883048765,
+            "turnover_difference": 0.007080570412453774
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 0.0017708951370840054,
+            "turnover_difference": 0.006772343136771233
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": 0.0032784142644266545,
+            "turnover_difference": 0.005996244493918473
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": 0.0015139206916330306,
+            "turnover_difference": 0.005585042805428944
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": 0.0035808587885109433,
+            "turnover_difference": 0.00658386777134172
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": 0.006043954483642144,
+            "turnover_difference": 0.00510456027304057
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": 0.004916219032087776,
+            "turnover_difference": 0.002645238068619285
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": 0.002409640529833279,
+            "turnover_difference": 0.004814467771159264
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.001473689474902895,
+            "turnover_difference": 0.005929050268294822
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 0.0010259290534785914,
+            "turnover_difference": 0.005516276986433796
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": 0.0021292053964862582,
+            "sd": 0.0037945248362475244,
+            "mcse": 0.0005999670560309811,
+            "mean_ci95": [
+              0.0009156574799312062,
+              0.0033427533130413103
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": 0.00025727507693533295,
+            "sd": 0.0010213155245281547,
+            "mcse": 0.0001614841633599267,
+            "mean_ci95": [
+              -6.93574740225238e-05,
+              0.0005839076278931897
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 23,
+      "parameters": {
+        "kappa": 0.007462524488544259,
+        "beta": 0.0025799589427818585,
+        "noise_sigma": 0.0045907376872147436
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 33.1800403282255,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.10102672269196997,
+            "sd": 0.005754824674029796,
+            "mcse": 0.0009099176752435099,
+            "mean_ci95": [
+              0.09918624047227396,
+              0.10286720491166597
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.10134860563201509,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.10318908785171109,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.5604799976762055,
+            "sd": 0.9306441046030595,
+            "mcse": 0.14714775307768296,
+            "mean_ci95": [
+              0.2628455736221648,
+              0.8581144217302461
+            ],
+            "target": 15.4619061534295,
+            "error": -14.901426155753294,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.199060579807334,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.07011312193434205,
+            "sd": 0.04954084621622812,
+            "mcse": 0.007833095562770767,
+            "mean_ci95": [
+              0.05426919066374537,
+              0.08595705320493872
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.35774275068335937,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.37358668195395606,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.02655613243385776,
+            "sd": 0.02622444226005491,
+            "mcse": 0.00414644839546736,
+            "mean_ci95": [
+              0.018169148913944933,
+              0.03494311595377059
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.20627885552598582,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.03494311595377059,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 33.28077881412092,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.10036290782766573,
+            "sd": 0.004781000641681658,
+            "mcse": 0.0007559425761220296,
+            "mean_ci95": [
+              0.0988338696428745,
+              0.10189194601245696
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.10201242049631933,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.10354145868111056,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.5243528142638791,
+            "sd": 0.786811068074517,
+            "mcse": 0.12440575316726334,
+            "mean_ci95": [
+              0.27271842693212106,
+              0.7759872015956373
+            ],
+            "target": 15.4619061534295,
+            "error": -14.93755333916562,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.189187726497378,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.07126701921861586,
+            "sd": 0.04775950177602851,
+            "mcse": 0.007551440276355349,
+            "mean_ci95": [
+              0.05599278953843201,
+              0.08654124889879972
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.3565888533990855,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.3718630830792694,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.023941887845563052,
+            "sd": 0.03443296281993248,
+            "mcse": 0.005444329454944044,
+            "mean_ci95": [
+              0.012929692091359047,
+              0.03495408359976706
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.20366461093769112,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.03495408359976706,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.099468649651631,
+            "sd": 0.004175764133372865,
+            "mcse": 0.0006602462816548692,
+            "mean_ci95": [
+              0.09813317549273967,
+              0.10080412381052234
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.2671078646681774,
+            "sd": 0.47316172254285865,
+            "mcse": 0.07481343724220355,
+            "mean_ci95": [
+              0.11578340446163221,
+              0.41843232487472254
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.053626983299721875,
+            "sd": 0.03945437904435559,
+            "mcse": 0.006238285072389057,
+            "mean_ci95": [
+              0.04100886072719966,
+              0.06624510587224408
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.0167024548570712,
+            "sd": 0.04736526216768282,
+            "mcse": 0.0074891055210440935,
+            "mean_ci95": [
+              0.0015543091204581385,
+              0.03185060059368426
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": -0.00028645078780229936,
+          "sd": 0.0005919304984680624,
+          "mcse": 9.359242958389433e-05,
+          "mean_ci95": [
+            -0.0004757593453058223,
+            -9.714223029877637e-05
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.005030644546889181,
+          "sd": 0.0004808896959905177,
+          "mcse": 7.603533713179888e-05,
+          "mean_ci95": [
+            0.004876848560870757,
+            0.005184440532907605
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": -0.0015634837408587537,
+            "turnover_difference": 0.004983214135247556
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": -0.0015094397038723506,
+            "turnover_difference": 0.004543874103784269
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 0.000232922676432476,
+            "turnover_difference": 0.00587755038683007
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": -0.00017027297724063473,
+            "turnover_difference": 0.0054132998624095985
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": -0.0003842936200579433,
+            "turnover_difference": 0.005027861451148266
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": -0.0006801583345868029,
+            "turnover_difference": 0.004650283456698913
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": 0.0001403228938066936,
+            "turnover_difference": 0.005537748042507583
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": 3.3863178662593696e-05,
+            "turnover_difference": 0.004901354474119213
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": 8.68332086667728e-05,
+            "turnover_difference": 0.0050216565135884975
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": -0.0007839421786615258,
+            "turnover_difference": 0.004643274450655585
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": -0.00020032855529050764,
+            "turnover_difference": 0.004672166891741596
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": -0.001520407707990959,
+            "turnover_difference": 0.004562848399411727
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": -0.0003824658487264071,
+            "turnover_difference": 0.0049804801592781625
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.00018587218362994817,
+            "turnover_difference": 0.005550231811189979
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": 0.0001103984323045093,
+            "turnover_difference": 0.0049020783474561375
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": -0.0001647464076905275,
+            "turnover_difference": 0.004839716422043415
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": 0.0001903346894150254,
+            "turnover_difference": 0.0052200552313639015
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": -0.00198547855629988,
+            "turnover_difference": 0.005133419521385761
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": -8.199681992543395e-05,
+            "turnover_difference": 0.005635492663819214
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": 0.00016386115331168405,
+            "turnover_difference": 0.0055223599471424245
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": 8.708844094661161e-05,
+            "turnover_difference": 0.004927349898465251
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": -0.0003272315339206411,
+            "turnover_difference": 0.004378575883943928
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": -0.0001851528277689446,
+            "turnover_difference": 0.0053314245867133875
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": -0.000147288344914967,
+            "turnover_difference": 0.005090746820158344
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.00010890062547327939,
+            "turnover_difference": 0.004255485776332377
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.00025837067038671224,
+            "turnover_difference": 0.006032619756170816
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": 0.00024845475573162523,
+            "turnover_difference": 0.005754887172569674
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": -0.0004003157192966761,
+            "turnover_difference": 0.005011150709169632
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.00016577808114121018,
+            "turnover_difference": 0.005997196240762857
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": -0.0017211273678635897,
+            "turnover_difference": 0.005352053265676553
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": 0.00022129619815684787,
+            "turnover_difference": 0.005424973401221368
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": -2.8752375167126476e-05,
+            "turnover_difference": 0.004976294959024907
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": 7.317283878854886e-05,
+            "turnover_difference": 0.004686765279909869
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": -9.355511697030361e-05,
+            "turnover_difference": 0.004841986039662016
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": -9.556805182676931e-05,
+            "turnover_difference": 0.004999389248437708
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": -0.0005095318552601202,
+            "turnover_difference": 0.00417832918626828
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": -0.0006603344887584905,
+            "turnover_difference": 0.004159657509968898
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": 1.4026942639383533e-05,
+            "turnover_difference": 0.004669592026580814
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 7.707235035600557e-05,
+            "turnover_difference": 0.005128249095059247
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": -0.00026072869899254614,
+            "turnover_difference": 0.004410088747649456
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": -0.0012696875233417868,
+            "sd": 0.0030177541661236826,
+            "mcse": 0.00047714882917064886,
+            "mean_ci95": [
+              -0.0022348121276114298,
+              -0.0003045629190721439
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": -0.0001565084520105911,
+            "sd": 0.0012101437382410717,
+            "mcse": 0.00019134052545161957,
+            "mean_ci95": [
+              -0.0005435311954766447,
+              0.00023051429145546254
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 24,
+      "parameters": {
+        "kappa": 0.003977495501548724,
+        "beta": 0.0023351912826467163,
+        "noise_sigma": 0.004292818712915322
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 39.59903906701359,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08981740107200055,
+            "sd": 0.0026189975327858507,
+            "mcse": 0.00041409986949823987,
+            "mean_ci95": [
+              0.08897980502597805,
+              0.09065499711802305
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.1125579272519845,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.113395523298007,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.1556834651484607,
+            "sd": 0.5717957390741786,
+            "mcse": 0.09040884459268712,
+            "mean_ci95": [
+              -0.02718568390018214,
+              0.3385526141971036
+            ],
+            "target": 15.4619061534295,
+            "error": -15.30622268828104,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.489091837329681,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.03406945631605882,
+            "sd": 0.02882060219458296,
+            "mcse": 0.004556937323626473,
+            "mean_ci95": [
+              0.02485218056838294,
+              0.043286732063734706
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.3937864163016426,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.40300369204931846,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.02914726869132639,
+            "sd": 0.023721767554316833,
+            "mcse": 0.0037507407798361603,
+            "mean_ci95": [
+              0.02156067937254019,
+              0.03673385801011259
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.20886999178345445,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.03673385801011259,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 39.616329770708475,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08945963144461459,
+            "sd": 0.002334328568737205,
+            "mcse": 0.0003690897542205245,
+            "mean_ci95": [
+              0.08871307695007413,
+              0.09020618593915505
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.11291569687937046,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.11366225137391092,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.15809249583126903,
+            "sd": 0.3249446583826649,
+            "mcse": 0.05137826169972734,
+            "mean_ci95": [
+              0.05417015240395806,
+              0.26201483925858
+            ],
+            "target": 15.4619061534295,
+            "error": -15.30381365759823,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.40773600102554,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.03496803306715707,
+            "sd": 0.02336854058570521,
+            "mcse": 0.0036948906922456837,
+            "mean_ci95": [
+              0.02749441121342338,
+              0.042441654920890755
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.39288783955054435,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.40036146140427803,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.02300207257495824,
+            "sd": 0.032022026950204986,
+            "mcse": 0.00506312702289715,
+            "mean_ci95": [
+              0.012760931518751416,
+              0.03324321363116506
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.2027247956670863,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.03324321363116506,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08922077030630511,
+            "sd": 0.0025973992837873554,
+            "mcse": 0.0004106848864829051,
+            "mean_ci95": [
+              0.08839008171541982,
+              0.0900514588971904
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.05728754900890409,
+            "sd": 0.212837101087093,
+            "mcse": 0.03365250050113566,
+            "mean_ci95": [
+              -0.010781058191275561,
+              0.12535615620908375
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.025986227790417083,
+            "sd": 0.019879067839582296,
+            "mcse": 0.003143156606704139,
+            "mean_ci95": [
+              0.019628593461783063,
+              0.0323438621190511
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.016191941376131728,
+            "sd": 0.0444350344382118,
+            "mcse": 0.007025795836638487,
+            "mean_ci95": [
+              0.0019809279313309815,
+              0.030402954820932474
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": 3.64986412832384e-05,
+          "sd": 0.00019001923175999418,
+          "mcse": 3.0044678579849367e-05,
+          "mean_ci95": [
+            -2.4272457275645877e-05,
+            9.726973984212269e-05
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.0048215354581039385,
+          "sd": 0.00045899719662708137,
+          "mcse": 7.257382904868662e-05,
+          "mean_ci95": [
+            0.00467474103305486,
+            0.004968329883153017
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": -0.00021752076506388607,
+            "turnover_difference": 0.004332793563773717
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": -0.0003634275095070333,
+            "turnover_difference": 0.004605306629195893
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 0.00010173660795417816,
+            "turnover_difference": 0.0052372060822293565
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": 6.298760718147223e-05,
+            "turnover_difference": 0.0051328211438912905
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": 9.823334808339856e-06,
+            "turnover_difference": 0.004586210019103983
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": -8.377720879047812e-05,
+            "turnover_difference": 0.004780716218875394
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": 0.00021294701702824492,
+            "turnover_difference": 0.005414496818278332
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": 0.00010007182208116028,
+            "turnover_difference": 0.004659328585313913
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": 0.0001270671209162716,
+            "turnover_difference": 0.004822275129357317
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 3.080232241303715e-05,
+            "turnover_difference": 0.004735483777111013
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": -0.0004910437053172595,
+            "turnover_difference": 0.003954821617552388
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": -0.00031951056922123466,
+            "turnover_difference": 0.0046038580557389505
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": -0.00029945447379778334,
+            "turnover_difference": 0.004663518188670605
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.00020818931395202855,
+            "turnover_difference": 0.005414395696956759
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": 0.00017203935377724244,
+            "turnover_difference": 0.004887507939618965
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.00012190941205650341,
+            "turnover_difference": 0.004805178350407509
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": 0.00015912227432843262,
+            "turnover_difference": 0.0051683477074208894
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": -5.349810872549987e-05,
+            "turnover_difference": 0.004810563190162341
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": 0.00025918462883182947,
+            "turnover_difference": 0.005364897158357661
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": -0.00022957941919252156,
+            "turnover_difference": 0.005469609651426864
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": 0.00015550117335613733,
+            "turnover_difference": 0.0047073578278495135
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": -4.962056616136801e-05,
+            "turnover_difference": 0.004576099327236606
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": -2.7223240832430218e-06,
+            "turnover_difference": 0.005106132396532084
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": 0.00012284234408860284,
+            "turnover_difference": 0.004398033012546987
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.00016933946992898907,
+            "turnover_difference": 0.004148118591302062
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.0002716303761896022,
+            "turnover_difference": 0.0057673675837549565
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": 0.00024725143871713595,
+            "turnover_difference": 0.005525999043230194
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 8.101017465170224e-05,
+            "turnover_difference": 0.004545531167698319
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.00018724508274010898,
+            "turnover_difference": 0.005692946223479017
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": -6.183819407951097e-06,
+            "turnover_difference": 0.004945162676762559
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": 0.00026471057215662896,
+            "turnover_difference": 0.004960444570569218
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 0.00019747004940914858,
+            "turnover_difference": 0.0048946660650468835
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": 8.796257812544728e-05,
+            "turnover_difference": 0.004418796763680448
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": 6.513559446374995e-05,
+            "turnover_difference": 0.00457195287624898
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": 0.00018744943018966786,
+            "turnover_difference": 0.005247772292758565
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": -4.3351047957607136e-05,
+            "turnover_difference": 0.003983140012734983
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": -0.0002449479429035284,
+            "turnover_difference": 0.00433608497507168
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": 7.3959648858173965e-06,
+            "turnover_difference": 0.004334775171687039
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.0002320655627405105,
+            "turnover_difference": 0.005121732915389997
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 2.169248448694039e-05,
+            "turnover_difference": 0.004129969307134294
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": -0.0009467380942562491,
+            "sd": 0.002980057250101346,
+            "mcse": 0.0004711884234009149,
+            "mean_ci95": [
+              -0.0018998066398957165,
+              6.330451383218267e-06
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": -0.00036561754079583416,
+            "sd": 0.0011711906416201762,
+            "mcse": 0.00018518150008968768,
+            "mean_ci95": [
+              -0.0007401824795860321,
+              8.947397994363737e-06
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 11,
+      "parameters": {
+        "kappa": 0.001483560410874455,
+        "beta": 0.0021217326435188665,
+        "noise_sigma": 0.004098194970353386
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 42.00053756204271,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08454250574520022,
+            "sd": 0.0020441834375977547,
+            "mcse": 0.00032321378090007907,
+            "mean_ci95": [
+              0.08388874416534288,
+              0.08519626732505757
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.11783282257878483,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.11848658415864217,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.08112019814590794,
+            "sd": 0.31667982215582907,
+            "mcse": 0.05007147635147368,
+            "mean_ci95": [
+              -0.02015892242305327,
+              0.18239931871486914
+            ],
+            "target": 15.4619061534295,
+            "error": -15.380785955283592,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.482065075852553,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.02503967355084503,
+            "sd": 0.022004258868631874,
+            "mcse": 0.0034791788124418255,
+            "mean_ci95": [
+              0.01800237015773467,
+              0.03207697694395539
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.4028161990668564,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.40985350245996677,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.029389692701864357,
+            "sd": 0.023754984964977903,
+            "mcse": 0.0037559929136192676,
+            "mean_ci95": [
+              0.021792479939764246,
+              0.036986905463964465
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.20911241579399242,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.036986905463964465,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 42.15097151332392,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08412225251166927,
+            "sd": 0.0018547119446037754,
+            "mcse": 0.0002932557074233986,
+            "mean_ci95": [
+              0.083529086855015,
+              0.08471541816832354
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.11825307581231578,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.11884624146897005,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.09037362784594735,
+            "sd": 0.21091755301472392,
+            "mcse": 0.033348993301792064,
+            "mean_ci95": [
+              0.02291892190204578,
+              0.15782833378984892
+            ],
+            "target": 15.4619061534295,
+            "error": -15.371532525583552,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.438987231527454,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.024673706642918132,
+            "sd": 0.01736567783277566,
+            "mcse": 0.0027457547532133853,
+            "mean_ci95": [
+              0.01911989343494564,
+              0.030227519850890623
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.4031821659747833,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.4087359791827558,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.022468011582413815,
+            "sd": 0.031247441070748918,
+            "mcse": 0.00494065424177286,
+            "mean_ci95": [
+              0.012474595108538744,
+              0.032461428056288884
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.20219073467454188,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.032461428056288884,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08406653184087534,
+            "sd": 0.0022935214759494194,
+            "mcse": 0.0003626375863255629,
+            "mean_ci95": [
+              0.08333302808775057,
+              0.08480003559400011
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.03757255915800409,
+            "sd": 0.2063037535611094,
+            "mcse": 0.03261948755475894,
+            "mean_ci95": [
+              -0.028406582135258956,
+              0.10355170045126713
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.018608400401311707,
+            "sd": 0.017971116688889274,
+            "mcse": 0.002841483041677684,
+            "mean_ci95": [
+              0.012860958453471818,
+              0.024355842349151596
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.015492590484908721,
+            "sd": 0.04317218985706841,
+            "mcse": 0.0068261225762777655,
+            "mean_ci95": [
+              0.0016854543308137439,
+              0.0292997266390037
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": -1.9651077254607617e-05,
+          "sd": 0.0007170735113602955,
+          "mcse": 0.00011337927728365795,
+          "mean_ci95": [
+            -0.00024898231193659274,
+            0.00020968015742737752
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.0042848832962350996,
+          "sd": 0.0005339510103288797,
+          "mcse": 8.442506757936759e-05,
+          "mean_ci95": [
+            0.004114117478618823,
+            0.004455649113851376
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": -9.993156996102037e-05,
+            "turnover_difference": 0.003575629040415862
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": 3.5096244680066224e-05,
+            "turnover_difference": 0.004115095045998836
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 4.413821254792283e-05,
+            "turnover_difference": 0.00473030849210853
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": -4.930809695408156e-06,
+            "turnover_difference": 0.004190382980360091
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": 1.3499642765743558e-05,
+            "turnover_difference": 0.0038856421084218704
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": 6.366528212743694e-05,
+            "turnover_difference": 0.005092555120803317
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": 0.0002521872368595607,
+            "turnover_difference": 0.005189076538938242
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": 8.599332469995391e-05,
+            "turnover_difference": 0.0037617311494005518
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": 0.00013927426227312856,
+            "turnover_difference": 0.0043418061403241795
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 9.741547371065751e-05,
+            "turnover_difference": 0.00438321958922476
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": -0.00035034101195244305,
+            "turnover_difference": 0.00317838745683241
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": -0.00011834235496296919,
+            "turnover_difference": 0.004365277130811425
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": -3.434843103693186e-05,
+            "turnover_difference": 0.0042194010274525726
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.00024042571407371927,
+            "turnover_difference": 0.005407165271643186
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": 0.00018092173403740086,
+            "turnover_difference": 0.004512810292344217
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.00014080745157721286,
+            "turnover_difference": 0.004659957172268178
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": 0.0001387172560606137,
+            "turnover_difference": 0.004812471673543525
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": -1.0328561198327812e-05,
+            "turnover_difference": 0.004351671040766739
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": 0.0002745292678896366,
+            "turnover_difference": 0.004656662065847493
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": -0.004378485675966534,
+            "turnover_difference": 0.0035617927872662186
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": 0.0001429544223821716,
+            "turnover_difference": 0.004174421342531237
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": 2.448719112990716e-05,
+            "turnover_difference": 0.004176507427346515
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": 2.9406225930547758e-05,
+            "turnover_difference": 0.004609037927474559
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": 0.00010557921849134455,
+            "turnover_difference": 0.0034603043247567813
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.00013709697123061304,
+            "turnover_difference": 0.0037749461994358927
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.00024114953719527044,
+            "turnover_difference": 0.005259833011397881
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": 0.00021923750109167917,
+            "turnover_difference": 0.004705587497369282
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 0.00014024450186277126,
+            "turnover_difference": 0.003983360214365586
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.00016454895092939126,
+            "turnover_difference": 0.004971403812417889
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": 4.839809519033289e-05,
+            "turnover_difference": 0.004413518286943002
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": 0.00023111353894189612,
+            "turnover_difference": 0.0038620717664208035
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 0.00020645128974088045,
+            "turnover_difference": 0.004395441245850784
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": 0.00011048780155756277,
+            "turnover_difference": 0.004149289087881973
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": 0.00013061778485372322,
+            "turnover_difference": 0.004191139795577635
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": 0.00020700418044961033,
+            "turnover_difference": 0.004721492645241118
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": 7.514055680930831e-05,
+            "turnover_difference": 0.0033328682695058717
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": -2.862457850245914e-05,
+            "turnover_difference": 0.004162530543903947
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": 1.601936440287499e-05,
+            "turnover_difference": 0.003870327132493835
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.0002211599739813941,
+            "turnover_difference": 0.004586815676214606
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 8.15216936174562e-05,
+            "turnover_difference": 0.003603393517502558
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": -0.001002887812794095,
+            "sd": 0.002986995583824965,
+            "mcse": 0.0004722854702875646,
+            "mean_ci95": [
+              -0.001958175345210043,
+              -4.760028037814677e-05
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": -0.0009022697026646733,
+            "sd": 0.0012095673137888987,
+            "mcse": 0.0001912493847432255,
+            "mean_ci95": [
+              -0.0012891080966474125,
+              -0.0005154313086819341
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 35,
+      "parameters": {
+        "kappa": 0.028375669671227604,
+        "beta": 0.002354596741864632,
+        "noise_sigma": 0.0039994378547574694
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 42.65288091012823,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08345427972957244,
+            "sd": 0.0018769657375591281,
+            "mcse": 0.0002967743410392348,
+            "mean_ci95": [
+              0.08285399696465248,
+              0.08405456249449239
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.11892104859441262,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.11952133135933257,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.06611991149063715,
+            "sd": 0.26168188669020026,
+            "mcse": 0.04137553921755667,
+            "mean_ci95": [
+              -0.01757001599633963,
+              0.1498098389776139
+            ],
+            "target": 15.4619061534295,
+            "error": -15.395786241938863,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.47947616942584,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.02161120929220108,
+            "sd": 0.02041022224032102,
+            "mcse": 0.0032271394914819484,
+            "mean_ci95": [
+              0.015083703545088492,
+              0.028138715039313665
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.40624466332550035,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.41277216907261294,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.01642496750999335,
+            "sd": 0.022366808338153216,
+            "mcse": 0.003536502916850487,
+            "mean_ci95": [
+              0.009271715171396348,
+              0.023578219848590348
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.1961476906021214,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.023578219848590348,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 42.51015841072115,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08329806599201846,
+            "sd": 0.001658441836471535,
+            "mcse": 0.00026222267850812777,
+            "mean_ci95": [
+              0.08276767056117235,
+              0.08382846142286457
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.1190772623319666,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.11960765776281271,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.08616873454716881,
+            "sd": 0.20189678406655587,
+            "mcse": 0.03192268449567544,
+            "mean_ci95": [
+              0.021599010474567817,
+              0.1507384586197698
+            ],
+            "target": 15.4619061534295,
+            "error": -15.37573741888233,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.440307142954932,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.02346884149163908,
+            "sd": 0.016874255101556473,
+            "mcse": 0.002668053996981717,
+            "mean_ci95": [
+              0.018072192897776375,
+              0.028865490085501787
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.40438703112606234,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.409783679719925,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.010959391669162325,
+            "sd": 0.031327743580299175,
+            "mcse": 0.004953351183373172,
+            "mean_ci95": [
+              0.0009402932068000667,
+              0.020978490131524585
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.19068211476129038,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.020978490131524585,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.0833319557610493,
+            "sd": 0.002220538448931022,
+            "mcse": 0.0003510979565299757,
+            "mean_ci95": [
+              0.08262179311233267,
+              0.08404211840976594
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.05546538050648966,
+            "sd": 0.21346990923770398,
+            "mcse": 0.03375255625502814,
+            "mean_ci95": [
+              -0.012805608558585736,
+              0.12373636957156506
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.0172411596147841,
+            "sd": 0.017620687964302276,
+            "mcse": 0.002786075395315546,
+            "mean_ci95": [
+              0.011605790210141517,
+              0.022876529019426686
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.004281532030913927,
+            "sd": 0.045611255979973175,
+            "mcse": 0.007211772791884528,
+            "mean_ci95": [
+              -0.010305655312599069,
+              0.018868719374426923
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": -7.671235294486045e-07,
+          "sd": 0.0006675547637537499,
+          "mcse": 0.00010554967581787317,
+          "mean_ci95": [
+            -0.00021426149441908433,
+            0.00021272724736018714
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.0051978724289063905,
+          "sd": 0.00042827406391724235,
+          "mcse": 6.771607523775099e-05,
+          "mean_ci95": [
+            0.005060903738382466,
+            0.005334841119430315
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": -7.291432756027783e-05,
+            "turnover_difference": 0.004862050384704261
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": 1.746691358495145e-06,
+            "turnover_difference": 0.004606661642593768
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 9.37928279832051e-05,
+            "turnover_difference": 0.005684216663114666
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": -1.5029690431114795e-05,
+            "turnover_difference": 0.005221143442148399
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": 0.00021770444233172592,
+            "turnover_difference": 0.005677507014841959
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": 2.798449215135612e-07,
+            "turnover_difference": 0.005002490452797645
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": 0.0002863661502205961,
+            "turnover_difference": 0.005786223803149554
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": 0.00014594045551638568,
+            "turnover_difference": 0.005268516783691363
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": 0.00015387179219214508,
+            "turnover_difference": 0.005202717688711278
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 4.0513822417986844e-05,
+            "turnover_difference": 0.004709085586445144
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": -7.386361795005958e-05,
+            "turnover_difference": 0.004756284516089851
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": -5.791038612081023e-05,
+            "turnover_difference": 0.005350471783531041
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": 6.437121286442804e-05,
+            "turnover_difference": 0.005576762060000184
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.00011388198484837964,
+            "turnover_difference": 0.005046753493155795
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": 0.00013239712866647269,
+            "turnover_difference": 0.005003972072341545
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.00011880204208940259,
+            "turnover_difference": 0.0048956750055535875
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": 0.00021142930765638557,
+            "turnover_difference": 0.005741111420357027
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": 6.64720605818292e-05,
+            "turnover_difference": 0.00528885421028856
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": 0.00014626251839827686,
+            "turnover_difference": 0.00508713187742954
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": -0.004076200784856682,
+            "turnover_difference": 0.0055314642734098085
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": 0.00024342812804191427,
+            "turnover_difference": 0.005654636730418841
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": -4.584723652199807e-05,
+            "turnover_difference": 0.0047980301081558124
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": 9.53798163335351e-05,
+            "turnover_difference": 0.00534278068153983
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": 0.0001161569591649203,
+            "turnover_difference": 0.004743994341674253
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.0001483677586818083,
+            "turnover_difference": 0.004430581993141169
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.0002484600401347764,
+            "turnover_difference": 0.006237802750854268
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": 8.547439322188766e-05,
+            "turnover_difference": 0.00516340936835423
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 0.00012798078495031284,
+            "turnover_difference": 0.005362616880840859
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.00017102488541199945,
+            "turnover_difference": 0.006008481562354104
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": 0.0001270506262010529,
+            "turnover_difference": 0.00578171058843914
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": 0.0002570849140348108,
+            "turnover_difference": 0.0053794539450461865
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 7.716477187351412e-05,
+            "turnover_difference": 0.004814280643139754
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": 0.00015104775151301986,
+            "turnover_difference": 0.005223503960191771
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": 0.00010269606488794158,
+            "turnover_difference": 0.004810242590907975
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": 0.00024014749417357317,
+            "turnover_difference": 0.005607689470992959
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": 9.791678390408398e-05,
+            "turnover_difference": 0.004741754200001891
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": 5.16236470330389e-05,
+            "turnover_difference": 0.004696577614534098
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": -4.774814258268201e-05,
+            "turnover_difference": 0.0045919240326853655
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.0001678883424013483,
+            "turnover_difference": 0.005221057258968452
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 5.6103800834914064e-05,
+            "turnover_difference": 0.0050052742596597005
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": -0.000984003859068936,
+            "sd": 0.0029809757935893417,
+            "mcse": 0.00047133365787851403,
+            "mean_ci95": [
+              -0.0019373661691675194,
+              -3.0641548970352555e-05
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": 1.0719430006618514e-05,
+            "sd": 0.0011665440923133619,
+            "mcse": 0.00018444681613619717,
+            "mean_ci95": [
+              -0.00036235947022175745,
+              0.00038379833023499443
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    },
+    {
+      "candidate_id": 36,
+      "parameters": {
+        "kappa": 0.011439819279984281,
+        "beta": 0.0014128005007441131,
+        "noise_sigma": 0.0039764335666927835
+      },
+      "train": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 43.25632918211266,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08203345189746254,
+            "sd": 0.00173610851679271,
+            "mcse": 0.0002745028589140823,
+            "mean_ci95": [
+              0.0814782174572129,
+              0.08258868633771219
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.12034187642652251,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.12089711086677216,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.04643434265083982,
+            "sd": 0.19315563392510818,
+            "mcse": 0.030540587304851555,
+            "mean_ci95": [
+              -0.015339825983273388,
+              0.10820851128495304
+            ],
+            "target": 15.4619061534295,
+            "error": -15.415471810778659,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.477245979412771,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.01985959097578656,
+            "sd": 0.016384673946285004,
+            "mcse": 0.0025906444194739972,
+            "mean_ci95": [
+              0.0146195180314726,
+              0.025099663920100518
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.40799628164191487,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.4132363545862288,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.0182238968152079,
+            "sd": 0.023046122653757703,
+            "mcse": 0.0036439119410739194,
+            "mean_ci95": [
+              0.010853389218584156,
+              0.025594404411831646
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.19794661990733595,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.025594404411831646,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "validation": {
+        "passed": false,
+        "expected_runs": 40,
+        "recorded_runs": 40,
+        "valid_runs": 40,
+        "objective": 43.116086289404535,
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08188664629237562,
+            "sd": 0.0015501973508012666,
+            "mcse": 0.00024510772256455246,
+            "mean_ci95": [
+              0.08139086912751341,
+              0.08238242345723783
+            ],
+            "target": 0.20237532832398505,
+            "error": -0.12048868203160944,
+            "scale": 0.028321979128828986,
+            "tolerance": 0.05664395825765797,
+            "error_plus_mc_halfwidth": 0.12098445919647165,
+            "passed": false
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.07047141780622966,
+            "sd": 0.15870218860021498,
+            "mcse": 0.02509301928151443,
+            "mean_ci95": [
+              0.019715995549203058,
+              0.12122684006325626
+            ],
+            "target": 15.4619061534295,
+            "error": -15.39143473562327,
+            "scale": 6.2763550691578605,
+            "tolerance": 12.552710138315721,
+            "error_plus_mc_halfwidth": 15.442190157880296,
+            "passed": false
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.02162487612157668,
+            "sd": 0.015302235198353654,
+            "mcse": 0.0024194958259198002,
+            "mean_ci95": [
+              0.016730983883421858,
+              0.026518768359731503
+            ],
+            "target": 0.4278558726177014,
+            "error": -0.4062309964961247,
+            "scale": 0.09318658019837088,
+            "tolerance": 0.18637316039674176,
+            "error_plus_mc_halfwidth": 0.41112488873427955,
+            "passed": false
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.012406311586688442,
+            "sd": 0.031013007710860657,
+            "mcse": 0.004903587072934217,
+            "mean_ci95": [
+              0.0024878705386547646,
+              0.02232475263472212
+            ],
+            "target": -0.17972272309212806,
+            "error": 0.1921290346788165,
+            "tolerance": 0.1,
+            "error_plus_mc_halfwidth": 0.02232475263472212,
+            "passed": true
+          }
+        },
+        "failure_reasons": [
+          "realized_volatility",
+          "excess_kurtosis",
+          "abs_acf_1_5"
+        ],
+        "interpretation": "fixed engineering tolerance; no simultaneous test or parameter confidence region"
+      },
+      "late_prefix_diagnostic": {
+        "n_paths": 40,
+        "path_length": 752,
+        "interpretation": "dependent prefix of validation paths; already-viewed 2023-2025, no selection",
+        "moments": {
+          "realized_volatility": {
+            "n": 40,
+            "mean": 0.08193187769005941,
+            "sd": 0.002157006116988195,
+            "mcse": 0.00034105261282991556,
+            "mean_ci95": [
+              0.08124203366683352,
+              0.0826217217132853
+            ],
+            "target": 0.1502287737515936
+          },
+          "excess_kurtosis": {
+            "n": 40,
+            "mean": 0.044724680800389514,
+            "sd": 0.20600124224986296,
+            "mcse": 0.03257165631668381,
+            "mean_ci95": [
+              -0.021157712681924838,
+              0.11060707428270386
+            ],
+            "target": 14.267562218207498
+          },
+          "abs_acf_1_5": {
+            "n": 40,
+            "mean": 0.01609919920930402,
+            "sd": 0.016712365808808104,
+            "mcse": 0.0026424570522877856,
+            "mean_ci95": [
+              0.010754325323054412,
+              0.02144407309555363
+            ],
+            "target": 0.168438796152939
+          },
+          "return_acf_1": {
+            "n": 40,
+            "mean": 0.005961672838813391,
+            "sd": 0.04474915415409689,
+            "mcse": 0.007075462524646581,
+            "mean_ci95": [
+              -0.008349800964849625,
+              0.020273146642476404
+            ],
+            "target": -0.03727838129855098
+          }
+        }
+      },
+      "effects": {
+        "interpretation": "descriptive conditional sensitivity; no selection or new hypothesis confirmation",
+        "complete_pairs": 40,
+        "failed_replications": [],
+        "volatility_difference": {
+          "n": 40,
+          "mean": 6.34431202145784e-05,
+          "sd": 0.0002297777286402342,
+          "mcse": 3.633104890416223e-05,
+          "mean_ci95": [
+            -1.0043362519282048e-05,
+            0.00013692960294843883
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "turnover_difference": {
+          "n": 40,
+          "mean": 0.00500282142343525,
+          "sd": 0.0004296708965981091,
+          "mcse": 6.793693387683591e-05,
+          "mean_ci95": [
+            0.004865406004147436,
+            0.0051402368427230635
+          ],
+          "complete_prespecified_pairs": true,
+          "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+        },
+        "pairs": [
+          {
+            "replication": 0,
+            "seed": 940200000,
+            "volatility_difference": -3.25189530432507e-05,
+            "turnover_difference": 0.004732732679057092
+          },
+          {
+            "replication": 1,
+            "seed": 940200001,
+            "volatility_difference": -0.00013342469433980098,
+            "turnover_difference": 0.004579447104558543
+          },
+          {
+            "replication": 2,
+            "seed": 940200002,
+            "volatility_difference": 0.00013699668166158863,
+            "turnover_difference": 0.005611184166583211
+          },
+          {
+            "replication": 3,
+            "seed": 940200003,
+            "volatility_difference": 2.226813154974916e-05,
+            "turnover_difference": 0.005274667857341542
+          },
+          {
+            "replication": 4,
+            "seed": 940200004,
+            "volatility_difference": 0.00013989870028770224,
+            "turnover_difference": 0.005247335799748926
+          },
+          {
+            "replication": 5,
+            "seed": 940200005,
+            "volatility_difference": -4.07512594738646e-05,
+            "turnover_difference": 0.004603720270682621
+          },
+          {
+            "replication": 6,
+            "seed": 940200006,
+            "volatility_difference": 0.00023032324216337718,
+            "turnover_difference": 0.005557694457916554
+          },
+          {
+            "replication": 7,
+            "seed": 940200007,
+            "volatility_difference": 6.80267391711259e-05,
+            "turnover_difference": 0.004655452570575924
+          },
+          {
+            "replication": 8,
+            "seed": 940200008,
+            "volatility_difference": 0.00016209822165762222,
+            "turnover_difference": 0.004912793377902132
+          },
+          {
+            "replication": 9,
+            "seed": 940200009,
+            "volatility_difference": 3.4270350552409456e-05,
+            "turnover_difference": 0.0047118806325884
+          },
+          {
+            "replication": 10,
+            "seed": 940200010,
+            "volatility_difference": -0.00010012424068255033,
+            "turnover_difference": 0.0045335601439148235
+          },
+          {
+            "replication": 11,
+            "seed": 940200011,
+            "volatility_difference": -0.00010265566119660452,
+            "turnover_difference": 0.004892179657935411
+          },
+          {
+            "replication": 12,
+            "seed": 940200012,
+            "volatility_difference": 5.1351059451906766e-05,
+            "turnover_difference": 0.005158768319718621
+          },
+          {
+            "replication": 13,
+            "seed": 940200013,
+            "volatility_difference": 0.0001536555163873382,
+            "turnover_difference": 0.00526996145643286
+          },
+          {
+            "replication": 14,
+            "seed": 940200014,
+            "volatility_difference": 0.0001388802860266547,
+            "turnover_difference": 0.0050141985459448285
+          },
+          {
+            "replication": 15,
+            "seed": 940200015,
+            "volatility_difference": 0.00015250285256504514,
+            "turnover_difference": 0.004928934367531328
+          },
+          {
+            "replication": 16,
+            "seed": 940200016,
+            "volatility_difference": 0.00013934477696141145,
+            "turnover_difference": 0.005167468412841512
+          },
+          {
+            "replication": 17,
+            "seed": 940200017,
+            "volatility_difference": 7.100562563497337e-05,
+            "turnover_difference": 0.005208494325034854
+          },
+          {
+            "replication": 18,
+            "seed": 940200018,
+            "volatility_difference": 0.00022246936894258773,
+            "turnover_difference": 0.005379963212555988
+          },
+          {
+            "replication": 19,
+            "seed": 940200019,
+            "volatility_difference": -0.001210833034926001,
+            "turnover_difference": 0.005114262222209634
+          },
+          {
+            "replication": 20,
+            "seed": 940200020,
+            "volatility_difference": 0.00018298341054617806,
+            "turnover_difference": 0.005374550042812037
+          },
+          {
+            "replication": 21,
+            "seed": 940200021,
+            "volatility_difference": -6.870669501492233e-05,
+            "turnover_difference": 0.004308763806926998
+          },
+          {
+            "replication": 22,
+            "seed": 940200022,
+            "volatility_difference": 6.56018748872722e-05,
+            "turnover_difference": 0.005081314921115403
+          },
+          {
+            "replication": 23,
+            "seed": 940200023,
+            "volatility_difference": 0.00013980525869061733,
+            "turnover_difference": 0.004694562786694195
+          },
+          {
+            "replication": 24,
+            "seed": 940200024,
+            "volatility_difference": 0.00013330470293655694,
+            "turnover_difference": 0.004150077025750522
+          },
+          {
+            "replication": 25,
+            "seed": 940200025,
+            "volatility_difference": 0.0002462973192097345,
+            "turnover_difference": 0.006029153408138886
+          },
+          {
+            "replication": 26,
+            "seed": 940200026,
+            "volatility_difference": 0.0001996212804393077,
+            "turnover_difference": 0.005615699592899592
+          },
+          {
+            "replication": 27,
+            "seed": 940200027,
+            "volatility_difference": 0.00012977513734961643,
+            "turnover_difference": 0.004874456498453965
+          },
+          {
+            "replication": 28,
+            "seed": 940200028,
+            "volatility_difference": 0.00013593612548627731,
+            "turnover_difference": 0.005709197197338332
+          },
+          {
+            "replication": 29,
+            "seed": 940200029,
+            "volatility_difference": 8.085485110861934e-05,
+            "turnover_difference": 0.005350936644831487
+          },
+          {
+            "replication": 30,
+            "seed": 940200030,
+            "volatility_difference": 0.0002697442664967853,
+            "turnover_difference": 0.005455688393638948
+          },
+          {
+            "replication": 31,
+            "seed": 940200031,
+            "volatility_difference": 0.00010875262024789834,
+            "turnover_difference": 0.0045822173140294895
+          },
+          {
+            "replication": 32,
+            "seed": 940200032,
+            "volatility_difference": 0.00012399142895427873,
+            "turnover_difference": 0.004902994048516164
+          },
+          {
+            "replication": 33,
+            "seed": 940200033,
+            "volatility_difference": 8.886045254762054e-05,
+            "turnover_difference": 0.004935128428707358
+          },
+          {
+            "replication": 34,
+            "seed": 940200034,
+            "volatility_difference": 0.00020722296376678162,
+            "turnover_difference": 0.0052264117140525534
+          },
+          {
+            "replication": 35,
+            "seed": 940200035,
+            "volatility_difference": 0.00011238012284736643,
+            "turnover_difference": 0.004477941356268125
+          },
+          {
+            "replication": 36,
+            "seed": 940200036,
+            "volatility_difference": -3.6421540254516493e-05,
+            "turnover_difference": 0.00431466778812202
+          },
+          {
+            "replication": 37,
+            "seed": 940200037,
+            "volatility_difference": 9.283291470069122e-06,
+            "turnover_difference": 0.004538485414656117
+          },
+          {
+            "replication": 38,
+            "seed": 940200038,
+            "volatility_difference": 0.0002317693163826906,
+            "turnover_difference": 0.005340930303641647
+          },
+          {
+            "replication": 39,
+            "seed": 940200039,
+            "volatility_difference": 7.388491113348439e-05,
+            "turnover_difference": 0.004594980669741344
+          }
+        ],
+        "difference_from_50": {
+          "volatility_difference": {
+            "n": 40,
+            "mean": -0.0009197936153249091,
+            "sd": 0.0029397045064180074,
+            "mcse": 0.0004648080944070988,
+            "mean_ci95": [
+              -0.0018599567274417373,
+              2.0369496791919242e-05
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          },
+          "turnover_difference": {
+            "n": 40,
+            "mean": -0.00018433157546452264,
+            "sd": 0.0011746468083125685,
+            "mcse": 0.00018572796802574618,
+            "mean_ci95": [
+              -0.0005600018499870773,
+              0.000191338699058032
+            ],
+            "complete_prespecified_pairs": true,
+            "interpretation": "pointwise descriptive MC interval; no simultaneous guarantee"
+          }
+        }
+      }
+    }
+  ],
+  "effect_ranges": {
+    "all_candidates": {
+      "volatility_difference": [
+        -0.0003402026309995178,
+        0.003112442132025746
+      ],
+      "turnover_difference": [
+        0.0042848832962350996,
+        0.005444428075835105
+      ]
+    },
+    "train_gate_passed": {
+      "volatility_difference": null,
+      "turnover_difference": null
+    }
+  },
+  "rank_bootstrap": {
+    "train": {
+      "eligible_candidate_ids": [
+        50,
+        46,
+        4,
+        0,
+        41,
+        23,
+        24,
+        11,
+        35,
+        36
+      ],
+      "seed": 940300000,
+      "repetitions": 5000,
+      "resampling_unit": "shared seed-block; same sampled indices for every candidate",
+      "interpretation": "conditional Monte Carlo ranking stability, not model probabilities or parameter confidence",
+      "ranking": [
+        {
+          "candidate_id": 50,
+          "win_frequency": 0.3524,
+          "resampling_frequency_mcse": 0.0067566247783696805,
+          "loss_ci95": [
+            9.883578478649287,
+            11.391006400920208
+          ]
+        },
+        {
+          "candidate_id": 46,
+          "win_frequency": 0.6476,
+          "resampling_frequency_mcse": 0.0067566247783696805,
+          "loss_ci95": [
+            9.746151071551292,
+            11.083961394110302
+          ]
+        },
+        {
+          "candidate_id": 4,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            10.154315793676126,
+            11.717708242929556
+          ]
+        },
+        {
+          "candidate_id": 0,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            10.94327893463153,
+            13.209046280727216
+          ]
+        },
+        {
+          "candidate_id": 41,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            26.80441714019108,
+            30.703431022913065
+          ]
+        },
+        {
+          "candidate_id": 23,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            31.277372428677353,
+            34.91763679270099
+          ]
+        },
+        {
+          "candidate_id": 24,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            38.36778990178293,
+            40.52553841506395
+          ]
+        },
+        {
+          "candidate_id": 11,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            41.11837404801052,
+            42.7093713812169
+          ]
+        },
+        {
+          "candidate_id": 35,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            41.87298584203824,
+            43.334807596895594
+          ]
+        },
+        {
+          "candidate_id": 36,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            42.6696983740677,
+            43.812146118332045
+          ]
+        }
+      ],
+      "differences_from_50": [
+        {
+          "candidate_id": 50,
+          "difference_from_50": 0.0,
+          "bootstrap_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": 46,
+          "difference_from_50": -0.2046163978430986,
+          "bootstrap_ci95": [
+            -1.2725423797388755,
+            0.81189670412086
+          ]
+        },
+        {
+          "candidate_id": 4,
+          "difference_from_50": 0.3190999479327772,
+          "bootstrap_ci95": [
+            -0.8643463949482894,
+            1.439133013171316
+          ]
+        },
+        {
+          "candidate_id": 0,
+          "difference_from_50": 1.4176402871703893,
+          "bootstrap_ci95": [
+            0.940682367877947,
+            1.9955117055623528
+          ]
+        },
+        {
+          "candidate_id": 41,
+          "difference_from_50": 18.202637478273726,
+          "bootstrap_ci95": [
+            16.568797270334617,
+            19.79075048158454
+          ]
+        },
+        {
+          "candidate_id": 23,
+          "difference_from_50": 22.616379550171278,
+          "bootstrap_ci95": [
+            20.692324076975137,
+            24.421999754174166
+          ]
+        },
+        {
+          "candidate_id": 24,
+          "difference_from_50": 29.035378288959382,
+          "bootstrap_ci95": [
+            27.587811694780235,
+            30.25441155444741
+          ]
+        },
+        {
+          "candidate_id": 11,
+          "difference_from_50": 31.4368767839885,
+          "bootstrap_ci95": [
+            30.245787682179643,
+            32.480914418933665
+          ]
+        },
+        {
+          "candidate_id": 35,
+          "difference_from_50": 32.08922013207403,
+          "bootstrap_ci95": [
+            30.89553320257345,
+            33.14001865324839
+          ]
+        },
+        {
+          "candidate_id": 36,
+          "difference_from_50": 32.69266840405845,
+          "bootstrap_ci95": [
+            31.59115549316583,
+            33.64385100455596
+          ]
+        }
+      ]
+    },
+    "validation": {
+      "eligible_candidate_ids": [
+        50,
+        46,
+        4,
+        0,
+        41,
+        23,
+        24,
+        11,
+        35,
+        36
+      ],
+      "seed": 940300001,
+      "repetitions": 5000,
+      "resampling_unit": "shared seed-block; same sampled indices for every candidate",
+      "interpretation": "conditional Monte Carlo ranking stability, not model probabilities or parameter confidence",
+      "ranking": [
+        {
+          "candidate_id": 50,
+          "win_frequency": 0.9538,
+          "resampling_frequency_mcse": 0.0029689855127627346,
+          "loss_ci95": [
+            10.021712950200563,
+            11.0787335838471
+          ]
+        },
+        {
+          "candidate_id": 46,
+          "win_frequency": 0.0462,
+          "resampling_frequency_mcse": 0.0029689855127627346,
+          "loss_ci95": [
+            10.509323462873798,
+            12.71639616607477
+          ]
+        },
+        {
+          "candidate_id": 4,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            11.078841694251553,
+            13.877249151662653
+          ]
+        },
+        {
+          "candidate_id": 0,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            10.735943327208807,
+            12.342625374137299
+          ]
+        },
+        {
+          "candidate_id": 41,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            26.747623248531248,
+            30.491957971644155
+          ]
+        },
+        {
+          "candidate_id": 23,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            31.53846205380989,
+            34.88379276421481
+          ]
+        },
+        {
+          "candidate_id": 24,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            38.737630086486426,
+            40.39424459099023
+          ]
+        },
+        {
+          "candidate_id": 11,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            41.5321193872501,
+            42.73322572294602
+          ]
+        },
+        {
+          "candidate_id": 35,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            41.902092023411214,
+            43.05882551506332
+          ]
+        },
+        {
+          "candidate_id": 36,
+          "win_frequency": 0.0,
+          "resampling_frequency_mcse": 0.0,
+          "loss_ci95": [
+            42.60543362928703,
+            43.607989661728915
+          ]
+        }
+      ],
+      "differences_from_50": [
+        {
+          "candidate_id": 50,
+          "difference_from_50": 0.0,
+          "bootstrap_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": 46,
+          "difference_from_50": 1.0329695393889544,
+          "bootstrap_ci95": [
+            -0.15054813824558208,
+            2.234665762680853
+          ]
+        },
+        {
+          "candidate_id": 4,
+          "difference_from_50": 1.860524499749042,
+          "bootstrap_ci95": [
+            0.3814580491687916,
+            3.4212313399729912
+          ]
+        },
+        {
+          "candidate_id": 0,
+          "difference_from_50": 0.9300888989149207,
+          "bootstrap_ci95": [
+            0.3900772925149369,
+            1.5585135724970909
+          ]
+        },
+        {
+          "candidate_id": 41,
+          "difference_from_50": 18.075203294783158,
+          "bootstrap_ci95": [
+            16.26288669220266,
+            19.878328316846112
+          ]
+        },
+        {
+          "candidate_id": 23,
+          "difference_from_50": 22.784934101156757,
+          "bootstrap_ci95": [
+            21.058348903134483,
+            24.28999425555791
+          ]
+        },
+        {
+          "candidate_id": 24,
+          "difference_from_50": 29.120485057744318,
+          "bootstrap_ci95": [
+            28.120152196951448,
+            29.967548373406576
+          ]
+        },
+        {
+          "candidate_id": 11,
+          "difference_from_50": 31.655126800359753,
+          "bootstrap_ci95": [
+            30.82197038020214,
+            32.37234402682755
+          ]
+        },
+        {
+          "candidate_id": 35,
+          "difference_from_50": 32.014313697757,
+          "bootstrap_ci95": [
+            31.153045293042386,
+            32.74675362139623
+          ]
+        },
+        {
+          "candidate_id": 36,
+          "difference_from_50": 32.62024157644038,
+          "bootstrap_ci95": [
+            31.830101669484804,
+            33.29767269469728
+          ]
+        }
+      ]
+    }
+  },
+  "technical": {
+    "saved_paths_reopened": 1600,
+    "saved_metric_values_recomputed": 16000,
+    "saved_metric_max_absolute_error": 0.0,
+    "saved_price_return_max_absolute_error": 4.440892098500626e-16,
+    "late_prefix_moment_crosschecks": 1600,
+    "late_prefix_max_absolute_error": 6.661338147750939e-15,
+    "max_metric_crosscheck_error": 9.325873406851315e-15,
+    "max_price_return_error": 4.440892098500626e-16,
+    "sigma_floor_hits": 0
+  },
+  "scope": "finite-candidate sensitivity, not parameter confidence; simulation-independent validation, reused historical data",
+  "empty_gate_conclusion": "No candidate among the ten frozen configurations meets the fixed joint train tolerance. Keep conditional mechanism claims; do not relax filter.",
+  "input_artifacts": {
+    "runs_sha256": "76ba725d274013a70ebe15c419a81bb69684fa59e62bdd5363e80e5a2396914f",
+    "manifest_sha256": "f9fa907ce3777dea442801166a9732eb1c341369bd4d765516461f0a2c28479e"
+  }
+}

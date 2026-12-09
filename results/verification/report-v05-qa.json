@@ -1,0 +1,19 @@
+{
+  "created_at_utc": "2026-12-09T16:27:30.349656+00:00",
+  "status": "passed",
+  "report_pdf_pages": 26,
+  "introduction_exactly_one_page": true,
+  "v04_sections_6_7_unchanged": true,
+  "new_candidate_table_not_split": true,
+  "references_start_separate_page": true,
+  "local_markdown_links_broken": [],
+  "visual_review": "All pages reviewed on contact sheets; new formula/result pages and final revised pages reviewed enlarged. No clipping, overlap or missing glyphs observed.",
+  "renderer": "unchanged scripts/build_pdf.py, ReportLab from bundled Python runtime",
+  "rendered_previews_directory": "/tmp/volmemory-report-v05",
+  "files": {
+    "deliverables/report.pdf": "23d05154a866783116c81accefd3892a591080e54bbdbb2f1d2768112eb3e30d",
+    "docs/report.md": "21e8f3e979794a596b26ed681801e6fa852d24771dd56f88baa80a5cc2128e27",
+    "reports/Память волатильности от механизма к проверке.md": "948d66746a24621554c8c4d1cdadb1908dafb52133ed120858d609cc9c3f0900",
+    "scripts/write_research_report_v05.py": "27e4f6072b7585391687e93307b0ddb51c0854c801d50936827dfb40f7b62d9b"
+  }
+}

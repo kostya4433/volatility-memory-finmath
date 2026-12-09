@@ -30,3 +30,7 @@ jobs:
         run: python scripts/analyze_extension.py --out /tmp/extension-check
       - name: Independently verify primary statistics and very small tails
         run: python scripts/audit_extension_statistics.py
+      - name: Recompute feedback-intervention inference
+        run: python scripts/analyze_mechanism_v05.py --out /tmp/mechanism-check
+      - name: Independently verify mechanism and calibration comparisons
+        run: python scripts/audit_research_v05.py --out /tmp/research-v05-audit.json
