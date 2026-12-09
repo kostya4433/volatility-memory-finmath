@@ -1,61 +1,82 @@
 {
-  "release": "0.1.0",
-  "recorded_date": "2026-12-08",
-  "stage": "working_prototype_model_not_validated",
-  "teacher_approval_confirmed": false,
-  "confirmatory_experiment_performed": false,
-  "protocol_sha256": "c1650d6e56a5b9a65facb88009b0c8a25111c1cef44d5ed7f94df72bb07ed36a",
-  "protocol_note": "Local protocol only; not a third-party preregistration",
-  "data_sha256": "c953a834947844fadd96daaa6860e862fb16dc8b4952bf77c2456569e7c1bcd2",
-  "tests": {
-    "tests_run": 63,
+  "release": "0.3.0",
+  "recorded_date": "2026-12-09",
+  "stage": "completed_conditional_simulation_study",
+  "authors": [
+    "Константин Гладченко",
+    "Артем Варламов"
+  ],
+  "repository": "https://github.com/kostya4433/volatility-memory-finmath",
+  "repository_private": true,
+  "teacher_approval_reference": "User confirmation in this chat, 2026-12-09",
+  "commit_before_final_experiment": "aa85f23",
+  "final_runs": 650,
+  "replications_per_configuration": 50,
+  "protocol_sha256": "f612b2b27ade1c45d1790bc76a7691c6b7da5656c656530ff12a1c602acffb35",
+  "baseline_sha256_bytes": "a6fb49cfb27e6f2d74965c95ab9ec6bdca25c9af410c1bad3a95bfaa6cc8016f",
+  "source_data_sha256": "c953a834947844fadd96daaa6860e862fb16dc8b4952bf77c2456569e7c1bcd2",
+  "unit_tests": {
+    "recorded_date": "2026-12-09",
+    "tests_run": 73,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
     "passed": true
   },
-  "code_sha256": {
+  "independent_arithmetic_audit": {
+    "passed": true,
+    "checks": 81,
+    "file": "results/verification/independent_audit.json",
+    "additional_simulations": false
+  },
+  "source_sha256": {
     "run.py": "2ff66436d2bef71a519b3ce1ac6a2392672b497443738f07a6b2c9807eabaee0",
-    "src/volmemory/__init__.py": "d263e0a3508b4e64b22fe12a1c6d14a0366a2824709d05ed9db6312223a1b562",
+    "scripts/audit_results.py": "a593e0df55e5d845dc3cdfc37261c1b61c9cb31d12b64c628b586ac30c1b2298",
+    "scripts/build_pdf.py": "e57759552f2dcc6f848a363c34eb138a8d69d3dc3fe9bd3d386f7e2820ea330a",
+    "scripts/build_slides.py": "cc93eed4c154bed398838bb38a3b4e483f2631f71e7ef1e77308a541d66e1108",
+    "scripts/make_figures.py": "9dec143d49da9efae62803f7faf5061157247e58f9d3b5cbe5c3dc1f5292e593",
+    "scripts/write_report.py": "d1c25de1e8b88269323e85ec4364ac0f2092a9d1ba4a7a0fb5c3bf7aa4e16e97",
+    "src/volmemory/__init__.py": "82083bbfc0215ed6338c0c375cd26325f9b5bde484595f3254e345424dfbd83c",
     "src/volmemory/black_scholes.py": "3b7b239432f6852b4aa3c1b3a18227756e39637c579bffacedb1f7a36d4b5f09",
-    "src/volmemory/calibration.py": "1f1e1d740c168559556f66291c1db47fe8197d08e00fd59f20dcd9b752c45958",
-    "src/volmemory/cli.py": "2dcabf072c9d0c8ddb0fb731495daa1b2fa7eb18f657ba0786b62250c83a9482",
-    "src/volmemory/config.py": "e6391a1034515d186276f58543a425f33a8c468bd455bcaea94ccf186abc8555",
+    "src/volmemory/calibration.py": "2d2a38ffadfd6de196b89ca07ef91ed8afeb0fd009d990358d0dd8985cfa7e94",
+    "src/volmemory/cli.py": "f94cf475ad94710787649a74fc903d9a6cd9d20c99babf9820150a8b7ecba42f",
+    "src/volmemory/config.py": "138ebbc9dc371cbbf1ce93604c70f118d5fdeb11a2f27a9cf96bcd3fc8f01512",
     "src/volmemory/data.py": "4b4f9fb203027c8119cd8bdd55396c2ef96b1c98eb36a81bd50732c36743613d",
     "src/volmemory/experiments.py": "d3d1df1a8c10eaa285a9468e7b614efcd32a8ac8ac6294610f2a9e430abc9225",
-    "src/volmemory/market.py": "867d6b043bf05019595572e5802e18d47d42872e320d09ef784444a31b37def8",
+    "src/volmemory/market.py": "d5791eaf7b2b0206571ec461c74cb63908b458ad6b24127f75e88b3474028d79",
     "src/volmemory/metrics.py": "07d252a42f55cbf45e6548ba174d591439ec41ff2c30c0cef505ff0b53ab5cd9",
     "src/volmemory/reporting.py": "59cac439dfa2cde2cb7668e851ec4a38121cc6cd0d1eff97deadb9676dc008b7",
-    "src/volmemory/statistics.py": "91e61074653e382ff057c24ec680ba2ea7f8e126cd47ffe34ebb429c3f440f16",
+    "src/volmemory/statistics.py": "db7c427f8c1f7a08b76a5840d58d15d92d19254b72bbb5f80c41342e9b17b64c",
     "tests/test_black_scholes.py": "50c048718d400c28cdcffbc3183ec87f937325030e39cad03667bcffe18911fa",
     "tests/test_calibration.py": "f5b343cd21b5080100acae5e21724202abc3717f7e36ba319745c6d48b6347d6",
     "tests/test_cli.py": "33ce761a7475c5e23d6af2fcf4a7d2eed9481953d9acb8c1e0125bf1847620b8",
     "tests/test_data.py": "c05f7082b2bec6c78d66562099270d7d866912943d93393aa3623dadae4db69c",
-    "tests/test_market.py": "9e9a84069a39e9d7c556a1a5624277b914c4b34420c6ae80ebd6dc3428f013de",
-    "tests/test_statistics.py": "67302c9168c250af581ef298e0b6c3d6a8d6fdd60dc1928ee09bcf7e684ee78c"
+    "tests/test_market.py": "3e733dd821cc280f28281dbc761a012828a45ed0294dce2cd5d9813f5cc96935",
+    "tests/test_statistics.py": "c4d685e4126677a00d98541ecea0822c8972a105b23796a5cfa19dc0dccca7c6"
   },
-  "result_json_sha256": {
-    "results/calibration-v01/calibrated_config.json": "08ca7b77bbe869997567831fc6a3f246a3fc734d7e59c3de746c433f69d5b349",
-    "results/calibration-v01/calibration_inputs.json": "f6938442abf17f9ccdab7cf440b40c2d454f6136a106785dd001a67198d6b88c",
-    "results/calibration-v01/calibration_report.json": "e7e65167077983cc6b2d2147406312f90c6a2415b3377fc8c60330c684af4103",
-    "results/calibration-v02/calibrated_config.json": "fc8216891988d0ec6b817535dd6117beba5e4867e8767fa348b7803fd6f76e83",
-    "results/calibration-v02/calibration_inputs.json": "f6938442abf17f9ccdab7cf440b40c2d454f6136a106785dd001a67198d6b88c",
-    "results/calibration-v02/calibration_report.json": "75b38c3b9159883983c8481ba2c3b8e075b14e1e8b69bdcf607ebac4fd9979df",
-    "results/data/data_summary.json": "37ad666dad0552871257a13196e195363b6dae7804dbd2f2041cbc224fea9fae",
-    "results/selected-model-trajectory/config.json": "fc8216891988d0ec6b817535dd6117beba5e4867e8767fa348b7803fd6f76e83",
-    "results/selected-model-trajectory/diagnostics.json": "541ac2f2bb61d1acaeaee45710629875ebe3de399564b5f805397c9bcbdad7d9",
-    "results/selected-model-trajectory/metrics.json": "95a5bcb2b4094a192549da4103ac8e5678a2f4057e4a0bcd99d3dd47d596a43d",
-    "results/smoke/config.json": "c91bdefceb30dd6f172038ed8fd6d3924ee5f3e752f95bb49a9531a73b8f3a19",
-    "results/smoke/diagnostics.json": "6946fd65f43a831f7e76e7ba8f8b2b1bf93d3e570dd3a14f8bd954921ac1333c",
-    "results/smoke/metrics.json": "0075dd0533712391a7a391ab293ae23811d6ce6cc8397c3344f89ad2a1bd3da9",
-    "results/validation-holdout-v02/validation_report.json": "8ba628304c44483f33e35dda30b71589996ca339c04e59de8813c041aacde0a3",
-    "results/validation-train-v02/validation_report.json": "4bd42bbaf342735c966bb06f9b51a478d61edb5672e92a4d7b8291303b050461",
-    "results/verification/tests.json": "4fb7ca42b9a4aec2cd0966bf016ea95f4627ecc0761cf482416c648520e1f3ea"
+  "artifact_sha256": {
+    "deliverables/contributions-to-sign.pdf": "ea2de22b73d6029c769d1cfed2b29555e1ea0ec158348d64386d0edc722b0496",
+    "deliverables/report.pdf": "aa99e52e0552b7fd8c0dedaaadd5c2026b2a907f66a31e8167e54a46491e1424",
+    "deliverables/slides.pdf": "c3998e8db3257c1dedf5947a804a8531ce43b278a693fd8e9dc34dbeb6127b6a",
+    "results/figures/acf_comparison.png": "3728b6c83726862f2e563097690afc403f7b4c02bfe254bdbf8183fd2c1a8beb",
+    "results/figures/diagnostics.png": "55809c8dc92774e96ae1dd9dffeacb1d5f8d3237c92eb7315bf5b8b6fd264345",
+    "results/figures/exposure_effect.png": "288b72af50858ffd3672f9129ed7e7b8803abe4eea747870e0559b9d7a077c60",
+    "results/figures/window_effects.png": "43360092235a862717eb0ac3217f6b209b8bfc23f51b6fc1c3dd8cb2ba3e3c83",
+    "results/final/analysis.json": "4097bb50b568de5dec9f876bfeb9afeea421c194745b9f36fccf0c7280e194b0",
+    "results/final/manifest.json": "573e8299499bd5ec93ebdac081e4c2630fd8aa5f4c64efb3594e0f8a9672154f",
+    "results/final/runs.csv": "4c5c9b20c7154ae973250f49e171c0085b801f876ca6fe5a9a738986d394faf9",
+    "results/final/study.png": "1bcf5854d6a335c67b158385948779bd43164bccbcf330e8be21182961add49b"
   },
+  "remaining_human_actions": [
+    "Review and understand the implementation and interpretation",
+    "Fill and sign the actual contribution statement",
+    "Grant the instructor access to the private repository"
+  ],
   "limitations": [
-    "Validation-period clustering gate failed",
-    "Very high positive return autocorrelation and visible price cycles",
-    "Heavy tails are not reproduced",
-    "No confirmatory H1-H3 conclusions"
+    "Conditional results for this model and calibration",
+    "H1/H3 t/HC3 inference is approximate under observed nonnormality",
+    "Low-exposure intervals include zero; no sign-switch threshold established",
+    "Heavy tails understated and later-period volatility overstated",
+    "Calibration and model-selection uncertainty excluded from reported simulation intervals"
   ]
 }

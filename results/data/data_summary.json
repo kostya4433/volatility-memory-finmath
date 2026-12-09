@@ -1,0 +1,116 @@
+{
+  "source": "https://fred.stlouisfed.org/series/SP500",
+  "data_sha256": "c953a834947844fadd96daaa6860e862fb16dc8b4952bf77c2456569e7c1bcd2",
+  "cleaning": {
+    "source_path": "data/raw/sp500.csv",
+    "source_rows": 2347,
+    "missing_rows_removed": 85,
+    "return_convention": "log(close_t / close_previous_observed_trading_day)"
+  },
+  "periods": {
+    "train": {
+      "start": "2017-01-03",
+      "end": "2022-12-30",
+      "n_returns": 1509,
+      "method": "circular_moving_block_bootstrap",
+      "moments": {
+        "realized_volatility": 0.20237532832398505,
+        "excess_kurtosis": 15.4619061534295,
+        "abs_acf_1_5": 0.4278558726177014,
+        "return_acf_1": -0.17972272309212806
+      },
+      "standard_errors": {
+        "realized_volatility": 0.027550918068829516,
+        "excess_kurtosis": 6.088876284648434,
+        "abs_acf_1_5": 0.08856059934349254,
+        "return_acf_1": 0.08699237986162829
+      },
+      "intervals": {
+        "realized_volatility": [
+          0.15779072174247286,
+          0.2594845851434123
+        ],
+        "excess_kurtosis": [
+          2.5540866769368873,
+          20.971390687826556
+        ],
+        "abs_acf_1_5": [
+          0.18190370376625475,
+          0.4777299031676172
+        ],
+        "return_acf_1": [
+          -0.295541339047768,
+          -0.0018469048490596645
+        ]
+      },
+      "valid_counts": {
+        "realized_volatility": 500,
+        "excess_kurtosis": 500,
+        "abs_acf_1_5": 500,
+        "return_acf_1": 500
+      },
+      "undefined_counts": {
+        "realized_volatility": 0,
+        "excess_kurtosis": 0,
+        "abs_acf_1_5": 0,
+        "return_acf_1": 0
+      },
+      "repetitions": 500,
+      "block_length": 20,
+      "confidence": 0.95,
+      "seed": 61001
+    },
+    "validation": {
+      "start": "2023-01-03",
+      "end": "2025-12-31",
+      "n_returns": 752,
+      "method": "circular_moving_block_bootstrap",
+      "moments": {
+        "realized_volatility": 0.1502287737515936,
+        "excess_kurtosis": 14.267562218207498,
+        "abs_acf_1_5": 0.168438796152939,
+        "return_acf_1": -0.03727838129855098
+      },
+      "standard_errors": {
+        "realized_volatility": 0.019146291607175778,
+        "excess_kurtosis": 7.383515067172321,
+        "abs_acf_1_5": 0.06016586516067454,
+        "return_acf_1": 0.04653241434633458
+      },
+      "intervals": {
+        "realized_volatility": [
+          0.11982362832247384,
+          0.19146632003690003
+        ],
+        "excess_kurtosis": [
+          0.5520970909303164,
+          20.457479390429633
+        ],
+        "abs_acf_1_5": [
+          0.014546345894574644,
+          0.21623570180858367
+        ],
+        "return_acf_1": [
+          -0.12010322483590384,
+          0.06969012973246587
+        ]
+      },
+      "valid_counts": {
+        "realized_volatility": 500,
+        "excess_kurtosis": 500,
+        "abs_acf_1_5": 500,
+        "return_acf_1": 500
+      },
+      "undefined_counts": {
+        "realized_volatility": 0,
+        "excess_kurtosis": 0,
+        "abs_acf_1_5": 0,
+        "return_acf_1": 0
+      },
+      "repetitions": 500,
+      "block_length": 20,
+      "confidence": 0.95,
+      "seed": 61001
+    }
+  }
+}

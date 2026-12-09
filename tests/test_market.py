@@ -1,7 +1,9 @@
-"""AI-assisted original tests, OpenAI tools, 2026-12-08.
+"""AI-assisted original tests, OpenAI tools, 2026-12-08; revised 2026-12-09.
 
 References: https://doi.org/10.1086/260062 and
-https://doi.org/10.2307/2171927. These are engineering checks of conservation,
+https://doi.org/10.2307/2171927,
+https://doi.org/10.1080/14697688.2016.1267391.
+These are engineering checks of conservation,
 causality and contractual mechanics, NOT tests of the research hypotheses.
 """
 

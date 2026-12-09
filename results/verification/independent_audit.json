@@ -1,0 +1,845 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-09T07:52:14.785350+00:00",
+  "passed": true,
+  "scope": "Independent arithmetic implementation on the same recorded simulation sample; reproducibility verification only.",
+  "independent_research_samples": false,
+  "human_review": false,
+  "new_model_runs": 0,
+  "imports_project_statistics": false,
+  "counted_rows": 650,
+  "checks": [
+    {
+      "name": "exact_13_by_50_grid",
+      "passed": true
+    },
+    {
+      "name": "unique_run_and_configuration_identifiers",
+      "passed": true
+    },
+    {
+      "name": "all_runs_successful_without_error",
+      "passed": true
+    },
+    {
+      "name": "fixed_phase_replications_and_run_length",
+      "passed": true
+    },
+    {
+      "name": "same_seed_for_windows_within_block",
+      "passed": true
+    },
+    {
+      "name": "250_distinct_seed_blocks",
+      "passed": true
+    },
+    {
+      "name": "exact_prespecified_seed_and_run_id_mapping",
+      "passed": true
+    },
+    {
+      "name": "all_recorded_metrics_finite",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_core_metrics_and_total_turnover_order",
+      "passed": true
+    },
+    {
+      "name": "csv_scalar_metrics_match_embedded_metrics_json",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    {
+      "name": "baseline_config_matches_manifest",
+      "passed": true
+    },
+    {
+      "name": "baseline_config_hash",
+      "passed": true
+    },
+    {
+      "name": "all_650_per_configuration_hashes",
+      "passed": true
+    },
+    {
+      "name": "protocol_hash_matches_all_rows_and_manifest",
+      "passed": true
+    },
+    {
+      "name": "market_engine_hash",
+      "passed": true
+    },
+    {
+      "name": "evidence_record_hash",
+      "passed": true
+    },
+    {
+      "name": "ordered_design_hash",
+      "passed": true
+    },
+    {
+      "name": "analysis_uses_only_three_registered_tests",
+      "passed": true
+    },
+    {
+      "name": "H1_effect_size",
+      "passed": true,
+      "details": {
+        "computed": 0.0029145790239978003,
+        "recorded": 0.0029145790239978003
+      }
+    },
+    {
+      "name": "H1_standard_error",
+      "passed": true,
+      "details": {
+        "computed": 0.000774193829759796,
+        "recorded": 0.000774193829759796
+      }
+    },
+    {
+      "name": "H1_statistic",
+      "passed": true,
+      "details": {
+        "computed": 3.7646632044356223,
+        "recorded": 3.7646632044356223
+      }
+    },
+    {
+      "name": "H1_p_value",
+      "passed": true,
+      "details": {
+        "computed": 0.0002234836666639658,
+        "recorded": 0.0002234836666639658
+      }
+    },
+    {
+      "name": "H1_confidence_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0013587782749742644,
+          0.004470379773021336
+        ],
+        "recorded": [
+          0.0013587782749742644,
+          0.004470379773021336
+        ]
+      }
+    },
+    {
+      "name": "H1_bootstrap_confidence_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0015682517370933812,
+          0.004420384218098196
+        ],
+        "recorded": [
+          0.0015682517370933812,
+          0.004420384218098196
+        ]
+      }
+    },
+    {
+      "name": "H1_degrees_of_freedom",
+      "passed": true,
+      "details": {
+        "computed": 49,
+        "recorded": 49
+      }
+    },
+    {
+      "name": "H1_p_value_holm",
+      "passed": true,
+      "details": {
+        "computed": 0.0002234836666639658,
+        "recorded": 0.0002234836666639658
+      }
+    },
+    {
+      "name": "H1_Holm_decision",
+      "passed": true
+    },
+    {
+      "name": "H2_effect_size",
+      "passed": true,
+      "details": {
+        "computed": 0.0053827906911942305,
+        "recorded": 0.0053827906911942305
+      }
+    },
+    {
+      "name": "H2_standard_error",
+      "passed": true,
+      "details": {
+        "computed": 0.00015643805720689274,
+        "recorded": 0.00015643805720689274
+      }
+    },
+    {
+      "name": "H2_statistic",
+      "passed": true,
+      "details": {
+        "computed": 34.40844758175034,
+        "recorded": 34.408447581750345
+      }
+    },
+    {
+      "name": "H2_p_value",
+      "passed": true,
+      "details": {
+        "computed": 2.7782172455376697e-36,
+        "recorded": 2.7782172455376466e-36
+      }
+    },
+    {
+      "name": "H2_confidence_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0050684166452866514,
+          0.0056971647371018095
+        ],
+        "recorded": [
+          0.0050684166452866514,
+          0.0056971647371018095
+        ]
+      }
+    },
+    {
+      "name": "H2_bootstrap_confidence_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.005088850993935006,
+          0.0056803560626692475
+        ],
+        "recorded": [
+          0.005088850993935006,
+          0.0056803560626692475
+        ]
+      }
+    },
+    {
+      "name": "H2_degrees_of_freedom",
+      "passed": true,
+      "details": {
+        "computed": 49,
+        "recorded": 49
+      }
+    },
+    {
+      "name": "H2_p_value_holm",
+      "passed": true,
+      "details": {
+        "computed": 8.334651736613009e-36,
+        "recorded": 8.334651736612939e-36
+      }
+    },
+    {
+      "name": "H2_Holm_decision",
+      "passed": true
+    },
+    {
+      "name": "H3_effect_size",
+      "passed": true,
+      "details": {
+        "computed": 0.0048880541695550195,
+        "recorded": 0.0048880541695550195
+      }
+    },
+    {
+      "name": "H3_standard_error",
+      "passed": true,
+      "details": {
+        "computed": 0.0010026612918505773,
+        "recorded": 0.001002661291850577
+      }
+    },
+    {
+      "name": "H3_statistic",
+      "passed": true,
+      "details": {
+        "computed": 4.875080158458403,
+        "recorded": 4.875080158458404
+      }
+    },
+    {
+      "name": "H3_p_value",
+      "passed": true,
+      "details": {
+        "computed": 9.717264095504547e-07,
+        "recorded": 9.717264095504487e-07
+      }
+    },
+    {
+      "name": "H3_confidence_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.002913236900292834,
+          0.006862871438817205
+        ],
+        "recorded": [
+          0.0029132369002928342,
+          0.006862871438817204
+        ]
+      }
+    },
+    {
+      "name": "H3_bootstrap_confidence_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0030455500572016,
+          0.006944791220270335
+        ],
+        "recorded": [
+          0.0030455500572016,
+          0.006944791220270335
+        ]
+      }
+    },
+    {
+      "name": "H3_degrees_of_freedom",
+      "passed": true,
+      "details": {
+        "computed": 248,
+        "recorded": 248
+      }
+    },
+    {
+      "name": "H3_p_value_holm",
+      "passed": true,
+      "details": {
+        "computed": 1.9434528191009093e-06,
+        "recorded": 1.9434528191008975e-06
+      }
+    },
+    {
+      "name": "H3_Holm_decision",
+      "passed": true
+    },
+    {
+      "name": "H1_diagnostic_n",
+      "passed": true,
+      "details": {
+        "computed": 50,
+        "recorded": 50
+      }
+    },
+    {
+      "name": "H1_diagnostic_skewness",
+      "passed": true,
+      "details": {
+        "computed": 2.3468662699884817,
+        "recorded": 2.3468662699884817
+      }
+    },
+    {
+      "name": "H1_diagnostic_excess_kurtosis",
+      "passed": true,
+      "details": {
+        "computed": 5.854570610450445,
+        "recorded": 5.854570610450445
+      }
+    },
+    {
+      "name": "H1_diagnostic_extreme_outlier_count_3iqr",
+      "passed": true,
+      "details": {
+        "computed": 3,
+        "recorded": 3
+      }
+    },
+    {
+      "name": "H1_diagnostic_Shapiro_p",
+      "passed": true,
+      "details": {
+        "computed": 1.595716601488072e-08,
+        "recorded": 1.595716601488072e-08
+      }
+    },
+    {
+      "name": "H2_diagnostic_n",
+      "passed": true,
+      "details": {
+        "computed": 50,
+        "recorded": 50
+      }
+    },
+    {
+      "name": "H2_diagnostic_skewness",
+      "passed": true,
+      "details": {
+        "computed": 0.5309253352760934,
+        "recorded": 0.5309253352760934
+      }
+    },
+    {
+      "name": "H2_diagnostic_excess_kurtosis",
+      "passed": true,
+      "details": {
+        "computed": 0.1936266256447552,
+        "recorded": 0.1936266256447552
+      }
+    },
+    {
+      "name": "H2_diagnostic_extreme_outlier_count_3iqr",
+      "passed": true,
+      "details": {
+        "computed": 0,
+        "recorded": 0
+      }
+    },
+    {
+      "name": "H2_diagnostic_Shapiro_p",
+      "passed": true,
+      "details": {
+        "computed": 0.3749251180390234,
+        "recorded": 0.3749251180390234
+      }
+    },
+    {
+      "name": "H3_diagnostic_n",
+      "passed": true,
+      "details": {
+        "computed": 250,
+        "recorded": 250
+      }
+    },
+    {
+      "name": "H3_diagnostic_skewness",
+      "passed": true,
+      "details": {
+        "computed": 1.1896047354185848,
+        "recorded": 1.1896047354185848
+      }
+    },
+    {
+      "name": "H3_diagnostic_excess_kurtosis",
+      "passed": true,
+      "details": {
+        "computed": 12.417811972908892,
+        "recorded": 12.417811972908892
+      }
+    },
+    {
+      "name": "H3_diagnostic_extreme_outlier_count_3iqr",
+      "passed": true,
+      "details": {
+        "computed": 17,
+        "recorded": 17
+      }
+    },
+    {
+      "name": "H3_diagnostic_Shapiro_p",
+      "passed": true,
+      "details": {
+        "computed": 1.0230695515283273e-18,
+        "recorded": 1.0230695515283273e-18
+      }
+    },
+    {
+      "name": "sensitivity_has_all_five_levels_without_extra_tests",
+      "passed": true
+    },
+    {
+      "name": "exposure_0.5_complete_pair_count",
+      "passed": true
+    },
+    {
+      "name": "exposure_0.5_mean",
+      "passed": true,
+      "details": {
+        "computed": -0.0007077321950109982,
+        "recorded": -0.0007077321950109982
+      }
+    },
+    {
+      "name": "exposure_0.5_t_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          -0.00207493536703148,
+          0.0006594709770094836
+        ],
+        "recorded": [
+          -0.00207493536703148,
+          0.0006594709770094836
+        ]
+      }
+    },
+    {
+      "name": "exposure_0.5_bootstrap_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          -0.0020735022373562116,
+          0.000370366533448496
+        ],
+        "recorded": [
+          -0.0020735022373562116,
+          0.000370366533448496
+        ]
+      }
+    },
+    {
+      "name": "exposure_0.75_complete_pair_count",
+      "passed": true
+    },
+    {
+      "name": "exposure_0.75_mean",
+      "passed": true,
+      "details": {
+        "computed": 0.0005908847860935729,
+        "recorded": 0.0005908847860935729
+      }
+    },
+    {
+      "name": "exposure_0.75_t_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          -0.0005061688230178999,
+          0.0016879383952050457
+        ],
+        "recorded": [
+          -0.0005061688230178999,
+          0.0016879383952050457
+        ]
+      }
+    },
+    {
+      "name": "exposure_0.75_bootstrap_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          -0.0003940707366040693,
+          0.0016645329883205491
+        ],
+        "recorded": [
+          -0.0003940707366040693,
+          0.0016645329883205491
+        ]
+      }
+    },
+    {
+      "name": "exposure_1.0_complete_pair_count",
+      "passed": true
+    },
+    {
+      "name": "exposure_1.0_mean",
+      "passed": true,
+      "details": {
+        "computed": 0.0029145790239978003,
+        "recorded": 0.0029145790239978003
+      }
+    },
+    {
+      "name": "exposure_1.0_t_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0013587782749742644,
+          0.004470379773021336
+        ],
+        "recorded": [
+          0.0013587782749742644,
+          0.004470379773021336
+        ]
+      }
+    },
+    {
+      "name": "exposure_1.0_bootstrap_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0016066364946208716,
+          0.004532933218997988
+        ],
+        "recorded": [
+          0.0016066364946208716,
+          0.004532933218997988
+        ]
+      }
+    },
+    {
+      "name": "exposure_1.25_complete_pair_count",
+      "passed": true
+    },
+    {
+      "name": "exposure_1.25_mean",
+      "passed": true,
+      "details": {
+        "computed": 0.0026967090501016956,
+        "recorded": 0.0026967090501016956
+      }
+    },
+    {
+      "name": "exposure_1.25_t_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0011761958674329706,
+          0.004217222232770421
+        ],
+        "recorded": [
+          0.0011761958674329706,
+          0.004217222232770421
+        ]
+      }
+    },
+    {
+      "name": "exposure_1.25_bootstrap_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.001320831016020201,
+          0.004247981586837987
+        ],
+        "recorded": [
+          0.001320831016020201,
+          0.004247981586837987
+        ]
+      }
+    },
+    {
+      "name": "exposure_1.5_complete_pair_count",
+      "passed": true
+    },
+    {
+      "name": "exposure_1.5_mean",
+      "passed": true,
+      "details": {
+        "computed": 0.004349423384928717,
+        "recorded": 0.004349423384928717
+      }
+    },
+    {
+      "name": "exposure_1.5_t_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0024597484861435645,
+          0.00623909828371387
+        ],
+        "recorded": [
+          0.0024597484861435645,
+          0.00623909828371387
+        ]
+      }
+    },
+    {
+      "name": "exposure_1.5_bootstrap_interval",
+      "passed": true,
+      "details": {
+        "computed": [
+          0.0026734446998869623,
+          0.00636044409062773
+        ],
+        "recorded": [
+          0.0026734446998869623,
+          0.00636044409062773
+        ]
+      }
+    }
+  ],
+  "known_limitations": [
+    "No new market runs, observations, or independent research replications are created by this audit.",
+    "This AI-assisted arithmetic check is not a human review or an external empirical validation.",
+    "Per-step trajectories of all final runs are not stored; aggregate metric consistency is checked, not recalculation of every metric from a saved trajectory.",
+    "Matching code/configuration hashes documents consistency with the recorded manifest; hashes alone do not prove historical execution or theoretical correctness.",
+    "H1 contrasts and H3 residuals are strongly nonnormal. Student/HC3 inference is approximate; Holm does not repair invalid marginal p-values.",
+    "Positive bootstrap intervals are diagnostics on the same sample, not independent confirmation or a guarantee of interval coverage.",
+    "Intervals are conditional on fixed fitted parameters and the selected model; calibration and specification uncertainty are not propagated.",
+    "Exposure-level intervals are individual, not simultaneous; the sensitivity table introduces no extra hypothesis tests."
+  ],
+  "input_sha256": {
+    "results/final/runs.csv": "4c5c9b20c7154ae973250f49e171c0085b801f876ca6fe5a9a738986d394faf9",
+    "results/final/analysis.json": "4097bb50b568de5dec9f876bfeb9afeea421c194745b9f36fccf0c7280e194b0",
+    "results/final/manifest.json": "573e8299499bd5ec93ebdac081e4c2630fd8aa5f4c64efb3594e0f8a9672154f",
+    "PROTOCOL.md": "f612b2b27ade1c45d1790bc76a7691c6b7da5656c656530ff12a1c602acffb35",
+    "configs/baseline.json": "a6fb49cfb27e6f2d74965c95ab9ec6bdca25c9af410c1bad3a95bfaa6cc8016f",
+    "src/volmemory/statistics.py": "db7c427f8c1f7a08b76a5840d58d15d92d19254b72bbb5f80c41342e9b17b64c",
+    "scripts/audit_results.py": "a593e0df55e5d845dc3cdfc37261c1b61c9cb31d12b64c628b586ac30c1b2298"
+  },
+  "counts": {
+    "configurations": 13,
+    "replications_per_configuration": 50,
+    "independent_seed_blocks": 250,
+    "H1_pairs": 50,
+    "H2_pairs": 50,
+    "H3_pairs": 250,
+    "failed_runs": 0
+  },
+  "recomputed_hypotheses": {
+    "H1": {
+      "effect_size": 0.0029145790239978003,
+      "standard_error": 0.000774193829759796,
+      "statistic": 3.7646632044356223,
+      "p_value": 0.0002234836666639658,
+      "confidence_interval": [
+        0.0013587782749742644,
+        0.004470379773021336
+      ],
+      "bootstrap_confidence_interval": [
+        0.0015682517370933812,
+        0.004420384218098196
+      ],
+      "degrees_of_freedom": 49,
+      "p_value_holm": 0.0002234836666639658
+    },
+    "H2": {
+      "effect_size": 0.0053827906911942305,
+      "standard_error": 0.00015643805720689274,
+      "statistic": 34.40844758175034,
+      "p_value": 2.7782172455376697e-36,
+      "confidence_interval": [
+        0.0050684166452866514,
+        0.0056971647371018095
+      ],
+      "bootstrap_confidence_interval": [
+        0.005088850993935006,
+        0.0056803560626692475
+      ],
+      "degrees_of_freedom": 49,
+      "p_value_holm": 8.334651736613009e-36
+    },
+    "H3": {
+      "effect_size": 0.0048880541695550195,
+      "standard_error": 0.0010026612918505773,
+      "statistic": 4.875080158458403,
+      "p_value": 9.717264095504547e-07,
+      "confidence_interval": [
+        0.002913236900292834,
+        0.006862871438817205
+      ],
+      "bootstrap_confidence_interval": [
+        0.0030455500572016,
+        0.006944791220270335
+      ],
+      "degrees_of_freedom": 248,
+      "p_value_holm": 1.9434528191009093e-06
+    }
+  },
+  "bootstrap_reproduction": {
+    "repetitions": 2000,
+    "H1_seed": 43117,
+    "H2_seed": 43118,
+    "H3_seed": 43119,
+    "unit": "whole independent seed pair; H3 stratified by exposure"
+  },
+  "recomputed_diagnostics": {
+    "H1": {
+      "n": 50,
+      "skewness": 2.3468662699884817,
+      "excess_kurtosis": 5.854570610450445,
+      "extreme_outlier_count_3iqr": 3,
+      "shapiro_wilk_p_value": 1.595716601488072e-08
+    },
+    "H2": {
+      "n": 50,
+      "skewness": 0.5309253352760934,
+      "excess_kurtosis": 0.1936266256447552,
+      "extreme_outlier_count_3iqr": 0,
+      "shapiro_wilk_p_value": 0.3749251180390234
+    },
+    "H3": {
+      "n": 250,
+      "skewness": 1.1896047354185848,
+      "excess_kurtosis": 12.417811972908892,
+      "extreme_outlier_count_3iqr": 17,
+      "shapiro_wilk_p_value": 1.0230695515283273e-18
+    }
+  },
+  "recomputed_sensitivity": [
+    {
+      "exposure": 0.5,
+      "n_pairs": 50,
+      "mean_percentage_points": -0.07077321950109983,
+      "individual_t_interval_percentage_points": [
+        -0.207493536703148,
+        0.06594709770094836
+      ],
+      "individual_bootstrap_interval_percentage_points": [
+        -0.20735022373562115,
+        0.0370366533448496
+      ],
+      "t_interval_contains_zero": true,
+      "bootstrap_interval_contains_zero": true
+    },
+    {
+      "exposure": 0.75,
+      "n_pairs": 50,
+      "mean_percentage_points": 0.05908847860935729,
+      "individual_t_interval_percentage_points": [
+        -0.05061688230178999,
+        0.16879383952050458
+      ],
+      "individual_bootstrap_interval_percentage_points": [
+        -0.03940707366040693,
+        0.16645329883205492
+      ],
+      "t_interval_contains_zero": true,
+      "bootstrap_interval_contains_zero": true
+    },
+    {
+      "exposure": 1.0,
+      "n_pairs": 50,
+      "mean_percentage_points": 0.29145790239978003,
+      "individual_t_interval_percentage_points": [
+        0.13587782749742644,
+        0.4470379773021336
+      ],
+      "individual_bootstrap_interval_percentage_points": [
+        0.16066364946208717,
+        0.4532933218997988
+      ],
+      "t_interval_contains_zero": false,
+      "bootstrap_interval_contains_zero": false
+    },
+    {
+      "exposure": 1.25,
+      "n_pairs": 50,
+      "mean_percentage_points": 0.26967090501016955,
+      "individual_t_interval_percentage_points": [
+        0.11761958674329706,
+        0.42172222327704206
+      ],
+      "individual_bootstrap_interval_percentage_points": [
+        0.1320831016020201,
+        0.42479815868379867
+      ],
+      "t_interval_contains_zero": false,
+      "bootstrap_interval_contains_zero": false
+    },
+    {
+      "exposure": 1.5,
+      "n_pairs": 50,
+      "mean_percentage_points": 0.4349423384928717,
+      "individual_t_interval_percentage_points": [
+        0.24597484861435645,
+        0.6239098283713871
+      ],
+      "individual_bootstrap_interval_percentage_points": [
+        0.2673444699886962,
+        0.636044409062773
+      ],
+      "t_interval_contains_zero": false,
+      "bootstrap_interval_contains_zero": false
+    }
+  ],
+  "interpretation_notes": [
+    "At exposure 0.5 the mean estimate is negative, but both intervals include zero; a negative effect or a sign-change threshold is not established.",
+    "At exposure 0.75 both intervals include zero. At 1, 1.25, 1.5 the individual intervals are positive; these are not five multiplicity-adjusted tests.",
+    "H3 estimates an average linear trend over the fixed grid, not strict monotonicity; the mean at exposure 1.25 is below the mean at 1.",
+    "The baseline bootstrap interval in the sensitivity table uses a different seed from primary H1; their small difference is reproducible bootstrap Monte Carlo variation."
+  ],
+  "status": "all_recorded_checks_passed",
+  "checks_completed": 81
+}

@@ -1,0 +1,4 @@
+*.pdf binary
+*.png binary
+# Preserve recorded CSV bytes and accept the standard csv.writer CRLF ending.
+*.csv -text whitespace=cr-at-eol
