@@ -40,4 +40,4 @@ jobs:
       - name: Independently audit v0.7 fixed budgets and seed-block inference
         run: python scripts/audit_precision_research_v07.py --out /tmp/research-v07-portable-audit.json
       - name: Check current presentation evidence and editable chart data
-        run: python scripts/audit_presentation_v07.py --pptx deliverables/slides.pptx --out /tmp/presentation-data-v07.json
+        run: python scripts/audit_presentation_v08.py --pptx deliverables/slides.pptx --out /tmp/presentation-data-v08.json
