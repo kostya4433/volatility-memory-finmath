@@ -2,7 +2,15 @@
 
 Учебный проект Константина Гладченко и Артема Варламова по финансовой математике. Тема согласована по подтверждению пользователя; сведения в `project.json`.
 
-## Версия 0.8: английская презентация и подготовка к защите
+## Версия 0.9: проще защищать, полнее соответствие критериям
+
+Основная [английская презентация](deliverables/slides.pptx) теперь содержит **12 слайдов на 10 минут**: механизм, три гипотезы, калибровка, результаты с интервалами, чувствительность по пяти экспозициям, проверки и ограничения. Все прежние 22 слайда сохранены: подробная методика и дополнительные исследования находятся в **10 резервных**. На слайде H2 показаны и относительный рост оборота, и абсолютное изменение с индивидуальным интервалом. [Текст выступления](docs/defense-guide-v09-en.md) — 1050 английских слов; [русская шпаргалка](docs/defense-cheatsheet-v09-ru.md) выделяет пять технических понятий и показывает, где они реализованы.
+
+[Отчёт PDF](deliverables/report.pdf) содержит **20 страниц**: к прежнему исследованию добавлены полная таблица всех **31 параметра** и **10 шагов алгоритма**. Исправлена одна слишком общая фраза о ненормальности: она относится лишь к части диагностированных распределений. Научные числа, модель и результаты не изменены; новых симуляций и статистических тестов нет. Прежние файлы сохранены в `deliverables/archive/v0.8/` и `docs/archive/v0.8/`.
+
+Пройдены **206 тестов** и **2492 проверки презентации**. [Карта критериев](docs/rubric-map-v09.md) показывает доказательства выполнения и оставшиеся действия участников. Балл зависит также от индивидуального объяснения и реального вклада, а не от количества прогонов или слайдов.
+
+## Сохранённый выпуск 0.8: английская презентация
 
 [PowerPoint](deliverables/slides.pptx) и [PDF](deliverables/slides.pdf) полностью на английском: **13 основных слайдов на 10 минут и 9 резервных**, включая подписи, таблицы и заметки. Девять графиков сохраняют редактируемые данные Excel; 17 формул подготовлены из LaTeX. Уточнены единицы, смысл интервалов и границы выводов. [Английский текст выступления](docs/defense-guide-v08-en.md) содержит объяснение каждого основного слайда и ответы на вопросы; [русская шпаргалка](docs/defense-cheatsheet-v08-ru.md) помогает понять механизм и формулы.
 
@@ -25,7 +33,7 @@
 ```bash
 python -m unittest discover -s tests -v
 python scripts/audit_precision_research_v07.py --out /tmp/research-v07-portable-audit.json
-python scripts/audit_presentation_v08.py --pptx deliverables/slides.pptx
+python scripts/audit_presentation_v09.py --pptx deliverables/slides.pptx
 ```
 
 Для полного аудита локальных путей добавьте `--audit-paths`. Повтор симуляций выполняйте в новых папках:
@@ -37,7 +45,7 @@ python scripts/run_timing_v07.py --workers 6 --out results/reproduction-timing-v
 python scripts/analyze_timing_v07.py --runs results/reproduction-timing-v07
 ```
 
-Актуальный отчёт создаёт `scripts/write_research_report_v07.py`, затем LaTeX компилируется Tectonic/XeLaTeX. Сборка редактируемых слайдов описана в [presentation/README.md](presentation/README.md). Графики читают завершённые результаты и не запускают новые экономические расчёты.
+Актуальный отчёт создаёт `scripts/write_research_report_v09.py`, затем LaTeX компилируется Tectonic/XeLaTeX. Сборка редактируемых слайдов описана в [presentation/README.md](presentation/README.md). Графики читают завершённые результаты и не запускают новые экономические расчёты.
 
 ## Сохранённое исследование 0.5
 
@@ -60,7 +68,7 @@ python scripts/analyze_timing_v07.py --runs results/reproduction-timing-v07
 ## Материалы
 
 - [Основной отчёт PDF](deliverables/report.pdf) — объединяет исходные результаты и исследования до v0.7; текст с LaTeX-формулами в `docs/report.md`.
-- [Презентация PowerPoint](deliverables/slides.pptx) и [PDF](deliverables/slides.pdf) — 22 слайда: 13 основных на 10 минут и 9 резервных. Редактируемые графики, таблицы и схемы; речь и источники встроены в заметки. [English speaker script](docs/defense-guide-v08-en.md) и [русское объяснение](docs/defense-cheatsheet-v08-ru.md).
+- [Презентация PowerPoint](deliverables/slides.pptx) и [PDF](deliverables/slides.pdf) — 22 слайда: 12 основных на 10 минут и 10 резервных. Редактируемые графики, таблицы и схемы; речь и источники встроены в заметки. [English speaker script](docs/defense-guide-v09-en.md) и [русское объяснение](docs/defense-cheatsheet-v09-ru.md).
 - `deliverables/contributions-to-sign.pdf` — неподписанный бланк фактического вклада.
 - `deliverables/archive/v0.3/`, `deliverables/archive/v0.4/` и `deliverables/archive/v0.5/` — прежние отчёты и слайды; тексты и прежние README/STATUS сохранены в `docs/archive/`.
 - `MODEL.md`, `PROTOCOL.md` — модель и первоначальный план.
