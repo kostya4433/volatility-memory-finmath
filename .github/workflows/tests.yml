@@ -23,16 +23,18 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Independently check the frozen experiment
-        run: python scripts/audit_results.py
+        run: python scripts/audit_results.py --output /tmp/independent-audit.json
       - name: Check the independent scalar engine
-        run: python scripts/audit_engine.py
+        run: python scripts/audit_engine.py --out /tmp/engine-reference-check.json
       - name: Recompute follow-up inference from all recorded runs
         run: python scripts/analyze_extension.py --out /tmp/extension-check
       - name: Independently verify primary statistics and very small tails
-        run: python scripts/audit_extension_statistics.py
+        run: python scripts/audit_extension_statistics.py --out /tmp/primary-arithmetic-check.json
       - name: Recompute feedback-intervention inference
         run: python scripts/analyze_mechanism_v05.py --out /tmp/mechanism-check
       - name: Independently verify mechanism and calibration comparisons
         run: python scripts/audit_research_v05.py --out /tmp/research-v05-audit.json
-      - name: Check presentation values and editable chart data
-        run: python scripts/audit_presentation_v06.py --out /tmp/presentation-data-v06.json
+      - name: Independently audit v0.7 fixed budgets and seed-block inference
+        run: python scripts/audit_precision_research_v07.py --out /tmp/research-v07-portable-audit.json
+      - name: Check current presentation evidence and editable chart data
+        run: python scripts/audit_presentation_v07.py --pptx deliverables/slides.pptx --out /tmp/presentation-data-v07.json

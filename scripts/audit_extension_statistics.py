@@ -4,6 +4,7 @@ Original verification code, AI-assisted with OpenAI tools, 2026-12-09.
 Does not import project statistics or the extension analyzer. Reuses the same
 recorded observations; not an additional experiment or independent evidence.
 """
+import argparse
 import json
 import math
 from pathlib import Path
@@ -25,12 +26,16 @@ def log_tail_by_integration(statistic, df):
     return float(at_start + np.log(value))
 
 
-def main():
-    out = ROOT / 'results/extension-v04'
-    original = json.loads((out / 'analysis.json').read_text())
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, help='Write only the audit JSON here; leave the saved scientific outputs unchanged')
+    args = parser.parse_args(argv)
+    source = ROOT / 'results/extension-v04'
+    destination = args.out or source / 'primary_arithmetic_check.json'
+    original = json.loads((source / 'analysis.json').read_text())
     if original['status'] != 'complete_followup':
         raise ValueError('Incomplete primary analysis')
-    frame = pd.read_csv(out / 'runs.csv')
+    frame = pd.read_csv(source / 'runs.csv')
     frame = frame[(frame.block == 'replication') & frame.window.isin([10,120])]
     if frame.duplicated(['exposure','seed','window']).any() or not (frame.status=='ok').all():
         raise ValueError('Invalid paired primary sample')
@@ -76,7 +81,8 @@ def main():
     result=dict(passed=True, primary_tests_checked=3, rows=len(frame),
                 method='Scalar paired moments; direct HC3 slope influence; independently scaled Student-tail quadrature; log-space Holm',
                 results=calculated,scope='Arithmetic verification on the same recorded observations; not new independent research data')
-    (out/'primary_arithmetic_check.json').write_text(json.dumps(result,indent=2)+'\n')
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 
 

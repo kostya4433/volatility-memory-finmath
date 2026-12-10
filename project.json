@@ -1,6 +1,9 @@
 {
   "title": "Short vs. Long Volatility Memory: Delta Hedging and Market Stability in an Agent-Based Market",
-  "authors": ["Константин Гладченко", "Артем Варламов"],
+  "authors": [
+    "Константин Гладченко",
+    "Артем Варламов"
+  ],
   "institution": "НИУ ВШЭ, факультет компьютерных наук",
   "course": "Financial Mathematics",
   "group": null,
@@ -11,6 +14,6 @@
   },
   "repository": "https://github.com/kostya4433/volatility-memory-finmath",
   "repository_visibility": "private",
-  "code_assistance": "ИИ от OpenAI, 8–9 декабря 2026 года; происхождение кода указано в исходных модулях и SOURCE_NOTES.md",
+  "code_assistance": "ИИ от OpenAI, 8–10 декабря 2026 года; происхождение кода указано в исходных модулях и SOURCE_NOTES.md",
   "contributions": "Фактический вклад и подписи должны быть заполнены участниками; автоматически не приписываются."
 }
