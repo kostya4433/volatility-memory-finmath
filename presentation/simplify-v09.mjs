@@ -1,3 +1,4 @@
+// Prepared with OpenAI tools, 2026-12-10; assistance disclosed in SOURCE_NOTES.md.
 /** Reorder the verified English deck around graded evidence; preserve every slide. */
 export const ORDER_V09=[1,2,3,4,5,6,7,14,20,11,10,13,8,9,12,15,16,17,18,19,21,22];
 const exact=(s,name)=>{const a=s.shapes.items.filter(x=>x.name===name);if(a.length!==1)throw new Error(`Expected one ${name}`);return a[0];};

@@ -1,3 +1,4 @@
+# Prepared with OpenAI tools, 2026-12-10; assistance disclosed in SOURCE_NOTES.md.
 """Tamper guards for the v0.9 reorder and absolute/relative turnover display."""
 import copy
 import json

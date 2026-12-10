@@ -1,3 +1,4 @@
+# Prepared with OpenAI tools, 2026-12-10; assistance disclosed in SOURCE_NOTES.md.
 """Package the same scientific workbooks/formulas after the v0.9 slide reorder."""
 import json
 from pathlib import Path

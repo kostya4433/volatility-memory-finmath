@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared with OpenAI tools, 2026-12-10; assistance disclosed in SOURCE_NOTES.md.
 """Read-only rubric-focused v0.9 audit against the audited English v0.8 deck.
 
 Checks slide remapping, retained scientific caveats, original chart/worksheet

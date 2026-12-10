@@ -1,3 +1,4 @@
+// Prepared with OpenAI tools, 2026-12-10; assistance disclosed in SOURCE_NOTES.md.
 /** Build the simplified English defense over unchanged v0.7 scientific evidence. */
 import fs from 'node:fs/promises';
 import path from 'node:path';

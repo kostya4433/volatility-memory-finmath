@@ -1,3 +1,4 @@
+// Prepared with OpenAI tools, 2026-12-10; assistance disclosed in SOURCE_NOTES.md.
 /** Validate editable charts, tables, workbook sources, fonts and package structure. */
 import fs from 'node:fs/promises';
 import path from 'node:path';

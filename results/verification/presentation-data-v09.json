@@ -11953,7 +11953,7 @@
     "docs/presentation-content-v08-en.json": "6b4aac050edbe58941e4cbc37d49e6fb7513f24c0a2966692d82b73afcc152e5",
     "presentation/evidence-v07.json": "1b34b94bde755c68227184e905ca73ad512bbafcddd14314971aa2296a8c9675",
     "results/extension-v04/analysis.json": "5a960f3f7809ff85e5aee38d6e465df5f01a5c650914f85d509d710be5065a4e",
-    "scripts/audit_presentation_v09.py": "8678e16143a847815084ffe32521c43903f0c22d0779b4d5e6183a556cfeb0ff"
+    "scripts/audit_presentation_v09.py": "f5c0106d949731277b1a80f039b2ceb7667269afbb5d6826a33072881578236a"
   },
   "limitations": [
     "Computational checks supplement human understanding and visual review; they do not assign or guarantee an examination mark.",
