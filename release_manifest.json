@@ -72,7 +72,7 @@
   },
   "source_sha256": {
     ".gitattributes": "484e04929b45bac3d7dedff0fda124c7166c0106e698362e5990bf37e3ba5ad4",
-    ".github/workflows/tests.yml": "7d06e941cf96831bd26301f9d455aa430b97c3efe39b6867f847421fd3405174",
+    ".github/workflows/tests.yml": "0786242439e77e9c88265ab848dc3f99c63afce40b9c669dfc532f17ac66aef0",
     ".gitignore": "6f0cce446043c65a65738dc3aa7ca9ea1742bd9a988df13c5ff960012bfa95ee",
     "MODEL.md": "5d9127523916ae4da77bea0b1e409e10426db1a91d54e4132f3fae451351836a",
     "PROTOCOL.md": "f612b2b27ade1c45d1790bc76a7691c6b7da5656c656530ff12a1c602acffb35",
