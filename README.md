@@ -27,9 +27,25 @@ on book size and the revision of existing hedges.
 | [Tests](tests/test_volmem.py) and [verification script](reproduce.py) | Model invariants and independent checks of archived results |
 | [Implementation sources](docs/SOURCES.md) | Methods, course materials and references by module |
 
-The [10 December prototype](https://github.com/kostya4433/volatility-memory-finmath/tree/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc)
-uses a different price-impact model. The files on this branch reproduce the
-auction study in the linked report.
+## Project history
+
+The study started with a question about two lookback windows. Would a dealer
+using 10 days of returns trade more and move the price more than a dealer
+using 120 days? The prototype applied price impact in two stages. The final
+study asks whether the result holds when all orders clear at the same price.
+
+| Date (2026) | Stage | Archived work |
+|---|---|---|
+| 9 Dec | Model and calibration | [Initial simulator](https://github.com/kostya4433/volatility-memory-finmath/blob/0970426a4a4205d8e94fb75643091b9d39d889da/src/volmemory/market.py), [revised protocol](https://github.com/kostya4433/volatility-memory-finmath/blob/fe67adffc0867f783856a07862a2371a7b8d839f/PROTOCOL.md) and [calibrated parameters](https://github.com/kostya4433/volatility-memory-finmath/blob/aa85f239cc30799611f73bc7f6a009fe0d691780/configs/baseline.json) |
+| 9 Dec | Window comparisons | [First 650 runs](https://github.com/kostya4433/volatility-memory-finmath/tree/06b5a9202f1bf7fadd2b4cf64ad09c643286a170/results/final) and [independent follow-up](https://github.com/kostya4433/volatility-memory-finmath/tree/4664c47a9d29ef350f9d38fa06012b497aef9eb3/results/extension-v04) |
+| 9 Dec | Feedback and timing | [Mechanism experiments](https://github.com/kostya4433/volatility-memory-finmath/tree/3ef4641e569d56da8d7f69471422d82affb5335d/results/mechanism-v05) and [hedge timing checks](https://github.com/kostya4433/volatility-memory-finmath/tree/a5cb9a7b27a9367d2104853c35b042db00bd2e9a/results/timing-v07) |
+| 10 Dec | Price-impact prototype | [Model equations](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/MODEL.md) and [prototype report](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/deliverables/report.pdf) |
+| 13 Dec | Daily clearing auction | [Auction study](https://github.com/kostya4433/volatility-memory-finmath/tree/e4279d0eb1f0237220977977bf352dade1f81756) with a new calibration, 200 matched scenarios and a path-dependent volatility rule |
+
+Both models give higher volatility and turnover with the shorter window.
+The [comparison of the two designs](docs/STUDY_DESIGN.md#what-changed-in-the-auction)
+shows which measures changed. All estimates in the current report
+come from the auction study.
 
 ## Run the checks
 

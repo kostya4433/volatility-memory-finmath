@@ -5,10 +5,28 @@ dated 13 December 2026. The original, separately timestamped hypothesis file and
 its digest were not available with the project files. This note cannot establish
 when the hypotheses were first recorded.
 
-The [10 December prototype](https://github.com/kostya4433/volatility-memory-finmath/tree/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc)
-uses a different price-impact model. It suggested the expected directions of H1
-and H2. The current auction clears aggregate demand at a common price. Its
-calibration, seeds and outcomes belong to the current model.
+## What changed in the auction
+
+The [prototype report](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/docs/report-v09.tex#L232-L249)
+found higher volatility and turnover under the 10-day rule than under the
+120-day rule. Those findings motivated the directions of H1 and H2 in the
+auction. The key modelling question was whether the ordering of the windows
+would survive a change in how dealers and other traders interact.
+
+| Design choice | Price-impact prototype, 10 Dec | Daily auction, 13 Dec |
+|---|---|---|
+| Stock price | Outside orders move the price first. Dealer hedges then move it again. | Dealer demand depends on the trial price. The clearing price balances all orders at once. |
+| H1 and H2 sample | 500 independent pairs in the follow-up at baseline exposure | 200 independent pairs at baseline exposure, drawn from the six-arm comparison |
+| H1 on volatility | One-sided paired t-test | Two-sided paired t-test |
+| H2 on turnover | Excludes the dealer's opening, expiry and replacement days. One-sided paired t-test on the mean. | Includes the net stock trade on a replacement day. Two-sided signed-rank test on the location shift. |
+| H3 | Does a larger option position widen the volatility gap? | Does the VIX-fitted rule reduce volatility relative to the 10-day rule? |
+
+Section 6.4 of the current report revisits book size as a sensitivity analysis.
+The [prototype protocol](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/PROTOCOL.md#L109-L119)
+applies to the earlier simulations. Each version has its own calibration and
+seed design, so subtracting the two estimates would mix several changes.
+The [auction implementation](../src/volmem/market.py) and
+[experiment script](../scripts/04_experiments.py) define the current runs.
 
 ## Main comparisons
 
