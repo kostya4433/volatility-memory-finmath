@@ -1,0 +1,656 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,color,fontspec,hyperref}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Helvetica Neue}{\setsansfont{Helvetica Neue}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Menlo}{\setmonofont[Scale=0.82]{Menlo}}{\setmonofont[Scale=0.90]{Latin Modern Mono}}
+\DeclareMathSizes{9}{10}{7}{5}
+\DeclareMathSizes{9.5}{10}{7}{5}
+\DeclareMathSizes{9.55}{10}{7}{5}
+\DeclareMathSizes{9.9}{10}{7}{5}
+\definecolor{navy}{rgb}{0.049,0.152,0.25}
+\definecolor{teal}{rgb}{0.0,0.384,0.365}
+\definecolor{faint}{rgb}{0.73,0.79,0.8}
+\definecolor{slate}{rgb}{0.24,0.31,0.38}
+\definecolor{ink}{rgb}{0.060,0.090,0.120}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Short vs. Long Volatility Memory: Delta Hedging and Market Stability in an Agent-Based Market},
+pdfauthor={Artyom Varlamov and Konstantin Gladchenko},pdfsubject={Financial Mathematics, HSE University}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus 0.4pt minus 0.3pt}
+\renewcommand{\baselinestretch}{1.115}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\running}{}
+\makeatletter
+\def\ps@paper{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\fontsize{8.6}{10}\selectfont\color{slate}FINANCIAL MATHEMATICS\hfil\color{teal}\bfseries\running}\vskip5pt{\color{faint}\hrule height .35pt}}}%
+\def\@oddfoot{\hfil{\normalfont\small\thepage}\hfil}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\pg}[3]{\clearpage\renewcommand{\running}{#1}\phantomsection\pdfbookmark[1]{#2 #3}{page\thepage}%
+{\sffamily\fontsize{20.5}{23.6}\selectfont\bfseries\color{teal}#2\quad\color{navy}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{navy}\fontsize{12.2}{14.6}\selectfont #1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\fontsize{13.1}{16.6}\selectfont\color{navy}#1\par}}
+\newcommand{\lh}[1]{{\sffamily\bfseries\color{teal}\small #1}\enspace}
+\newcommand{\nt}[1]{\par{\color{slate}\fontsize{9.5}{11.6}\selectfont #1\par}}
+\newcommand{\scap}[2]{\par{\fontsize{9.55}{11.6}\selectfont\color{slate}{\sffamily\bfseries\color{teal}#1}\hspace{0.65em}#2\par}}
+\newsavebox{\ttbx}
+\newcommand{\tbl}[3][1]{\par\begingroup\centering\small\setlength{\tabcolsep}{5.0pt}\setlength{\parskip}{3pt}%
+\sbox{\ttbx}{\input{generated/tab_#2.tex}\unskip}\ifdim\wd\ttbx>#1\linewidth\resizebox{#1\linewidth}{!}{\usebox{\ttbx}}\else\usebox{\ttbx}\fi\par\endgroup\refstepcounter{table}\label{t:#2}\scap{Table \thetable}{#3}}
+\newcommand{\tabcap}[2]{\refstepcounter{table}\label{t:#1}\scap{Table \thetable}{#2}}
+\newcommand{\fig}[3][1]{\par\begingroup\centering\setlength{\parskip}{1pt}\includegraphics[width=#1\linewidth]{figures/#2.pdf}\par\endgroup\refstepcounter{figure}\label{f:#2}\scap{Figure \thefigure}{#3}}
+\newcommand{\F}[1]{Figure~\ref{f:#1}}
+\newcommand{\T}[1]{Table~\ref{t:#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\sh}{\widehat{\sigma}}
+\newcommand{\V}{V}
+\newcommand{\num}[1]{\ifcsname num@#1\endcsname\csname num@#1\endcsname\else\errmessage{Missing value #1}\fi}
+\newcommand{\cit}[1]{\hyperlink{bib#1}{\textup{[#1]}}}
+\newcommand{\bib}[2]{\par\hangindent=24pt\hangafter=1\hypertarget{bib#1}{}\makebox[24pt][l]{{\color{teal}\sffamily\bfseries #1}}#2\par}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\partline}[2]{\par{\sffamily\small\color{slate}\hyperref[#2]{#1}\nobreak\hfill\pageref{#2}\par}}
+\newcommand{\thinrule}{\par{\color{faint}\hrule height .42pt}\par}
+\newcommand{\step}[2]{\par\hangindent=23pt\hangafter=1\makebox[23pt][l]{\color{teal}\sffamily\bfseries #1}#2\par}
+\input{generated/numbers.tex}
+\input{generated/supplement.tex}
+\input{generated/robustness.tex}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\pdfbookmark[0]{Short vs. Long Volatility Memory}{start}
+{\sffamily\color{navy}\bfseries HSE University\hfill Faculty of Computer Science\par}
+\vspace{3pt}{\color{teal}\hrule height 1.1pt}
+\vspace{13mm}
+{\sffamily\bfseries\fontsize{10.2}{13}\selectfont\color{teal}FINANCIAL MATHEMATICS\qquad FINAL PROJECT\par}
+\vspace{3mm}
+{\sffamily\bfseries\fontsize{31}{35}\selectfont\color{navy}Short vs. Long\\Volatility Memory\par}
+\vspace{1.4mm}
+{\fontsize{19.5}{22.5}\selectfont\color{navy}Delta hedging and market stability\\in an agent-based market\par}
+\vspace{6mm}
+{\fontsize{13}{16}\selectfont Artyom Varlamov and Konstantin Gladchenko\par}
+{\sffamily\small\color{slate}13 December 2026\par}
+\vfill
+\thinrule
+\sub{Abstract}
+We study how a dealer's choice of volatility window affects the price of the stock used to hedge a call. A daily auction clears the demands of 243 agents, including 63 option dealers with staggered maturities. Each of 200 independent scenarios supplies identical crowd behaviour and noise orders to six versions of the market.
+
+Annualised volatility averages \num{arm.SHORT.vol}\% with a 10-day window and \num{arm.LONG.vol}\% with a 120-day window. The paired difference is \num{h1.mean} percentage points (95\% CI \num{h1.ci}). Mean hedging turnover rises by \num{h2.rel.abs}\%. A path-dependent estimate fitted to the VIX reduces volatility by \num{h3.mean.abs} points relative to the 10-day rule.
+
+Under the shorter window, the response to new external orders is slightly weaker. The largest difference comes from adjustments to existing hedges when external demand is held fixed. A second calculation holds the aged book fixed and shows that most of this gap comes from revising the volatility input. The magnitude depends strongly on the size of the option book relative to market depth.
+\vfill
+{\sffamily\fontsize{9}{11}\selectfont\color{slate}Keywords\quad delta hedging\quad volatility estimation\quad price impact\quad agent-based markets\par}
+\pg{INTRODUCTION}{1}{How long should a dealer look back?}\label{intro}
+\lead{How does the stock price respond when many dealers simultaneously drop the same large return from their volatility estimates?}
+
+A dealer sells a call and buys enough stock to offset the option's first-order price exposure. The hedge depends on the price, the strike, the remaining life and the volatility the dealer enters in the Black--Scholes formula \cit{1}. A trading desk can observe the first three. For the fourth it needs a rule.
+
+Consider a day when the oldest return in the sample is unusually large. Replacing it with an ordinary return can reduce a ten-day volatility estimate sharply even if the price barely moved yesterday. The same observation carries much less weight in a 120-day sample. Dealers with different strikes may trade in opposite directions, but if the trades leave an imbalance, the stock price must adjust to find counterparties.
+
+\sub{The question and the comparison}
+We ask whether shortening the window from 120 to 10 trading days raises the realised volatility of the stock. We keep the sizes and maturities of the dealers' books fixed. In each comparison we replay the same changes in sentiment and the same outside orders. The stock price can evolve differently in each market because dealer demand enters the clearing equation. Tomorrow's estimate then uses that market's own returns.
+
+Two effects could work against each other. A short sample makes the estimate noisier. It also picks up changes in the market sooner. In a turbulent period, increasing the volatility input can moderate the response of hedges near the strike. The balance between these effects depends on where the strikes sit relative to the price.
+
+\sub{What the comparison can establish}
+The experiment measures the consequences of changing one rule in a specified market. The S\&P 500 provides a volatility target and a benchmark for return dynamics. The VIX provides one of two targets for the path-dependent estimator. Neither series tells us which estimation windows real dealers use. In particular, the estimated gap between the two simulated markets cannot be read as a forecast for the index.
+
+\sub{Guide to the report}
+\partline{2\quad Evidence on feedback, estimation and market design}{lit}
+\partline{3\quad Hypotheses, outcomes and statistical design}{hyp}
+\partline{4\quad The daily market, numerical solution and calibration}{model}
+\partline{5\quad Path-dependent volatility and out-of-sample fit}{pdv}
+\partline{6\quad Results, sensitivity and two mechanism checks}{results}
+\partline{7\quad Conclusions and limits of the evidence}{conclusion}
+\partline{8\quad References}{refs}
+\partline{A\quad Replication and numerical checks}{rep}
+\partline{B\quad Equilibrium selection and estimator sensitivity}{extra}
+
+\pg{LITERATURE REVIEW}{2}{Hedging can move the underlying price}\label{lit}
+\lead{A replication argument determines the position a dealer wants. An equilibrium model must also explain who is willing to take the other side.}
+
+\sub{From a hedge ratio to market feedback}
+Black and Scholes (1973) \cit{1} construct a locally riskless position in an option and its underlying stock. The option price and its derivative with respect to the stock price determine the hedge. Their derivation treats the price process as given. We use that delta as the dealer's decision rule and allow the resulting stock demand to enter the price equation.
+
+Frey and Stremme (1997) \cit{2} introduce dynamic hedgers into an equilibrium model. The resulting spot volatility depends on the amount of hedging and the dispersion of the claims. Their finding matters for our choice of contracts. A dealer with a new at-the-money call and another holding an older call may face very different sensitivities to a common price move.
+
+Sircar and Papanicolaou (1998) \cit{3} derive a nonlinear pricing equation when programme traders hedge alongside other investors. Hedging can raise volatility, with the classical pricing equation recovered as the influence of programme trading vanishes. The daily auction has a comparable limiting case. Setting the option book to zero removes the dealer term from the clearing equation.
+
+\sub{Evidence on the sign of the position}
+Anderegg, Ulmann and Sornette (2022) \cit{4} combine a dealer impact model with foreign-exchange option positions. Their data link negative market-maker gamma to higher spot volatility. Baltussen et al. (2021) \cit{5} examine futures returns within a trading day. For the S\&P 500, the connection between earlier returns and late-session momentum is strongest when market makers have negative gamma exposure. Both studies inform the comparison of a sold book with the dealer-free market. Neither establishes the effect of shortening the estimation window. A daily auction also loses the intraday timing documented in the futures data.
+
+Buis et al. (2024) \cit{6} find that more negative hedge gamma raises volatility and the chance of market failure in a simulated limit order book. Their design captures liquidity withdrawal. Our auction holds depth constant and keeps the quantity of short calls fixed. This leaves a narrower question open. Can a change in the volatility estimate alone destabilise the stock market?
+
+\sub{Trading costs}
+Leland (1985) \cit{7} studies discrete replication under proportional transaction costs and derives a volatility adjustment for the hedger. We implement this adjustment in the pricing and hedge rules. The experiment asks whether the gap between windows survives a change in the input that dealers use to cover rebalancing costs.
+
+\pg{LITERATURE REVIEW}{2.1}{The memory of a risk estimate}
+\sub{Estimation precision and speed}
+Foster and Nelson (1996) \cit{8} use continuous-record asymptotics to study rolling sample variances. Wider windows reduce sampling variation but give more influence to observations from a different volatility regime. The optimal weighting depends on how quickly the latent variance changes. In our experiment a second consideration enters the choice of window. Dealers trade on the estimate and thereby influence the future observations in their own samples.
+
+Guyon and Lekeufack (2023) \cit{9} fit weighted summaries of signed and squared returns to volatility measures on equity indices. Past index returns account for a large fraction of contemporaneous implied-volatility variation in their samples. A short-lived trend term and an activity term with a longer tail can coexist. We fit both terms on a shorter sample, compare them with rolling windows and let simulated dealers use the fitted rule.
+
+\sub{Feedback through risk management}
+Daníelsson, Shin and Zigrand (2004) \cit{10} model investors facing risk limits that respond to estimated risk. In their equilibrium, the constraint can lower average prices and increase volatility. Aymanns and Farmer (2015) \cit{11} study a bank that targets leverage using a moving estimate of variance. The horizon of the estimate changes the stability of the leverage cycle. Both papers motivate varying the memory of the input while keeping the rest of the decision rule fixed.
+
+The transmission mechanism here is different. A dealer cannot expand or shrink the number of options sold. The quantity that changes is the stock hedge. This distinction matters even with constant market depth. A fall in measured volatility can change the delta of each outstanding option in the absence of new leverage. Whether a group of dealers buys or sells then depends on the distribution of strikes. The one-step comparisons in Sections 6.8 and 6.9 isolate this response, conditional on the strikes and maturities in each market.
+
+\sub{Where volatility clustering comes from}
+Kirman (1993) \cit{12} shows how recruitment and independent switching can produce extended periods of near-consensus. Lux and Marchesi (1999) \cit{13} use interacting traders to generate large returns and clustered volatility. In our adaptation of the course market \cit{14}, recruitment changes the balance of optimists and pessimists. The model generates alternating calm and active periods before any dealer enters.
+
+Cont (2001) \cit{15} identifies heavy tails, dependence in absolute returns and asymmetry after losses as useful diagnostics. We compare these properties across the simulated and observed series. A Gaussian random walk and a stochastic-variance benchmark based on Heston (1993) \cit{16} show how much of the pattern can arise with constant or externally evolving volatility. The calibration matches only unconditional volatility. Clustering, tail behaviour and asymmetry can therefore reveal where the mechanism falls short.
+
+\pg{HYPOTHESES}{3}{Three paired comparisons}\label{hyp}
+\lead{Each observation is one pair of simulated histories. The daily returns within a history enter the outcome, never the sample size of the test.}
+
+An earlier price-impact prototype suggested the signs of H1 and H2. We test the three predictions below with a new auction and fresh simulations. The \href{https://github.com/kostya4433/volatility-memory-finmath/blob/main/docs/STUDY_DESIGN.md}{study design} records the differences between versions. The decomposition, intercept shift and \hyperref[extra]{Appendix~B} are exploratory. The two windows represent two trading weeks and roughly six months, well separated relative to the 63-day option life.
+
+\sub{Outcomes and units}
+Let $r_t=p_t-p_{t-1}$ be a log return, $S_t=e^{p_t}$ the closing price, $h_{kt}$ dealer $k$'s stock holding and $Q$ the contracts outstanding. For $T=2{,}000$ retained days define
+\begin{equation}
+ V=100\sqrt{252}\;\mathrm{sd}(r_t),\qquad
+ U=\frac{100}{TQS_0}\sum_{t=1}^T S_t\sum_{k=1}^{63}|h_{kt}-h_{k,t-1}|.
+\end{equation}
+Here $S_0=100$ is the fixed price normalisation. $V$ is annualised sample volatility in percent. $U$ is daily stock turnover as a percentage of the initial notional. Opposite orders add to gross turnover even when they cancel in net demand.
+
+\sub{H1\quad Principal hypothesis on market volatility}
+For $D_1=V_{\rm SHORT}-V_{\rm LONG}$, the prediction is $\E D_1>0$. The original argument combined greater estimation noise \cit{8} with a convex price response to hedge demand \cit{2}. A second prediction was that faster adjustment to turbulent markets would dominate for small books, making $D_1$ non-positive at the smallest size. We estimate the mean and test $H_0:\E D_1=0$ against $H_a:\E D_1\ne0$ with a paired $t$-test.
+
+\sub{H2\quad Auxiliary hypothesis on hedging turnover}
+Let $D_2=U_{\rm SHORT}-U_{\rm LONG}=\theta+\varepsilon$, with errors symmetric about zero under the location model. We expect $\theta>0$ because larger volatility revisions can change delta and increase gross hedge turnover even when the stock price is unchanged \cit{7}. The two-sided Wilcoxon signed-rank test compares $H_0:\theta=0$ with $H_a:\theta\ne0$. We estimate the shift by the Hodges--Lehmann pseudomedian. A sign test checks direction without symmetry.
+
+\sub{H3\quad Auxiliary hypothesis on path dependence}
+For $D_3=V_{\rm PDV}-V_{\rm SHORT}$, the prediction is $\E D_3<0$. A gradual decline in the weight of an old return may reduce abrupt revisions \cit{9}. The VIX fit may also change the average hedging input. We estimate the mean and use a paired $t$-test of $H_0:\E D_3=0$ against $H_a:\E D_3\ne0$.
+
+\lh{Decision rule} All three tests are two-sided, with 200 pairs and Holm's correction \cit{17} at family-wise $\alpha=0.05$. Reported 95\% intervals are pointwise.
+
+\pg{MARKET MODEL}{4}{The daily market}\label{model}
+The market has one stock and four groups of agents. All trades take place at a common price once per day. The stock price solves a market-clearing equation. Dealers see the previous closes when choosing their volatility input and evaluate delta at the auction price.
+
+\begingroup\centering\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}lrrp{84mm}@{}}\toprule
+Group & Count & Share & Trading decision\\\midrule
+Crowd &100&41.2\%& Hold $+T_c$ or $-T_c$ shares according to sentiment.\\
+Fundamentalists &40&16.5\%& Demand $aw_i(f-p_t)$ shares at log price $p_t$.\\
+Noise traders &40&16.5\%& Submit random orders and hold purchased calls to expiry.\\
+Option dealers &63&25.9\%& Sell calls and hold their Black--Scholes delta in stock.\\
+\bottomrule\end{tabular}\par\endgroup
+\tabcap{agents}{Baseline population of 243 agents. Shares are rounded separately. The experiment without dealers sets the option quantity to zero.}
+
+\sub{Independent switching and recruitment}
+Let $n_t$ count the optimists among $N_c=100$ crowd traders, and $x_t=n_t/N_c$. We use the Kirman process \cit{12} in the course specification \cit{14}. Starting at $n_0=50$, the intensities per day of adding and losing an optimist are
+\begin{equation}
+ \lambda_+(n)=(N_c-n)\left(\varepsilon+h\frac{n}{N_c}\right),\quad
+ \lambda_-(n)=n\left(\varepsilon+h\frac{N_c-n}{N_c}\right).
+\end{equation}
+The next waiting time is exponential with rate $\lambda_++\lambda_-$. Conditional on a switch, its probability of being upward is $\lambda_+/(\lambda_++\lambda_-)$. Simulating these jumps between closes gives a daily path of crowd demand $T_cN_c(2x_t-1)=a\kappa(2x_t-1)$.
+
+\sub{Fundamentalist demand and noise inventory}
+The fundamental log value $f$ is constant. Positive weights $w_i$ sum to one, so combined fundamentalist demand is $a(f-p_t)$. This group absorbs more stock as the price falls. The parameter $a$ measures depth in shares per unit of log price.
+
+Noise trader $i$ submits $a\sigma_n b_i z_{it}$ shares, with independent standard normal $z_{it}$ and $\sum_i b_i^2=1$. The aggregate order has standard deviation $a\sigma_n$. Noise traders keep their positions from one day to the next. Their cumulative stock holding $I_t$ enters the price, while the new order enters its daily change.
+
+Together these three groups determine the log price that would clear in the absence of dealer exposure,
+\begin{equation}
+ b_t=f+\kappa(2x_t-1)+I_t/a .
+ \label{eq:b}
+\end{equation}
+Each paired comparison holds this entire external path fixed. None of the three groups observes the window used by the option dealers.
+
+\pg{MARKET MODEL}{4.1}{The rolling option book}
+\sub{The contract and its hedge}
+Each of $N_d=63$ dealers sells $q=Q/N_d$ European calls of one vintage. A contract runs for $L=63$ trading days and settles in cash. One vintage expires and is replaced at every close. Its holder receives $q\max(S_t-K,0)$. The dealer sells the new contract at the closing price as strike, receives the Black--Scholes premium and rebalances the stock hedge. Interest and dividends are zero.
+
+For a surviving call with strike $K_k$, remaining life $\tau_k$ in years and hedging volatility $s_k$, write
+\begin{equation}
+ d_{1k}(p)=\frac{p-\log K_k}{s_k\sqrt{\tau_k}}+\frac{s_k\sqrt{\tau_k}}{2},
+ \qquad h_k(p)=q\,\Phi(d_{1k}(p)).
+ \label{eq:delta}
+\end{equation}
+Here $\Phi$ and $\ph$ denote the standard normal distribution and density. For the new call, $K=e^p$ at each trial price, so its delta is $\Phi(s_k\sqrt{\tau_L}/2)$ with $\tau_L=L/252$. It enters the level of stock demand. Its strike moves with the candidate price during this auction, so it contributes zero to the derivative used in the solver.
+
+\sub{Price formation}
+Set the outside supply to $Q\Delta_{\rm ref}$ where $\Delta_{\rm ref}=\Phi(\sigma_*\sqrt{\tau_L}/2)$ and $\sigma_*$ is the training-sample volatility. Write $\bar\Delta_t$ for mean delta over all 63 positions. Summing desired stock holdings from \T{agents} and equating them to supply gives
+\begin{equation}
+ p_t=b_t+g\{\bar\Delta_t(p_t)-\Delta_{\rm ref}\},\qquad g=Q/a .
+ \label{eq:clearing}
+\end{equation}
+If dealers carry no exposure, $g=0$ and $p_t=b_t$. For a fixed level of outside demand, each extra share that dealers wish to hold requires a log-price change of $1/a$ to clear the stock market.
+
+\sub{How a hedge creates feedback}
+For a sold call, the dealer offsets a negative option delta by holding stock. With volatility and maturity fixed, a rise in price raises the required hedge. A fall reduces it. These trades reinforce the original move when the book is large enough relative to the stock supplied by fundamentalists. A volatility revision works through a different derivative.
+
+\sub{Why simultaneous revisions need not mean identical trades}
+For an existing strike, differentiating equation~\eqref{eq:delta} gives
+\begin{equation}
+ \frac{\partial\Delta_k}{\partial s_k}
+ =\ph(d_{1k})\left(\frac{\sqrt{\tau_k}}{2}
+ -\frac{p-\log K_k}{s_k^2\sqrt{\tau_k}}\right).
+\end{equation}
+A common revision to $s_k$ can raise one dealer's hedge and lower another's. For example, with $S=100$ and $\tau=0.25$, raising volatility from 20\% to 30\% lowers delta from \num{example.lo1} to \num{example.lo2} at $K=95$, but raises it from \num{example.hi1} to \num{example.hi2} at $K=105$. The price responds to the net imbalance. H2 counts the absolute size of both trades.
+
+\pg{MARKET MODEL}{4.2}{Equilibrium and numerical solution}
+\sub{The local response to outside demand}
+Let $F(p)=p-b_t-g(\bar\Delta_t(p)-\Delta_{\rm ref})$. If $\mathcal A_t$ denotes the 62 surviving strikes, the price derivative is $F'(p)=1-G_t(p)$ with
+\begin{equation}
+ G_t(p)=\frac{g}{N_d}\sum_{k\in\mathcal A_t}
+ \frac{\ph(d_{1k}(p))}{s_k\sqrt{\tau_k}},
+ \qquad \frac{\partial p_t}{\partial b_t}=\frac{1}{1-G_t(p_t)} .
+ \label{eq:gain}
+\end{equation}
+The second equality follows by implicit differentiation on a regular branch with fixed dealer inputs. It describes a small change in outside demand. Discrete jumps between solutions need not follow this derivative.
+
+Since delta is bounded between zero and one, $F$ changes sign between $b_t-|g|$ and $b_t+|g|$ for nonzero exposure. If $\sup_p G_t(p)<1$, $F$ is strictly increasing, hence the root is unique. For a single fixed strike the maximum of $\ph(d_1)$ occurs at $d_1=0$. This gives the reference scale $g_{\rm crit}(s,\tau)=s\sqrt{\tau}/\ph(0)$. It is a convenient normalisation of book size, not the exact bifurcation threshold for a portfolio of dispersed strikes.
+
+\sub{Algorithm 1\quad One replication}
+\step{1}{Use four random streams per seed. They draw crowd counts, noise shocks, the weights and option buyers together, and the identities of switching crowd traders, respectively. All six markets reuse these draws.}
+\step{2}{At each close, estimate volatility from returns through $t-1$. Use $\sigma_*$ until the required history exists. Apply the 1\% floor and any cost adjustment.}
+\step{3}{Compute $b_t$, age the outstanding contracts and identify today's replacement. Clear the stock market with Algorithm 2. Record the log return.}
+\step{4}{Settle the expiring call. Issue its replacement, trade to the new holdings and update cash accounts. Record estimates, positions, gain, root count, turnover and settled profits.}
+\step{5}{Discard the initial state and 500 trading days. Compute outcomes from the next 2,000 returns. Use only fully observed contracts for the dealer accounts.}
+
+\sub{Algorithm 2\quad A stable clearing price}
+\step{1}{Bound $G$ above by replacing each density by $\ph(0)$. If this bound is below 0.98, start Newton iteration at $p_{t-1}+b_t-b_{t-1}$. Accept a step below $10^{-12}$ within the bracket. Fall back to Brent's method after 40 iterations or a failed check.}
+\step{2}{Otherwise evaluate $F$ at 801 equally spaced prices across the bracket, extended by $10^{-9}$ at each end. Retain upward crossings. Choose the bracket whose midpoint is nearest yesterday's price, then refine with Brent's method.}
+\nt{The grid counts detected stable crossings. Two crossings inside one grid cell may go undetected. The choice of branch is a modelling convention.}
+
+\pg{MARKET MODEL}{4.3}{Parameters and calibration}
+\begingroup\centering\fontsize{9.9}{11.7}\selectfont\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lp{64mm}ll@{}}\toprule
+Symbol & Meaning & Baseline & Basis\\\midrule
+$N_c,N_f,N_n,N_d$ & Agents by group & 100, 40, 40, 63 & Design\\
+$n_0,\varepsilon,h$ & Initial optimists and switching rates & 50, 0.0005, 0.8 & Course \cit{14}\\
+$\kappa_0,\sigma_{n,0}$ & Crowd and daily noise before scaling & 0.353, 0.0059 & Course \cit{14}\\
+$c$ & Common scale & \num{scale.exact} & Calibration\\
+$\kappa,\sigma_n$ & $c\kappa_0,\ c\sigma_{n,0}$ & \num{cal.kappa}, \num{cal.sign}\% & Derived\\
+$S_0,f,a$ & Price unit, fundamental log price, depth & $100,\log 100,1{,}000$ & Normalisation\\
+$w_i,b_i$ & Draw once, then normalise & $U[0.5,1.5]$ & Design\\
+$\sigma_*$ & Annualised training volatility & \num{data.sigma}\% & S\&P 500\\
+$L,\tau_L$ & Life of a newly sold call & 63 days, 0.25 yr & Design\\
+$g_{\rm crit}$ & $\sigma_*\sqrt{\tau_L}/\ph(0)$ & \num{cal.gcrit} & Reference\\
+$u,g$ & Relative book, $Q/a=u g_{\rm crit}$ & 0.4, \num{cal.g} & Design\\
+$Q,q$ & Total quantity and per-dealer quantity & \num{qty.total}, \num{qty.each} & Derived\\
+$r_f,k$ & Interest and round-trip cost & 0, 0 & Baseline\\
+$w$ & Historical observations & 10, 120 & Design\\
+$M$ & Lags in each fitted kernel & 250 & Section 5\\
+$s_{\min}$ & Minimum annual volatility input & 1\% & Safeguard\\
+$T_{\rm all},T$ & Generated and retained days & 2,500, 2,000 & Design\\
+$N$ & Main pairs, sensitivity runs per cell & 200, 100 & Design\\
+$x_t$ & Calm if outside this closed interval & $[0.2,0.8]$ & Course \cit{14}\\
+\bottomrule\end{tabular}\par\endgroup
+\tabcap{parameters}{Market and experiment parameters. The fitted coefficients of the two additional hedge rules appear in \T{pdv_par}. Price impact depends on the ratio of exposure to depth.}
+
+\sub{What the data determine}
+We use daily closing values of the S\&P 500 from FRED \cit{18}, from 12 December 2016 through 11 December 2026. Log differences of successive observed closes give \num{data.train.n} training returns through 30 December 2022 and \num{data.test.n} test returns starting 3 January 2023. We do not interpolate holidays or winsorise the large moves of March 2020.
+
+We choose $c$ so that the mean annualised volatility in FIXED matches the training target of \num{cal.target}\%. A secant search reuses 200 calibration seeds at every trial. After \num{cal.steps} evaluations the model gives \num{cal.vol}\% with a Monte Carlo standard error of \num{cal.se} points. The resulting $c$ scales both external demand components in equation~\eqref{eq:b}.
+
+\sub{What remains a design choice}
+The book ratio $u=0.4$ gives a local benchmark multiplier of $1/(1-u)\simeq1.67$. It is a scenario choice. We have no observations of aggregate dealer exposure or market depth with which to estimate it. Section 6 varies it from 0.1 to 0.6. The 200 calibration histories never enter the hypothesis tests.
+
+\pg{MARKET MODEL}{4.4}{Validation beyond the fitted target}
+The calibration fixes one mean. We assess the tails and time dependence separately. \T{facts} compares market histories of the same length as the training series. It reports medians here because a small number of turbulent histories can pull the mean upwards.
+
+\tbl{facts}{Return diagnostics. Model entries are medians over 200 histories of 1,523 days. Brackets give the central 95\% of histories. Columns 4--7 give return and absolute-return correlations. Leverage is $\mathrm{Corr}(r_t,|r_{t+1}|)$. The holdout index row uses 990 returns.}
+\fig[0.95]{fig04_validation}{FIXED against the training S\&P 500. Left, autocorrelation of absolute returns up to 60 trading days with a central 95\% simulation band. Right, exceedance frequencies after standardisation within histories. The vertical scale is logarithmic.}
+
+\sub{Which properties emerge?}
+In \F{fig04_validation}, large absolute returns tend to follow other large moves. At lag five the observed correlation of \num{data.train.acf5} lies just above the central 95\% range of FIXED histories (\num{fixed.acf5.lo} to \num{fixed.acf5.hi}). Lag one also exceeds the upper bound. At lag 20 the observation lies inside the band. The Heston benchmark uses mean reversion 2, volatility of variance 0.3, correlation $-0.7$, long-run variance $\sigma_*^2$ and 20 substeps per day.
+
+Training kurtosis (\num{data.train.kurt}) also exceeds the FIXED range. The model generates volatility clustering but understates short-lag dependence and extreme moves. Leverage is close to zero compared with \num{data.train.lev} in the index. The lag-one return correlation is more negative in the data.
+
+\pg{VOLATILITY ESTIMATORS}{5}{How dealers use past returns}\label{pdv}
+\sub{Three benchmarks and two fitted rules}
+In FIXED all dealers enter $\sigma_*$. In SHORT and LONG they use $\sqrt{252}$ times the sample standard deviation of the last $w=10$ and $w=120$ returns respectively. Sample variance divides by $w-1$. The same volatility input determines the premium and the hedge.
+
+For the other two rules we adapt the path-dependent volatility model of Guyon and Lekeufack \cit{9}. Let $r_t$ be the latest observed return. Define the signed trend, activity and fitted annual volatility by
+\begin{align}
+ R_{1,t}&=252\sum_{j=0}^{249} K_1(j)r_{t-j},&
+ \Sigma_t&=\sqrt{252\sum_{j=0}^{249}K_2(j)r_{t-j}^2},\\
+ \sh_{t+1}&=\max\{0.01,\ \beta_0+\beta_1R_{1,t}+\beta_2\Sigma_t\},&
+ K_i(j)&=\frac{(j/252+\delta_i)^{-\alpha_i}}{\sum_{\ell=0}^{249}(\ell/252+\delta_i)^{-\alpha_i}} .
+ \label{eq:pdv}
+\end{align}
+Each kernel sums to one. A negative $\beta_1$ makes a negative return raise the input through the trend term. The intercept shifts the fitted value. The 1\% floor applies separately. Uniform weights on squared returns would give an uncentred RMS. The rolling rules subtract the sample mean.
+
+\tbl{pdv_par}{Fitted parameters of equation~\eqref{eq:pdv}. The shifts $\delta_i$ are in years. PDV targets the VIX, while PDV-RV targets realised volatility over the following 21 closes.}
+\fig[0.84]{fig02_kernels}{Cumulative weight on the latest $n$ trading days. The two rolling rules give equal weight to included observations. The power-law curves use the estimates in \T{pdv_par}. The horizontal axis is logarithmic.}
+
+\F{fig02_kernels} illustrates why a change of target matters. The last five days account for \num{pdv.vix.k2.5d}\% of the VIX activity kernel and \num{pdv.rv.k2.5d}\% of the forward-volatility kernel. Both fits put $\alpha_1$ at the search boundary (\hyperref[extra]{Appendix~B}). The slow VIX activity tail with $\alpha_2<1$ depends on our finite 250-day truncation.
+
+\pg{VOLATILITY ESTIMATORS}{5.1}{Tracking the VIX and forecasting risk}
+For each target we search over the four kernel parameters in log coordinates, starting L-BFGS-B from six initial values. For each trial we estimate the three linear coefficients by least squares on training dates. The exponents range from 0.2 to 6 and the shifts from $1/2520$ to 1 year. We retain the fit with the smallest training error. The test period plays no role in this choice.
+
+The VIX series \cit{19} ends on 10 December 2026 in this snapshot. We align its close on day $t$ with index features through that close. The realised target uses 21 future trading days, giving $\sqrt{(252/21)\sum_{j=1}^{21}r_{t+j}^2}$. The final 21 training origins are excluded for this target to avoid overlap with test returns. The final 21 test origins have no complete forward outcome.
+
+\tbl{pdv_fit}{Training and holdout $R^2$. The VIX columns use \num{pdv.vix.ntr} and \num{pdv.vix.nte} observations. The forward columns use \num{pdv.rv.ntr} and \num{pdv.rv.nte}. Each rolling benchmark has a training-fitted intercept and slope for its target.}
+\fig{fig01_pdv_fit}{Observed and fitted VIX on trading days from \num{pdv.first} onwards. The dashed line marks the end of 2022. The bars compare the same-day holdout fits in \T{pdv_fit}.}
+
+\F{fig01_pdv_fit} shows that the path-dependent fit tracks the current VIX well, with test $R^2=\num{pdv.vix.r2te}$ and root mean squared error of \num{pdv.vix.rmsete} points. Predicting future realised volatility is much harder. Its test $R^2$ is \num{pdv.rv.r2te}, and all rolling benchmarks have negative scores relative to the test mean. In the simulated auction, both rules see only returns through the previous close. Neither receives a future return or the VIX. \hyperref[extra]{Appendix~B} checks the effect of overlapping targets.
+
+\pg{RESULTS}{6}{One sequence of orders, three price paths}\label{results}
+\lead{The crowd follows exactly the same path under every rule. A difference in the price series can still emerge because the size of the stock hedge depends on that price.}
+
+\F{fig03_history} follows one seed through the 2,000 days after burn-in. The top panel shows the external state shared by all simulations for this seed. The next compares markets with no dealers, short memory and long memory. The lower panels show the volatility inputs and the local multiplier's underlying gain.
+
+\fig[0.955]{fig03_history}{One matched history, seed 1\,000\,003, with the baseline book where applicable. From top to bottom, the crowd, the stock price, the dealer volatility input and the local gain in equation~\eqref{eq:gain}. The dashed line is $G=1$. The plots share a time axis.}
+
+The long estimate stays elevated after an active stretch. The short estimate changes abruptly as individual observations enter and leave. Neither estimate alone determines the gain. When the stock has moved away from many outstanding strikes, the densities in equation~\eqref{eq:gain} are small, even for an unusually low volatility input.
+
+\pg{RESULTS}{6.1}{Market outcomes across the six rules}
+First remove the dealers. Mean volatility is \num{arm.NONE.vol}\% in that market, compared with \num{arm.FIXED.vol}\% when dealers hedge at $\sigma_*$. The paired difference is \num{de.diff} points (95\% CI \num{de.diff.ci}). These means use 2,000 days per run, whereas \T{facts} reports medians over shorter samples. The mean within-seed ratio is \num{de.ratio} (\num{de.ratio.ci}), close to the reference multiplier of 1.67.
+
+\tbl{arms}{Mean outcomes over 200 runs per rule. $V$ is annualised volatility and $U$ is the daily share of initial notional traded. Risk measures use daily log losses. ACF denotes sample correlation at the stated lag. The last column counts days with multiple detected stable roots per 2,000 days.}
+\fig{fig05_arms}{Means and pointwise 95\% confidence intervals across 200 seeds at baseline settings. Top, volatility and hedging turnover. Bottom, expected shortfall and kurtosis. The no-dealer market has no hedge turnover.}
+
+\sub{Why we compare paired differences}
+\T{arms} and \F{fig05_arms} show how outcomes vary across markets. An episode of heavy crowd trading can raise volatility in every market for the same seed. Subtracting the two outcomes within that seed removes much of this shared variation. The paired intervals in the next section therefore answer a different question from the intervals around each mean in the figure.
+
+SHORT has the highest mean volatility among the dealer markets, and PDV the lowest. The ranking depends on the baseline exposure and synchronous trading. \hyperref[extra]{Appendix~B} tests a different choice of equilibrium.
+
+\pg{RESULTS}{6.2}{Tests of the three hypotheses}
+\tbl{hypotheses}{Two-sided tests on 200 paired differences. H1 and H3 use mean differences in annual volatility points. H2 uses the Hodges--Lehmann shift in percentage points of initial notional per day. $d_z$ is the mean divided by the standard deviation of differences. $r_{rb}$ is matched-pairs rank-biserial correlation.}
+
+\lh{H1\quad Volatility} The short window adds \num{h1.mean.abs} points (95\% CI \num{h1.ci}), or \num{h1.rel.abs}\% of the long-window level. The difference is positive in \num{h1.npos} of 200 histories. Its standard deviation across seeds is \num{h1.sd} points. This explains the large standardised effect in \T{hypotheses}.
+
+\lh{H2\quad Turnover} The pseudomedian shift is \num{h2.hl} per day. The mean paired difference is \num{h2.mean} points. Dividing the latter by mean LONG turnover gives a relative increase of \num{h2.rel.abs}\%. Every paired difference is positive. We examine the symmetry assumption below.
+
+\lh{H3\quad Path dependence} The VIX-fitted rule produces \num{h3.mean.abs} points less volatility than SHORT (95\% CI \num{h3.ci}). It is lower in every pair. This comparison tests the entire fitted rule, including the level of the estimate and the timing of its changes.
+
+All three null hypotheses are rejected by the planned tests after Holm adjustment. Effect sizes and confidence intervals describe simulation uncertainty for this model and calibration. They exclude uncertainty about the true market structure.
+
+\fig[0.95]{fig06_differences}{Distribution of the three paired contrasts at baseline, with the mean dashed and zero solid. Lower panels compare ordered differences with normal quantiles. Each point represents a simulation pair.}
+
+Only one pair in \F{fig06_differences} reverses H1. In seed \num{rob.exception.seed}, SHORT gives \num{rob.exception.short}\% versus \num{rob.exception.long}\% for LONG. The right tail of $D_2$ motivates the sign check below.
+
+\pg{RESULTS}{6.3}{How sensitive are the tests?}
+\tbl{robust}{Assumption checks and alternative analyses of the same 200 pairs. The percentile bootstrap resamples paired differences 10,000 times and estimates a confidence interval for the mean. The final column counts differences in the prevailing direction.}
+
+\sub{Mean differences and signed ranks}
+The Shapiro--Wilk diagnostics for $D_1$ and $D_3$ give $p=\num{h1.shp}$ and $p=\num{h3.shp}$. Neither rejects normality at the 5\% level. The quantile plots in \F{fig06_differences} and the close agreement of bootstrap and paired intervals in \T{robust} support the use of mean differences for these outcomes.
+
+For $D_2$, sample skewness is \num{h2.skew} and the Shapiro--Wilk test gives $p=\num{h2.shp}$. A departure from normality alone does not establish asymmetry. The visible right tail and positive skewness do make the symmetric-shift interpretation less secure.
+
+The signed-rank procedure uses the normal approximation to the rank statistic for 200 pairs. Its point estimate is the median of the Walsh averages $(D_{2i}+D_{2j})/2$ for $i\le j$. Its interval uses approximate signed-rank critical values. A bootstrap interval for the mean and an interval for this pseudomedian need not be identical.
+
+\sub{A distribution-free direction check}
+Under independent pairs with equally likely positive and negative nonzero differences, the count of positive signs is binomial. All 200 turnover differences are positive. With no ties, the two-sided probability under the sign null is
+\[
+  2(1/2)^{200} = 2^{-199}\simeq \text{\num{h2.signp}}.
+\]
+The exact 95\% interval for the fraction of positive differences runs from \num{h2.poslower}\% to 100\%. The direction of H2 therefore survives without symmetry. With every nonzero difference positive, the signed-rank statistic is also at its extreme, $W=0$. Under its symmetric null the exact two-sided tail is the same in this special case. \T{hypotheses} reports the normal approximation used in the analysis.
+
+\sub{Scope of the tests}
+Only H1--H3 belong to the confirmatory family. Book size, window length, transaction costs and mixtures of dealer rules were specified as sensitivity analyses. Their intervals and the secondary comparisons that follow are pointwise. The counterfactual price decompositions, intercept shift and equilibrium checks are exploratory and reuse the main seeds.
+
+\pg{SENSITIVITY ANALYSIS}{6.4}{A larger book widens the gap}
+\lead{The effect is only \num{book.0.1.d.abs} points at the lowest exposure. At the highest exposure it reaches \num{book.0.6.d.abs} points. The presumed reversal at small book sizes does not occur.}
+
+Each value of $u$ uses 100 new seeds. Within a seed, no dealers, FIXED, LONG and SHORT face the same outside orders. The 0.4 row therefore estimates the baseline effect on different histories from the main test.
+
+\tbl{book}{Six book sizes, indexed by $u=g/g_{\rm crit}$. The first two numeric columns after $u$ compare the average paired FIXED-to-no-dealer ratio with the local benchmark. Intervals describe $D_1$ in annual volatility points. The final column divides the paired mean difference by mean LONG volatility.}
+\fig{fig07_book}{Left, mean volatility for three hedge rules. The dotted reference scales the average dealer-free volatility by $1/(1-u)$. Right, the paired SHORT minus LONG difference with its pointwise 95\% interval at each book size.}
+
+\T{book} and \F{fig07_book} show positive differences at every size. Over 600 observations the OLS slope of $D_1$ on $u$ is \num{book.slope} points per unit, with an HC3 interval of \num{book.slope.ci} ($t_{598}=\num{book.slope.t}$, $p<0.001$). Spearman's rank correlation is \num{book.rho} (bootstrap interval \num{book.rho.ci}, $p<0.001$). These summarise direction. The steepening curve makes linear extrapolation unreliable.
+
+At $u=0.6$, LONG gives \num{book.0.6.vLONG}\% and FIXED gives \num{book.0.6.vFIXED}\%. The fixed input now sits well below the realised level. SHORT also has multiple detected stable roots on \num{book.0.6.multi} days per run at this exposure. The upper end of the curve may consequently be sensitive to the rule that selects a clearing price.
+
+\pg{SENSITIVITY ANALYSIS}{6.5}{The cost of very short windows}
+\T{window} varies the common window from five trading days to roughly one trading year at $u=0.4$. The simulations use independent sets of 100 seeds at each length. These are separate samples from the paired H1 comparison.
+
+\tbl{window}{Window length in trading days. The relative standard error is the Gaussian approximation $1/\sqrt{2w}$. Counts in parentheses exclude histories without a storm day. RMS returns are annualised. Input dispersion is in points, profit dispersion in percent of spot at issue.}
+\fig{fig08_window}{Annualised volatility, daily turnover and kurtosis for the six rolling windows. Each point is a mean over 100 histories. Bars show 95\% intervals. The orange and blue markers identify the two H1 rules.}
+
+\sub{The first month matters most}
+As \F{fig08_window} shows, increasing the window from 5 to 21 days reduces mean volatility from \num{win.5.vol}\% to \num{win.21.vol}\%. Beyond a month, the differences are smaller. The 250-day mean is slightly above the 120-day mean. The data do not establish that extending the window at every horizon reduces volatility.
+
+The Kruskal--Wallis comparison of the six independent groups rejects equal distributions ($H_5=\num{win.kw}$, $p=$\num{win.kw.p}, $N=600$). The rank effect $\epsilon^2$ is \num{win.kw.eps} with bootstrap interval \num{win.kw.eps.ci}. Spearman's correlation between $w$ and $V$ is \num{win.rho} (\num{win.rho.ci}, $p<0.001$). The rank test alone does not establish a difference between each pair of neighbouring windows.
+
+\sub{A different choice for the dealer}
+Among the observed settings, profit dispersion per call is lowest at 63 days. A ten-day sample exposes the hedge to abrupt revisions. A year-long sample can retain high volatility long after a turbulent episode ends. Both effects matter for the seller even when aggregate volatility changes very little.
+
+\pg{SENSITIVITY ANALYSIS}{6.6}{Costs and heterogeneous dealers}
+\begingroup\renewcommand{\arraystretch}{1.05}\setlength{\parskip}{4pt}
+For round-trip cost $k$ and $\Delta t=1/252$, Leland’s adjusted volatility \cit{7} is
+\[
+ s_{\rm hedge}=\sh\sqrt{1+\sqrt{2/\pi}\,k/(\sh\sqrt{\Delta t})}.
+\]
+Dealers pay $k/2$ on stock trades. A roll incurs one fee on the net hedge adjustment, charged to the new contract. Costs affect prices through the adjusted hedge input. Cash losses cannot force sales.
+
+\tbl{leland}{Transaction costs in basis points. The rightmost column is the input before adjustment. Each row uses the same 100 paired seeds, with the baseline book.}
+\fig[0.88]{fig10_leland_mixed}{Changes from zero cost, the SHORT minus LONG gap and the change from all LONG as the target SHORT share rises. Bars give 95\% intervals on 100 pairs.}
+
+\T{leland} shows the volatility gap falling from \num{lel.0.d.abs} to \num{lel.100.d.abs} points. The adjustment is proportionally larger at low inputs. The effect of reducing trading frequency remains open.
+
+\tbl{mixed}{Target shares correspond to \num{counts} short-window dealers out of 63. Contrasts are against the all-LONG market on the same 100 histories.}
+
+\T{mixed} and \F{fig10_leland_mixed} show a small reduction at the quarter-share target (\num{mix.0.25.d} points) and an increase at half (\num{mix.0.50.d}). Each dealer keeps one rule as the book rolls. These five samples do not locate a universal threshold.
+\par\endgroup
+
+\pg{MECHANISM}{6.7}{Where the two windows differ}
+We call a day calm if $x_t<0.2$ or $x_t>0.8$. All other days are storm days. Near consensus there are few traders of the minority type, so recruitment produces fewer switches. The classification depends only on the common crowd path.
+
+\tbl{regimes}{Means of annualised root mean square returns, dealer estimates and local gains conditional on the crowd state. The last rows show paired differences and 95\% intervals from the baseline sample.}
+\fig[0.80]{fig09_regimes}{Conditional results on 200 histories. Upper panels compare annualised RMS returns in each regime. Lower panels show the volatility input and gain in calm periods. Intervals refer to arm means.}
+
+\T{regimes} and \F{fig09_regimes} show that the direction reverses across regimes. On calm days, about \num{arm.SHORT.sharecalmpct}\% of the sample, SHORT adds \num{sec.SHORT-LONG.volcalm.abs} points to the RMS return. During storms it reduces this measure by \num{sec.SHORT-LONG.volstorm.abs} points. Conditional RMS returns use $100\sqrt{252\,\overline{r_t^2}}$ within a regime. Each history has equal weight. Pooling storm days instead gives a reduction of \num{rob.pool} points. The two regime RMS levels cannot be averaged to recover $V$.
+
+In storms the short estimate adjusts upwards sooner. At the same time the stock often moves away from the strikes of the book, leaving little feedback to damp. On calm days the mean gain is slightly lower under SHORT despite higher realised movement. An average gain alone cannot settle the mechanism because the response in equation~\eqref{eq:gain} is nonlinear.
+
+\pg{MECHANISM}{6.8}{Separating orders from hedge revisions}
+\lead{Does SHORT make the market more volatile by magnifying external orders, or can hedge revisions move the price even when those orders are unchanged?}
+
+For each observed path, solve equation~\eqref{eq:clearing} again at $b_{t-1}$, with today's maturities, replacement contract and volatility inputs. Call this log price $p_t^*$. Re-hedging and the response to external orders then sum exactly to the observed return,
+\begin{equation}
+ B_t=p_t^*-p_{t-1},\qquad A_t=p_t-p_t^*,\qquad r_t=B_t+A_t .
+ \label{eq:split}
+\end{equation}
+Let $E$ denote a time average within a run and $k=252\cdot100^2$. The following identity is in annualised squared percentage points,
+\[
+ kE[r^2]=kE[B^2]+kE[A^2]+2kE[AB].
+\]
+The products are uncentred. Thus the left side differs slightly from the squared sample standard deviation $V^2$. We compute the identity within each history before averaging the terms across seeds.
+
+\tbl{mechanism}{Exploratory decomposition on 200 baseline histories. The four second-moment columns include factor $k$. RMS amplification is $\sqrt{E[A^2]/E[(b_t-b_{t-1})^2]}$. The final column measures the mean absolute change in the volatility estimate in annual percentage points per day.}
+\fig[0.90]{fig12_mechanism}{Re-hedging with external demand held fixed and RMS amplification of external orders for the five dealer markets. Means and 95\% intervals use 200 histories per rule.}
+
+In \T{mechanism} and \F{fig12_mechanism}, SHORT amplifies orders slightly less than LONG. The paired difference is \num{mech.sl.amp} (95\% CI \num{mech.sl.amp.ci}). The larger $kE[B^2]$ more than offsets the reductions in $kE[A^2]$ and the cross term. The response to orders thus runs counter to the original prediction.
+
+\pg{MECHANISM}{6.9}{Isolating the volatility revision}
+\lead{Even with a constant volatility input, a dealer must replace an expired contract and hedge an older book. We separate these trades from the effect of updating the estimate.}
+
+\sub{A second counterfactual price}
+In FIXED the estimate never changes, yet the re-hedging term $kE[B^2]$ equals \num{mech.FIXED.reh}. We therefore add a second clearing price, $p_t^c$. It uses today's aged book and replacement call, yesterday's outside demand $b_{t-1}$ and yesterday's volatility estimate. The replacement strike is set at the trial price, just as in the actual auction.
+
+Starting from yesterday's observed price we first age and roll the book, then revise the estimate. We define
+\begin{equation}
+ C_t=p_t^c-p_{t-1},\qquad J_t=p_t^*-p_t^c,\qquad B_t=C_t+J_t.
+\end{equation}
+\[
+ kE[B^2]=kE[C^2]+kE[J^2]+2kE[CJ].
+\]
+No counterfactual price is fed back into tomorrow's path.
+
+\tbl{split}{Additional one-step check at $u=0.4$ on the same 200 pairs. The variant using yesterday's volatility input has the same maturity schedule and external orders as the variant using today's input. Units are annualised squared percentage points.}
+
+\sub{The input revision accounts for most of the gap}
+The mean difference in the squared update component is \num{aux.update.delta} with interval [\num{aux.update.lo}, \num{aux.update.hi}]. It is positive in \num{aux.update.consistent} of 200 histories. The roll term adds \num{aux.roll.delta} and the interaction contributes \num{aux.cross_roll_update.delta}. Together they reproduce the \num{aux.rehedge.delta} difference in the combined re-hedging term, before rounding. \T{split} makes the main source of this discrepancy visible.
+
+The two windows generate different prior prices and strikes. The comparison isolates a revision at a given auction conditional on each history. In a nonlinear market, changing the order in which inputs are held fixed could allocate some interaction differently. This check does not estimate what would happen if dealers never revised their inputs over an entire path.
+
+\pg{MECHANISM}{6.10}{When a large return leaves the window}
+\lead{On day \num{case.exit} the dealer sees a sharp fall in estimated risk. The latest return is small. The observation that leaves the sample is much larger.}
+
+On the SHORT path in \F{fig03_history} (seed 1\,000\,003), we take the first return exceeding 3\% in absolute value followed by ten absolute returns below 1.5\% each.
+
+\fig{fig13_window_event}{A 21-day excerpt of the baseline SHORT history. Shading marks the ten auctions that use the return from day \num{case.day}. The dashed line marks its exit. The middle panel also computes a 120-day estimate on this same price path. The lower panel reports $J_t$ from the one-step calculation in Section 6.9.}
+
+\sub{From the sample to the trade}
+Day \num{case.day} has a log return of \num{case.move}\%. It first enters the estimate used at the close of day \num{case.first}. The last estimate that still includes it is used on day \num{case.last}. At the next auction the oldest observation drops out and a \num{case.new}\% return takes its place. The ten-day estimate falls from \num{case.before}\% to \num{case.after}\%. On the identical return history, the 120-day estimate moves from \num{case.longold}\% to \num{case.longnew}\%.
+
+On the exit date in \F{fig13_window_event}, the revision contributes \num{case.update}\%, ageing and renewal \num{case.roll}\%, and external orders \num{case.external}\%. Their sum before rounding is \num{case.return}\%. \T{split} gives the paired estimates.
+
+Across \num{rob.paths} SHORT histories, \num{rob.count} episodes meet the same thresholds and have an observed exit. The median drop is \num{rob.median_drop} points, against \num{rob.example_drop} here. Only \num{rob.percentile}\% end at an estimate this low or lower. Prices rise on \num{rob.positive} exits and fall on \num{rob.negative}. These are descriptive counts within histories.
+
+\pg{MECHANISM}{6.11}{Why the original prediction fell short}
+\sub{A single-strike approximation}
+The initial argument for H1 used a proxy for the local gain, $G=u/(1+e)$, with relative volatility error $e$. Under a small-error approximation with $\E e=0$ and $\mathrm{Var}(e)\simeq1/(2w)$, a Taylor expansion of the squared multiplier gives
+\begin{equation}
+ \E\left[\left(\frac{1+e}{1+e-u}\right)^2\right]
+ \ \simeq\ \frac{1}{(1-u)^2}\left[1+\frac{u(2+u)}{2w(1-u)^2}\right].
+ \label{eq:noise}
+\end{equation}
+This approximation is local, away from $G=1$. At $u=0.4$ it predicts about \num{th.h1pred}\% higher volatility for the shorter window. Its apparent agreement with the baseline result is misleading. The assumption that every position has the same inverse sensitivity to volatility fails away from the strike.
+
+\sub{A portfolio of different strikes}
+For intuition, let the log price follow a driftless Gaussian random walk of annual volatility $\sigma$. A call struck at the money with initial life $\tau_L$ and remaining life $\tau$ has log moneyness with variance $\sigma^2(\tau_L-\tau)$. Convolving the normal density with that of log moneyness gives
+\[
+ \E\!\left[\frac{\ph(d_1)}{\sigma\sqrt{\tau}}\right]
+ =\frac{1}{\sigma\sqrt{\tau_L}}\ph\!\left(\frac{\sigma\tau}{2\sqrt{\tau_L}}\right).
+\]
+Replacing the last density by $\ph(0)$ gives a nearly age-independent sensitivity. With hedging input $\sigma(1+e)$, ignoring the small drift term in $d_1$ and averaging over continuous remaining-life fractions $x$ gives the approximation
+\[
+ \frac{\E G}{u}\simeq\int_0^1\frac{dx}{\sqrt{1+((1+e)^2-1)x}}
+ =\frac{1}{1+e/2}.
+\]
+Using this proxy in \eqref{eq:noise} quarters the second-order correction. This is a benchmark, since the finite auction reprices 62 fixed strikes and resets one strike each day.
+
+\tbl{constvol}{Crowd contribution set to zero with Gaussian external orders rescaled for each book. Each row uses 100 pairs. Ratios average squared SHORT-to-LONG volatility ratios within seeds. The final columns give the single-strike and dispersed-book approximations.}
+
+\T{constvol} separates the original argument from regime tracking. At $u=0.4$, the simulated ratio is \num{th.cv.0.4.ratio}, below both approximations. The volatility gap is only \num{th.cv.0.4.d.abs} points. Sampling noise by itself does not account for the response in the full market.
+
+\pg{PATH-DEPENDENT VOLATILITY}{6.12}{Changing the level of a fitted rule}
+Among the five dealer markets, the VIX fit gives the lowest average volatility. \T{pdv_pairs} compares both path-dependent estimates with the rolling windows. Each row pairs the same external histories, and only the first row belongs to the planned family of tests.
+
+\tbl{pdv_pairs}{Paired annual volatility differences in percentage points at the baseline book. The two right columns report differences in annualised RMS returns by crowd regime.}
+
+\sub{Two fits change more than one parameter}
+PDV gives \num{sec.PDV-PDVRV.vol.abs} points less volatility than PDV-RV. The comparison changes the target series, both linear slopes, the intercept and the shape of the decay in the fitted kernels. In particular, \T{pdv_par} shows that the activity exponent rises from \num{pdv.vix.alpha2} to \num{pdv.rv.alpha2} when the target changes. Attributing the entire difference to a variance risk premium would require stronger identifying assumptions.
+
+\sub{A separate experiment with fixed weights}
+We repeat the PDV-RV experiment after raising $\beta_0$ from \num{intercept.old} to \num{intercept.new}. This adds two annual volatility points to the unconstrained formula for a given history. The six other fitted coefficients, market parameters and 200 external histories remain fixed. We run the full price path again, allowing later estimates to respond to the new sequence of realised returns.
+
+\tbl{shift}{Exploratory intercept intervention. Both runs use the PDV-RV kernels. Changes are shifted minus original. The first two rows use annual percentage points, the third uses percentage points of initial notional per day.}
+
+As \T{shift} shows, increasing the intercept lowers market volatility by \num{aux.vol.abs} points and reduces hedging turnover. The signs agree in all \num{aux.vol.consistent} pairs. The mean input increases by only \num{aux.sigma_hat_mean.delta} points because the input responds to the new return history. A change to the level of this rule is sufficient to move volatility with the kernel fixed.
+
+The intervention has a limited interpretation. It is an imposed shift of a fitted rule, with no trades in volatility risk from which to estimate a market premium. Its effect cannot be subtracted from the PDV versus PDV-RV gap to recover a separate causal effect of the kernel.
+
+\pg{RISK AND DEALER ACCOUNTS}{6.13}{Tail losses and dealer profits}
+\sub{Larger daily losses}
+Daily loss is $-100r_t$. Historical value at risk uses the loss at rank $\lceil \alpha T\rceil$. For the threshold version of expected shortfall we include losses at or above that rank. At 97.5\% this includes 51 of 2,000 observations in the absence of ties. \T{secondary} compares the two rules on matched histories.
+
+\tbl{secondary}{Secondary outcomes. The first two rows are percentages of a daily log loss. The last rows use profit per call as a percentage of the sale-date spot. Intervals describe paired differences over 200 histories, without multiplicity adjustment.}
+
+Averaging exactly the worst 50 losses instead gives \num{rob.tail.SHORT}\% for SHORT and \num{rob.tail.LONG}\% for LONG. The difference still rounds to 0.26 points. The 99\% quantile rises too. The kurtosis interval contains zero, while clustering at lag five is weaker.
+
+\sub{What the option seller earns}
+A completed contract earns its premium plus the cumulative stock hedge cash flows and terminal stock value, less the cash payoff. The baseline has zero interest and no transaction costs. \T{pnl} compares that account with the gap between the input at sale and the annualised RMS return over the contract's life.
+
+\tbl{pnl}{Means across baseline histories. Within each history profit dispersion is measured across completed contracts. Estimate dispersion uses daily observations.}
+
+SHORT dealers lose \num{arm.SHORT.pnl.abs}\% of spot per call on average, while PDV dealers earn \num{arm.PDV.pnl}\%. Buyers accept the quoted premium mechanically. The model omits competition for flow, entry and default. These profits depend on the trading convention and need not be available in a competitive option market.
+
+\pg{CONCLUSIONS}{7}{What the experiment establishes}\label{conclusion}
+\lead{When many short-gamma dealers use the same short volatility window, their hedge revisions can become a source of price fluctuations. The size of that effect depends on their exposure and the depth of the market.}
+
+\sub{Findings}
+At baseline, switching from 120 to 10 days raises annualised realised volatility by \num{h1.mean.abs} points, with a 95\% interval of \num{h1.ci}. It increases mean turnover by \num{h2.rel.abs}\%. The VIX-fitted estimator lowers volatility by \num{h3.mean.abs} points relative to the short rule. All three estimates have the predicted signs. All three tests remain significant after Holm adjustment.
+
+The short rule raises average volatility at all six tested book sizes, including the smallest, where we had anticipated a reversal. Its response to external orders is slightly weaker. In a separate one-step calculation, revising the volatility input generates a much larger squared price movement under SHORT, even after separating the daily ageing and replacement of contracts. The gap is concentrated in calm periods. During active periods the short rule gives a modest reduction in the conditional RMS return.
+
+\sub{Conditions that matter for interpretation}
+\lh{Exposure and timing} Dealers keep the number of short calls fixed even after losses and rebalance their stock holdings daily. The baseline changes all dealers together. Moving just 15 of 63 to SHORT lowers volatility by \num{rob.mix15} points. Moving 31 raises it by \num{rob.mix31} points (\T{mixed}).
+
+\lh{Liquidity and equilibrium} The auction has no spread, queue or partial fills. Fundamentalists cannot withdraw. SHORT generates \num{arm.SHORT.multi} days with multiple stable roots per 2,000 days, compared with \num{arm.LONG.multi} for LONG. An alternative equilibrium rule raises the gap to \num{rob.alternative} points (\hyperref[extra]{Appendix~B}).
+
+\lh{Empirical scope} One scale parameter matches one index moment. The model understates extreme returns and misses the observed leverage effect. The simulated book size is a design input. Neither the 6.4\% relative increase nor the dealer profits should be applied directly to an actual trading desk.
+
+\sub{A test for real markets and a next experiment}
+The mechanism suggests checking whether hedge flows respond when a large return leaves a commonly used observation window, conditional on recent price changes and option exposure. That prediction has yet to be tested on dealer data.
+
+A next experiment would let dealers buy as well as sell options so their net gamma could change sign. Staggering updates and varying market depth would then reveal how much of the effect relies on a single daily auction.
+
+\pg{REFERENCES}{8}{References}\label{refs}
+\begingroup\fontsize{10.1}{11.7}\selectfont\setlength{\parskip}{5.3pt}
+\bib{1}{Black, F., \& Scholes, M. (1973). The pricing of options and corporate liabilities. \emph{Journal of Political Economy}, 81(3), 637--654. \doi{10.1086/260062}}
+\bib{2}{Frey, R., \& Stremme, A. (1997). Market volatility and feedback effects from dynamic hedging. \emph{Mathematical Finance}, 7(4), 351--374. \doi{10.1111/1467-9965.00036}}
+\bib{3}{Sircar, K. R., \& Papanicolaou, G. (1998). General Black--Scholes models accounting for increased market volatility from hedging strategies. \emph{Applied Mathematical Finance}, 5(1), 45--82. \doi{10.1080/135048698334727}}
+\bib{4}{Anderegg, B., Ulmann, F., \& Sornette, D. (2022). The impact of option hedging on the spot market volatility. \emph{Journal of International Money and Finance}, 124, 102627. \doi{10.1016/j.jimonfin.2022.102627}}
+\bib{5}{Baltussen, G., Da, Z., Lammers, S., \& Martens, M. (2021). Hedging demand and market intraday momentum. \emph{Journal of Financial Economics}, 142(1), 377--403. \doi{10.1016/j.jfineco.2021.04.029}}
+\bib{6}{Buis, B., Pieterse-Bloem, M., Verschoor, W. F. C., \& Zwinkels, R. C. J. (2024). Gamma positioning and market quality. \emph{Journal of Economic Dynamics and Control}, 164, 104880. \doi{10.1016/j.jedc.2024.104880}}
+\bib{7}{Leland, H. E. (1985). Option pricing and replication with transactions costs. \emph{Journal of Finance}, 40(5), 1283--1301. \doi{10.1111/j.1540-6261.1985.tb02383.x}}
+\bib{8}{Foster, D. P., \& Nelson, D. B. (1996). Continuous record asymptotics for rolling sample variance estimators. \emph{Econometrica}, 64(1), 139--174. \doi{10.2307/2171927}}
+\bib{9}{Guyon, J., \& Lekeufack, J. (2023). Volatility is (mostly) path-dependent. \emph{Quantitative Finance}, 23(9), 1221--1258. \doi{10.1080/14697688.2023.2221281}}
+\bib{10}{Daníelsson, J., Shin, H. S., \& Zigrand, J.-P. (2004). The impact of risk regulation on price dynamics. \emph{Journal of Banking \& Finance}, 28(5), 1069--1087. \doi{10.1016/S0378-4266(03)00113-4}}
+\bib{11}{Aymanns, C., \& Farmer, J. D. (2015). The dynamics of the leverage cycle. \emph{Journal of Economic Dynamics and Control}, 50, 155--179. \doi{10.1016/j.jedc.2014.09.015}}
+\bib{12}{Kirman, A. (1993). Ants, rationality, and recruitment. \emph{Quarterly Journal of Economics}, 108(1), 137--156. \doi{10.2307/2118498}}
+\bib{13}{Lux, T., \& Marchesi, M. (1999). Scaling and criticality in a stochastic multi-agent model of a financial market. \emph{Nature}, 397, 498--500. \doi{10.1038/17290}}
+\bib{14}{Bashminova, D. A. (2026). \emph{Financial Mathematics}. HSE University, Faculty of Computer Science. Lecture notes 1--12 and seminar materials, including the market examples in Seminars 11--12.}
+\bib{15}{Cont, R. (2001). Empirical properties of asset returns. Stylized facts and statistical issues. \emph{Quantitative Finance}, 1(2), 223--236. \doi{10.1080/713665670}}
+\bib{16}{Heston, S. L. (1993). A closed-form solution for options with stochastic volatility with applications to bond and currency options. \emph{Review of Financial Studies}, 6(2), 327--343. \doi{10.1093/rfs/6.2.327}}
+\bib{17}{Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics}, 6(2), 65--70. \href{https://www.jstor.org/stable/4615733}{JSTOR 4615733}}
+\bib{18}{S\&P Dow Jones Indices LLC. \emph{S\&P 500}, daily closes. Federal Reserve Bank of St. Louis, \href{https://fred.stlouisfed.org/series/SP500}{FRED series SP500}. Retrieved 13 December 2026.}
+\bib{19}{Cboe Global Markets. \emph{CBOE Volatility Index (VIX)}, daily closes. Federal Reserve Bank of St. Louis, \href{https://fred.stlouisfed.org/series/VIXCLS}{FRED series VIXCLS}. Retrieved 13 December 2026.}
+\endgroup
+
+\pg{APPENDIX}{A}{Replication and numerical checks}\label{rep}
+\sub{From observations to tables}
+The accompanying Python package contains the two input snapshots, their SHA-256 digests, the simulated outcomes by seed and the scripts that produce the figures and estimates. The \href{https://github.com/kostya4433/volatility-memory-finmath}{project repository} uses Python 3.12.16, NumPy 2.3.5, SciPy 1.18.1, pandas 2.2.3 and Matplotlib 3.11.2. The model and the accounting routines are in \texttt{src/volmem/}.
+
+\begingroup\centering\fontsize{9.5}{11.5}\selectfont\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{65mm}l@{}}\toprule
+Scripts & Computation & Output or location\\\midrule
+01--03 & Data split, estimator fits, scale calibration & \texttt{results/*.json}\\
+04 & Six markets and four sensitivity grids & \texttt{runs\_*.csv}\\
+05 & Paired tests, diagnostics and sensitivity & \texttt{analysis.json}\\
+07 & Analytical benchmarks and no-crowd case & \texttt{theory.json}\\
+09 & Calculation of $A$ and $B$ in equation~\eqref{eq:split} & \texttt{mechanism.json}\\
+06 and 08 & Figures and numerical tables & \texttt{report/}\\
+10 & Ageing, replacement and input revision & \texttt{attribution\_calibrated.json}\\
+11 & Change in the PDV-RV intercept & \texttt{pdv\_shift.json}\\
+12 & Paired checks and the example in Section 6.10 & \texttt{window\_event.csv}\\
+13 & Equilibrium, event, tail and estimator checks & \texttt{robustness.json}\\\bottomrule
+\end{tabular}\par\endgroup
+\tabcap{pipeline}{Replication order. File names refer to the results directory unless another directory is shown. The package entry point runs the tests and verifies the archived calculations.}
+
+\sub{Randomisation and sample separation}
+The seed ranges start at 9\,000\,000 for calibration and 1\,000\,000 for the main study. For book size and window length, the first seeds are 2\,000\,000 and 3\,000\,000, with an offset of 1,000 per setting. The cost and mixed-population studies start at 4\,000\,000 and 5\,000\,000. Each of these last two reuses its 100 seeds across settings. The no-crowd experiment begins at 8\,000\,000. Diagnostics in Sections 6.8--6.10 and 6.12 reuse main histories.
+
+\sub{Implementation checks}
+All \num{rob.tests} unit tests passed. They cover option prices and sensitivities, put--call parity, the binomial benchmark, clearing without dealers, conservation of shares and cash, numerical statistics and other controls. The tests include reversed option positions and the allocation of fees at expiry. The reported dealer experiments retain sold calls.
+
+The five experiment groups in script 04 contain 5,700 runs with \num{main.failures} recorded failures. The largest stock imbalance in the main experiment is $\num{main.imbalance}$ shares. Separate checks reconstruct the three main paired estimates, verify the path archive against the CSV summaries and reconcile the components of both squared-return identities.
+
+\nt{To check the saved results, run \texttt{python reproduce.py}. To reproduce the stages in \T{pipeline}, use \texttt{python reproduce.py --rebuild} in a working copy, then run \texttt{tectonic report.tex} in the report directory.}
+\pg{APPENDIX}{B}{Equilibrium and estimator sensitivity}\label{extra}
+\lead{The three main tests use the original equilibrium rule. H3 uses the VIX fit with a trend exponent capped at 6. Here we vary those choices separately.}
+
+\sub{Which price clears the market?}
+Algorithm 2 normally selects the stable crossing closest to yesterday's log price. This favours continuity in the price that traders saw. A second plausible reference is today's dealer-free log price $b_t$. It anchors the choice to the state of outside demand. In both cases we compare the midpoints of the detected brackets and refine the selected root on the same grid.
+
+\tbl{auction}{Annualised volatility differences in percentage points at $u=0.4$. The first two rows compare SHORT with LONG on the same 200 seeds. The third compares those paired differences within seeds. The last column counts differences above $10^{-10}$ points. The last row has \num{rob.ties} ties within that tolerance.}
+
+As \T{auction} shows, changing the reference increases the estimated gap by \num{rob.change} points. A different price on a single day changes future returns and the strikes of the replacement calls. We therefore rerun the entire history. H1 retains its direction under both conventions.
+
+\sub{How firmly do the data identify the decay exponent?}
+We repeat the search in Section 5.1 with three upper bounds on the trend exponent. The other parameter bounds, six starting values and training period are unchanged. The ceiling of 6 remains the specification used in the auction.
+
+\tbl{caps}{Estimated trend exponents and holdout fit for contemporaneous VIX and forward 21-day realised volatility (RV). Each row refits both models on their respective training samples.}
+
+Both estimates reach every ceiling in \T{caps}. The small changes in test fit give little reason to attach economic meaning to the number 6 itself.
+
+\sub{Information available to the estimator}
+On the same \num{pdv.vix.nte} test dates, carrying yesterday's VIX forward gives $R^2=\num{rob.lag}$ and RMSE \num{rob.rmse} points. This benchmark uses an observed option index. The dealers in the simulated market have access only to stock returns, which is why we use the fitted rule in \T{pdv_fit}.
+
+Adjacent 21-day targets share 20 returns. Taking every 21st forecast gives non-overlapping targets within each subsample. Across the 21 possible starting offsets, holdout $R^2$ ranges from \num{rob.offlow} to \num{rob.offhigh}. This spread describes sensitivity to sampling dates. It is not a confidence interval.
+\end{document}

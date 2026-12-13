@@ -1,0 +1,21 @@
+{
+  "downloaded_utc": "2026-12-13T16:29:14Z",
+  "series": {
+    "SP500": {
+      "file": "sp500_fred.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2016-12-12&coed=2026-12-11",
+      "provider": "S&P Dow Jones Indices LLC, retrieved from FRED",
+      "sha256": "cd00d7ea62e190702b45c006879e56c77e4aa45378a2b1f4c07a3b3034bd8afa",
+      "note": "daily close of the price index, dividends excluded; FRED serves ten years"
+    },
+    "VIXCLS": {
+      "file": "vixcls_fred.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2016-01-01&coed=2026-12-11",
+      "provider": "Chicago Board Options Exchange, retrieved from FRED",
+      "sha256": "d79259131b836d8a1fad4cd5eb3fb34ea5abaf33ea3afceec5a7312d13a399e9",
+      "note": "daily close of the CBOE Volatility Index, per cent a year"
+    }
+  },
+  "returns": "log(close_t / close on the previous observed day); holidays dropped, nothing filled",
+  "train_end": "2022-12-31"
+}

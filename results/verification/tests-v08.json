@@ -1,9 +1,0 @@
-{
-  "date_utc": "2026-12-10T10:30:40.814071+00:00",
-  "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest discover -s tests -v",
-  "test_count": 203,
-  "status": "passed",
-  "python": "3.14.10 | packaged by Anaconda, Inc. | (main, Oct 27 2026, 01:08:26) [Clang 20.1.8 ]",
-  "log_sha256": "9c348ac6ea10a702559cee2d1f9250869abfb38e26f1593507195091b62556bc",
-  "scope": "All scientific and presentation tests in the final v0.8 working tree."
-}

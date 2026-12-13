@@ -1,9 +1,0 @@
-{
-  "protocol_version": "0.2",
-  "recorded_date": "2026-12-08",
-  "timezone": "Europe/Moscow",
-  "sha256": "c1650d6e56a5b9a65facb88009b0c8a25111c1cef44d5ed7f94df72bb07ed36a",
-  "stage": "before_calibration_and_economic_pilot",
-  "teacher_approval": "unknown",
-  "prior_record_file": "protocol_record.json"
-}

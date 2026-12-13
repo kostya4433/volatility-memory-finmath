@@ -1,0 +1,57 @@
+{
+  "n_pairs": 200,
+  "first_seed": 1000000,
+  "sigma_star": 0.20157601203237538,
+  "scale": 0.5049582781941309,
+  "book_g": 0.10105522624954218,
+  "steps": 2000,
+  "burn": 500,
+  "beta0_original": 0.09670003678784896,
+  "beta0_shifted": 0.11670003678784896,
+  "original_pdv": {
+    "beta0": 0.09670003678784896,
+    "beta1": -0.019361434742793136,
+    "beta2": 0.48879069660672253,
+    "alpha1": 6.0,
+    "delta1": 0.07370096182754297,
+    "alpha2": 3.252012944764118,
+    "delta2": 0.028587252374730927
+  },
+  "numpy": "2.3.5",
+  "scipy": "1.18.1",
+  "python": "3.12.16",
+  "units": "vol and sigma_hat_mean in annual %, turnover in % of initial notional per day",
+  "contrast": "shifted minus original, percentage points",
+  "estimates": {
+    "vol": {
+      "original": 20.59654169899716,
+      "shifted": 19.817897131936913,
+      "difference": -0.7786445670602461,
+      "paired_ci95": [
+        -0.7990702402062843,
+        -0.7582188939142079
+      ],
+      "negative_pairs": 200
+    },
+    "turnover": {
+      "original": 5.394546980743477,
+      "shifted": 4.967361332368809,
+      "difference": -0.42718564837466727,
+      "paired_ci95": [
+        -0.44031070277220163,
+        -0.4140605939771329
+      ],
+      "negative_pairs": 200
+    },
+    "sigma_hat_mean": {
+      "original": 18.369541055861237,
+      "shifted": 19.973080207625404,
+      "difference": 1.603539151764167,
+      "paired_ci95": [
+        1.5960251140614372,
+        1.611053189466897
+      ],
+      "negative_pairs": 0
+    }
+  }
+}

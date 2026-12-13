@@ -1,9 +1,0 @@
-{
-  "teacher_approved": false,
-  "teacher_approval_reference": null,
-  "model_validated": false,
-  "model_validation_reference": null,
-  "locked_config_sha256": null,
-  "protocol_sha256": null,
-  "note": "Template only. Populate references with actual approval and validation evidence; do not flip flags merely to bypass checks."
-}

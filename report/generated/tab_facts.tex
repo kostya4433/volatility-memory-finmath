@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Series & Volatility & Kurtosis & $r$, lag 1 & $|r|$, lag 1 & lag 5 & lag 20 & Leverage \\
+\midrule
+S\&P 500, 2016--2022 (train) & 20.2\% & 18.5 & $-$0.18 & 0.424 & 0.383 & 0.229 & $-$0.12 \\
+S\&P 500, 2023--2026 (test) & 15.2\% & 14.5 & $-$0.05 & 0.166 & 0.137 & 0.050 & $-$0.12 \\
+\midrule
+No dealers & 11.9\% & 13.7 & 0.00 & 0.426 & 0.383 & 0.258 & 0.01 \\
+\quad\footnotesize 95\% of runs & \footnotesize [7, 19] & \footnotesize [7.6, 23.7] & \footnotesize [$-$0.12, 0.10] & \footnotesize [0.269, 0.513] & \footnotesize [0.161, 0.476] & \footnotesize [0.016, 0.407] & \footnotesize [$-$0.12, 0.13] \\
+FIXED & 19.4\% & 9.3 & $-$0.01 & 0.329 & 0.280 & 0.173 & 0.00 \\
+\quad\footnotesize 95\% of runs & \footnotesize [15, 28] & \footnotesize [6.5, 14.3] & \footnotesize [$-$0.10, 0.06] & \footnotesize [0.189, 0.421] & \footnotesize [0.119, 0.382] & \footnotesize [0.016, 0.318] & \footnotesize [$-$0.08, 0.08] \\
+LONG & 20.3\% & 8.1 & $-$0.03 & 0.302 & 0.226 & 0.126 & 0.00 \\
+SHORT & 21.7\% & 8.0 & $-$0.10 & 0.288 & 0.095 & 0.059 & $-$0.02 \\
+PDV & 19.3\% & 8.1 & $-$0.04 & 0.302 & 0.246 & 0.151 & 0.01 \\
+\midrule
+Gaussian returns & 20.2\% & 3.0 & 0.00 & 0.001 & $-$0.003 & 0.001 & 0.00 \\
+Heston & 19.7\% & 4.1 & 0.00 & 0.151 & 0.142 & 0.115 & $-$0.03 \\
+\bottomrule
+\end{tabular}

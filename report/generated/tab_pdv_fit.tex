@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Target: VIX} & \multicolumn{2}{c}{Target: volatility of the next 21 days} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Predictor & $R^2$ train & $R^2$ test & $R^2$ train & $R^2$ test \\
+\midrule
+Rolling window, $w=5$ & 0.691 & 0.158 & 0.288 & $-$0.085 \\
+Rolling window, $w=10$ & 0.737 & 0.241 & 0.277 & $-$0.068 \\
+Rolling window, $w=21$ & 0.686 & 0.232 & 0.212 & $-$0.085 \\
+Rolling window, $w=63$ & 0.477 & 0.051 & 0.101 & $-$0.239 \\
+Rolling window, $w=120$ & 0.352 & $-$0.109 & 0.036 & $-$0.332 \\
+Rolling window, $w=250$ & 0.282 & $-$0.223 & 0.007 & $-$0.423 \\
+Windows 10 and 120 together & 0.793 & 0.370 & 0.280 & $-$0.087 \\
+\midrule
+Path-dependent volatility & 0.911 & 0.731 & 0.355 & 0.046 \\
+\bottomrule
+\end{tabular}

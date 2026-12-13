@@ -1,140 +1,169 @@
 # Short vs. Long Volatility Memory
 
-Учебный проект Константина Гладченко и Артема Варламова по финансовой математике. Тема согласована по подтверждению пользователя; сведения в `project.json`.
+**Delta Hedging and Market Stability in an Agent-Based Market**
 
-## Версия 0.9: проще защищать, полнее соответствие критериям
+Artyom Varlamov and Konstantin Gladchenko
 
-Основная [английская презентация](deliverables/slides.pptx) теперь содержит **12 слайдов на 10 минут**: механизм, три гипотезы, калибровка, результаты с интервалами, чувствительность по пяти экспозициям, проверки и ограничения. Все прежние 22 слайда сохранены: подробная методика и дополнительные исследования находятся в **10 резервных**. На слайде H2 показаны и относительный рост оборота, и абсолютное изменение с индивидуальным интервалом. [Текст выступления](docs/defense-guide-v09-en.md) — 1050 английских слов; [русская шпаргалка](docs/defense-cheatsheet-v09-ru.md) выделяет пять технических понятий и показывает, где они реализованы.
+Financial Mathematics, HSE Faculty of Computer Science, 13 December 2026
 
-[Отчёт PDF](deliverables/report.pdf) содержит **20 страниц**: к прежнему исследованию добавлены полная таблица всех **31 параметра** и **10 шагов алгоритма**. Исправлена одна слишком общая фраза о ненормальности: она относится лишь к части диагностированных распределений. Научные числа, модель и результаты не изменены; новых симуляций и статистических тестов нет. Прежние файлы сохранены в `deliverables/archive/v0.8/` и `docs/archive/v0.8/`.
+[Report (PDF)](report/report.pdf) | [LaTeX source](report/report.tex) | [English slides](presentation/3_slides_en.pdf) | [Russian slides](presentation/3_slides_ru.pdf)
 
-Пройдены **206 тестов** и **2492 проверки презентации**. [Карта критериев](docs/rubric-map-v09.md) показывает доказательства выполнения и оставшиеся действия участников. Балл зависит также от индивидуального объяснения и реального вклада, а не от количества прогонов или слайдов.
+How much does a dealer's choice of volatility window affect the stock used for
+hedging? In a market with 63 dealers and 180 other agents, we replay the same
+external orders under six different rules. Across 200 matched scenarios,
+annualised volatility averages **22.12%** under the 10-day rule and **20.79%**
+under the 120-day rule. The paired gap is **1.33 percentage points**
+(95% CI 1.25 to 1.40). Mean daily hedge turnover rises by 18.6%.
 
-## Сохранённый выпуск 0.8: английская презентация
+These estimates describe the simulated auction at the baseline level of dealer
+exposure. Sections 6.4 and 6.8–6.10 of the report show how the effect depends
+on book size and the revision of existing hedges.
 
-[PowerPoint](deliverables/slides.pptx) и [PDF](deliverables/slides.pdf) полностью на английском: **13 основных слайдов на 10 минут и 9 резервных**, включая подписи, таблицы и заметки. Девять графиков сохраняют редактируемые данные Excel; 17 формул подготовлены из LaTeX. Уточнены единицы, смысл интервалов и границы выводов. [Английский текст выступления](docs/defense-guide-v08-en.md) содержит объяснение каждого основного слайда и ответы на вопросы; [русская шпаргалка](docs/defense-cheatsheet-v08-ru.md) помогает понять механизм и формулы.
+| Resource | What it contains |
+|---|---|
+| [Study design](docs/STUDY_DESIGN.md) | Paired comparisons, version history and exploratory checks |
+| [Model](src/volmem/) and [experiments](scripts/) | Market clearing, dealer accounts and numerical analysis |
+| [Input data](data/raw/) and [results](results/) | Frozen closes, input hashes, histories and fitted parameters |
+| [Tests](tests/test_volmem.py) and [verification script](reproduce.py) | Model invariants and independent checks of archived results |
+| [Implementation sources](docs/SOURCES.md) | Methods, course materials and references by module |
 
-Это обновление подачи завершённого исследования v0.7: **новых симуляций и статистических тестов нет**. Числа графиков, масштабы осей, калибровка и отчёт сохранены. Прежняя русская презентация — в [архиве v0.7](deliverables/archive/v0.7/). Текущий аудит — `scripts/audit_presentation_v08.py`; он проверяет английский текст, формулы и точное сохранение данных относительно архивного PPTX. Пройдены 203 теста и 2160 проверок финальной презентации.
+The [10 December prototype](https://github.com/kostya4433/volatility-memory-finmath/tree/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc)
+uses a different price-impact model. The files on this branch reproduce the
+auction study in the linked report.
 
-## Версия 0.7: точность и границы вывода
+## Run the checks
 
-Новая серия содержит **800 независимых сценариев × 12 ветвей = 9 600 траекторий**. При собственной оценке дилера координация заявок усиливает разницу окон на **+0,193 п.п. [0,149; 0,237]**. При собственной координации добавочный эффект собственной оценки дилера **+0,025 п.п. [−0,023; 0,073]** остаётся неопределённым. Это два условных сравнения из общей семьи пяти, а не доли причинности. При контрольной координации малый эффект оценки дилера отрицателен, поэтому утверждать её нулевое влияние вообще нельзя.
+Use Python 3.12. The included results were computed with CPython 3.12.16 on
+macOS and the versions in `requirements.txt`. From the repository root, run
+the following commands.
 
-В отдельной серии **400 × 9 = 3 600 траекторий** переход к цене начала дня для расчёта дельты уменьшает разницу окон на **0,142 п.п.**, совместный 95% интервал изменения **[−0,207; −0,076]**. Он относится к отдельной семье трёх сравнений. Это чувствительность к наблюдаемой цене, не проверка сходимости численного шага. Во всех новых запусках ноль сбоев; seeds и бюджет не менялись по результату. Старые и новые ансамбли не объединялись.
-
-Независимый аудитор повторно прочитал все **13 200 новых и 1 900 старых траекторий** диагностик. Пройдены **203 420 проверок**, максимальное расхождение **3,86 × 10⁻¹⁴**. Результат — `results/verification/research-v07-audit.json`. Это вычислительная проверка, не доказательство эмпирической адекватности. Графики калибровки теперь сопоставляют истории одинаковой длины; полосы показывают разброс отдельных модельных историй, не точность их среднего. Модель недооценивает хвосты и краткосрочную кластеризацию. Универсально лучшее окно по этим результатам выбрать нельзя.
-
-Новый [протокол](research/precision-protocol-v07.md) зафиксирован до расчётов. [Полные результаты](docs/research-results-v07.md), [план](research/PLAN-v07.md) и [сценарий защиты с объяснением формул](docs/defense-guide-v07.md). Основной PDF использует LaTeX; презентация содержит 13 основных слайдов на 10 минут и 9 резервных.
-
-Исправлена ошибка типа массива страйков при целочисленной начальной цене. Опубликованная база с `100.0` не изменилась: побитовое совпадение проверено на полных путях. Архив исходного движка и точное описание изменения — `research/archive/v0.5.1/frozen-engine/` и `research/dtype-fix-v07.json`.
-
-Компактная проверка не требует больших NPZ или исходного FRED CSV и не перезаписывает сохранённый полный аудит:
-
-```bash
-python -m unittest discover -s tests -v
-python scripts/audit_precision_research_v07.py --out /tmp/research-v07-portable-audit.json
-python scripts/audit_presentation_v09.py --pptx deliverables/slides.pptx
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python reproduce.py
 ```
 
-Для полного аудита локальных путей добавьте `--audit-paths`. Повтор симуляций выполняйте в новых папках:
+On Windows, use `py -3.12 -m venv .venv` and activate via
+`.venv\Scripts\Activate.ps1`. The two Python commands are unchanged.
 
-```bash
-python scripts/run_precision_v07.py --workers 6 --out results/reproduction-precision-v07
-python scripts/analyze_precision_v07.py --runs results/reproduction-precision-v07
-python scripts/run_timing_v07.py --workers 6 --out results/reproduction-timing-v07
-python scripts/analyze_timing_v07.py --runs results/reproduction-timing-v07
+The default command verifies the two input checksums, runs the test suite,
+checks the experimental cells and matches the archived returns to reported
+volatilities. It independently checks the main paired estimates, sign counts,
+return decomposition, alternative auction, window exits and estimator checks.
+It leaves the stored results intact. To check inputs alone, use `python reproduce.py --inputs-only`.
+
+## Rebuild from the frozen inputs
+
+```sh
+python reproduce.py --rebuild --workers 5
+cd report
+tectonic report.tex
 ```
 
-Актуальный отчёт создаёт `scripts/write_research_report_v09.py`, затем LaTeX компилируется Tectonic/XeLaTeX. Сборка редактируемых слайдов описана в [presentation/README.md](presentation/README.md). Графики читают завершённые результаты и не запускают новые экономические расчёты.
+The Python step overwrites the computed files in `results/`, `report/figures/` and
+`report/generated/`. Use a working copy to retain the original outputs.
+The worker count can range from 1 to 8. The simulation requires no network
+access once the Python dependencies are installed. Tectonic may need to
+retrieve its TeX bundle on the first run.
 
-## Сохранённое исследование 0.5
+The full run uses 200 calibration seeds and 200 independent main seeds. Each main
+seed supplies the same exogenous orders to all six arms. Each replication retains
+2,000 daily returns after a 500-day burn-in. A full rebuild can take several
+minutes. Small floating-point differences can arise across optimisation libraries
+and processor architectures.
 
-Новый [исследовательский отчёт](reports/Память%20волатильности%20от%20механизма%20к%20проверке.md) связывает первичные источники, собственные формулы механизма, реализацию и фактические результаты. Выполнены **2400 механистических и 1600 калибровочных запусков** по двум отдельным протоколам, зафиксированным после v0.4 и до этих расчётов. Исходный движок, H1–H3 и прежние результаты сохранены.
+## Map of the calculations
 
-В механистическом исследовании 200 общих seed-блоков размыкают по отдельности возврат собственной цены в дилерскую sigma и в корреляцию шумовых заявок. При обеих собственных историях эффект окна равен **+0.224 п.п.** с отдельным описательным интервалом **[0.154; 0.306]**. Добавка собственной rho-петли **C_rho=+0.228 п.п.**, совместный 95% интервал **[0.143; 0.313]**; для C_sigma **−0.013 [−0.100; 0.075]** и взаимодействия **−0.010 [−0.097; 0.078]** знак не установлен. Это три контраста одного совместного семейства, а не аддитивные доли причинности. Нулевые контроли дали точное совпадение путей окон.
+The stages below are in dependency order. Each file in the first column runs as
+`python scripts/<file>.py`.
 
-Ни одна из десяти старых screening-калибровок не прошла новый инженерный фильтр ни на train, ни на независимых validation-seeds: все не удовлетворили требованиям к эксцессу и ACF абсолютных доходностей. Положительная кластеризация в модели сохраняется, но количественное соответствие реальным данным недостаточно. Диапазон описательных эффектов по всем десяти кандидатам **[−0.034; +0.311] п.п.** не является доверительной областью параметров. Ни baseline, ни пороги после результата не менялись; H3 здесь не переоценивается.
+| Script | Purpose | Main outputs |
+|---|---|---|
+| `01_data` | Read the frozen closes, compute log returns and split the sample | `data_summary.json`, data manifest |
+| `02_fit_pdv` | Fit the VIX and forward realised-volatility models and rolling benchmarks | `pdv_fit.json`, `pdv_series.csv` |
+| `03_calibrate` | Match FIXED volatility to training S&P 500 volatility | `calibration.json` |
+| `04_experiments` | Run the main comparison and four sensitivity studies | `runs_*.csv`, `returns_main.npz` |
+| `05_analyze` | Test H1–H3, apply Holm adjustment, summarise diagnostics and sensitivities | `analysis.json` |
+| `07_theory` | Evaluate analytical approximations and the market without a crowd | `theory.json` |
+| `09_mechanism` | Hold external orders fixed to separate re-hedging and order responses | `mechanism.json` |
+| `06_figures` | Plot model fits, paths, comparisons and diagnostics | `report/figures/*.pdf` and `*.png` |
+| `08_report_numbers` | Write numeric macros and table fragments | `report/generated/*.tex` |
+| `10_attribution` | Split re-hedging into a roll at yesterday’s estimate and today’s estimate update | `attribution_calibrated.csv` and `.json` |
+| `11_pdv_shift` | Increase PDV-RV’s intercept by 0.020 while holding the six other coefficients fixed | `pdv_shift.csv` and `.json` |
+| `12_report_checks` | Check the paired controls, write supplementary tables and illustrate a return leaving the window | `report/generated/`, `window_event.csv`, `fig13_window_event.pdf` |
+| `13_robustness` | Vary the equilibrium reference and fit bounds, examine all qualifying window exits, and compare loss definitions | `branch.csv`, `bounds.csv`, `events.csv`, `robustness.json` |
 
-Вывод условен относительно заданного рынка: короткое окно взаимодействует с фоновой координацией заявок, а отдельное самовозбуждение оценки sigma не доказано. Данных реальной дилерской экспозиции и implied volatility, стакана и лимитов капитала нет. «Память» означает длину истории оценивателя, а не установленный процесс с математической долгой памятью.
+The core implementation is in `src/volmem/`. The solver and ledgers are in
+`market.py`, crowd dynamics in `kirman.py`, option pricing in `bs.py`,
+volatility features and fits in `estimators.py` and `pdv.py`, and the outcome
+definitions and tests in `metrics.py` and `stats.py`. See [the source map](docs/SOURCES.md)
+for references and adaptations by module.
 
-## Сохранённые результаты версии 0.4
+## Market data
 
-Исходный эксперимент из **650 запусков** сохранён. Затем по отдельному плану выполнено **10 560 новых симуляций**: 6500 для независимого повторения, 4000 для чувствительности и 60 для контроля без опционной экспозиции. В основном новом ансамбле **500 повторов каждой конфигурации**, вместо прежних 50.
+`data/raw/metadata.json` records the retrieval time, source URLs and SHA-256
+digests. The bundled CSVs come from [FRED SP500](https://fred.stlouisfed.org/series/SP500)
+(S&P Dow Jones Indices LLC) and [FRED VIXCLS](https://fred.stlouisfed.org/series/VIXCLS)
+(Cboe). The S&P 500 price series starts on 12 December 2016 and ends on 11 December
+2026. The last VIX close in this snapshot is 10 December 2026. Missing observations
+are excluded, with no interpolation. FRED’s rolling history and publication lags
+can change the observations available from the live URLs.
 
-В базовой конфигурации короткое окно повысило волатильность с **20.142% до 20.333%**: разность **+0.192 п.п.**, 95% bootstrap-t интервал **[0.147; 0.239]**. Оборот хеджирования вырос на **8.46%**. Стандартная ошибка основного эффекта уменьшилась в **3.31 раза**.
+The training period ends on 30 December 2022 and the test period begins on
+3 January 2023. There are 1,523 and 990 observed S&P 500 log returns. After
+the 250-return lookback and target alignment, the VIX fit uses 1,274 training
+and 989 test days. The forward 21-day target uses 1,253 and 969. The last 21
+training targets are excluded so their paths cannot overlap the test period.
 
-Это условный результат версии 0.4. У двух альтернативных финалистов калибровки интервалы эффекта включают ноль. Совместные интервалы 19 сдвигов относительно базы также включают ноль: это **не доказательство равенства или устойчивости** эффектов. Тяжёлые хвосты реальных данных по-прежнему воспроизводятся слабо. Старые и новые данные не объединялись ради меньшего p-value.
+## Reading the results
 
-## Материалы
+- `runs_main.csv` stores six rows per seed. `vol` is the annualised sample
+  standard deviation of daily log returns in percent. `turnover` is average
+  daily hedge trading as a percent of initial book notional.
+- The paired contrasts are SHORT minus LONG for volatility (H1) and turnover
+  (H2), and PDV minus SHORT for volatility (H3). The primary H2 statistic uses
+  the Hodges–Lehmann shift. The percentage increase in turnover uses arm means.
+  The signed-rank p-value uses the normal approximation at 200 pairs. The
+  separate exact sign test provides a check under asymmetry.
+- `returns_main.npz` stores the 200 seed IDs and six arrays with 2,000 daily
+  returns per row in single precision. The PDV-RV array is named `PDV_RV`.
+  Main tests use the full-precision summaries in the CSV.
+- `runs_book.csv` and `runs_window.csv` use fresh sets of 100 seeds at each
+  setting. Cost and dealer-mix grids instead hold the 100 seeds fixed across
+  values. The target shares of short-memory dealers map to 0, 15, 31, 47 and
+  63 dealers in the 63-dealer portfolio.
+- Conditional calm/storm volatility is annualised root mean square return.
+  In the decomposition, legacy fields beginning with `var_` store annualised
+  uncentred second moments. The cross term `var_cov` is twice the annualised
+  mean product. These terms reconcile to the annualised mean squared return.
+- The supplementary experiments are exploratory. Script 10 holds the realised
+  history fixed when changing the estimate at a single auction. The optional
+  `--rounded` switch uses displayed parameters and writes separate files.
+  Script 11 reruns the entire path after changing the intercept, so realised
+  volatility and the new estimate can both respond to the intervention.
+- The window illustration uses the SHORT path for seed 1,000,003. Both input
+  series use that same path and exclude the current return. The 120-day line
+  in this illustration is a recalculation on the SHORT history.
+- The threshold estimate of 97.5% expected shortfall includes the observation
+  at the historical quantile, so a path without ties contributes 51 losses.
+  Section 6.13 also gives the average of exactly the 50 largest losses per path.
+- Appendix B compares both equilibrium rules on the main seeds. Changes within
+  1e-10 percentage points of zero count as ties.
 
-- [Основной отчёт PDF](deliverables/report.pdf) — объединяет исходные результаты и исследования до v0.7; текст с LaTeX-формулами в `docs/report.md`.
-- [Презентация PowerPoint](deliverables/slides.pptx) и [PDF](deliverables/slides.pdf) — 22 слайда: 12 основных на 10 минут и 10 резервных. Редактируемые графики, таблицы и схемы; речь и источники встроены в заметки. [English speaker script](docs/defense-guide-v09-en.md) и [русское объяснение](docs/defense-cheatsheet-v09-ru.md).
-- `deliverables/contributions-to-sign.pdf` — неподписанный бланк фактического вклада.
-- `deliverables/archive/v0.3/`, `deliverables/archive/v0.4/` и `deliverables/archive/v0.5/` — прежние отчёты и слайды; тексты и прежние README/STATUS сохранены в `docs/archive/`.
-- `MODEL.md`, `PROTOCOL.md` — модель и первоначальный план.
-- `research/extension-protocol-v04.md` и `research/calibration-protocol-correction-v04.md` — план расширения и опубликованная поправка к независимости калибровочных seeds.
-- `results/final/` — исходные 650; `results/extension-v04/` — все новые записи, анализ и аудиты.
-- `research/calibration-audit-v04.md` — неопределённость калибровки и чувствительность к длине блока.
-- `research/mechanism-protocol-v05.md`, `research/calibration-protocol-v05.md` — новые замороженные планы; `docs/research-results-v05.md` — результаты и интерпретация.
-- `results/mechanism-v05/`, `results/calibration-ensemble-v05/` — отдельные результаты v0.5, manifest, контрольные суммы и компактные траектории.
+## Tracing a figure or table
 
-## Сохранённые команды воспроизведения 0.4–0.5
+Script 06 writes all figures except the window illustration, which script 12
+produces. File numbers follow the calculation order. Their order in the PDF
+differs.
 
-Нужен Python 3.10+; проверенная расчётная среда описана в `environment.json` и `requirements-tested.txt`.
+| Report figure | File stem in [report/figures](report/figures/) |
+|---|---|
+| 1–4 | `fig04_validation`, `fig02_kernels`, `fig01_pdv_fit`, `fig03_history` |
+| 5–8 | `fig05_arms`, `fig06_differences`, `fig07_book`, `fig08_window` |
+| 9–12 | `fig10_leland_mixed`, `fig09_regimes`, `fig12_mechanism`, `fig13_window_event` |
 
-```bash
-python -m pip install -e .
-python -m pip install -r requirements-report.txt
-python -m unittest discover -s tests -v
-python scripts/audit_engine.py
-python scripts/audit_results.py
-python scripts/analyze_extension.py --out results/extension-reanalysis
-python scripts/audit_extension_statistics.py
-python scripts/audit_research_v05.py --out /tmp/research-v05-audit.json
-```
-
-В версии 0.5 пройдены **144 теста** (`results/verification/tests-v05.json`). Независимый аудит v0.5 повторяет статистический расчёт по всем 4000 строкам новых CSV; сохранённый результат — `results/verification/research-v05-audit.json`. Для этой проверки не нужны NPZ-траектории или исходный FRED CSV. В v0.4 выполнены повторный пересчёт **105 600 метрик** по всем 10 560 новым траекториям и независимое скалярное воспроизведение **44 заранее выбранных путей**. Исходная проверка 81 результата также проходит. Очень малые p-value рассчитаны в логарифмах и независимо проверены интегрированием плотности Student; `p < 1e-300` не заменяется утверждением `p = 0`.
-
-Полный повтор новых симуляций использует фиксированный бюджет и отдельную папку:
-
-```bash
-python scripts/run_extension.py --workers 6 --out results/reproduction-v04
-python scripts/analyze_extension.py --runs results/reproduction-v04/runs.csv --out results/reproduction-v04
-python scripts/audit_extension.py --out results/reproduction-v04
-python scripts/audit_saved_paths_reference.py --out results/reproduction-v04
-```
-
-Повтор в существующей папке проверяет хеши, не заменяет неудачные seeds и требует сохранённых путей. Не удаляйте отдельные неудачные наблюдения. Новые исследовательские условия требуют отдельного дизайна, а не исправления завершённых результатов.
-
-Повтор новых экспериментов v0.5 в отдельных папках:
-
-```bash
-python scripts/run_mechanism_v05.py --workers 6 --out results/reproduction-mechanism-v05
-python scripts/analyze_mechanism_v05.py --runs results/reproduction-mechanism-v05 --audit-paths
-python scripts/reproduce_calibration_v05.py --out results/reproduction-calibration-v05
-```
-
-Обёртка воспроизведения калибровки запускает неизменённый исходный runner в отдельной минимальной копии, чтобы плановое повторение тех же seeds не смешивалось с новыми исследованиями; флаг `--prepare-only` позволяет сначала проверить подготовку. Каноническая папка результатов не перезаписывается. Каждый новый дизайн выполняется целиком, без расширения бюджета и замены seeds по полученным эффектам. Совместные интервалы механизма пересэмплируют целые seed-блоки; калибровочные интервалы эффектов остаются точечными описательными.
-
-Сборка актуального отчёта из сохранённых результатов:
-
-```bash
-python scripts/write_research_report_v05.py
-python scripts/build_pdf.py --source docs/report.md
-```
-
-На компьютере разработки расчёты выполняются `/opt/miniconda3/bin/python`, PDF — средой с ReportLab. Прежние `write_report.py` и `build_slides.py` относятся к архивной версии 0.3, `write_extension_report.py` и `build_extension_slides.py` — к v0.4. Их запуск не предназначен для пересборки актуального отчёта v0.5.
-
-## Архивное оформление v0.6
-
-Переработана по двум предоставленным пользователем презентациям о ликвидности: тёмно-синяя обложка, белые аналитические страницы, крупные сравнения. Образцы служат только источниками дизайна. Научные расчёты и отчёт остаются версии 0.5; новых рыночных симуляций в этом обновлении нет.
-
-Содержание и время выступления: `docs/presentation-content-v06.json`. Данные с происхождением: `presentation/evidence.json`. Система оформления: `presentation/design.md`. `presentation/deck.mjs` и `presentation/backup.mjs` создают редактируемые элементы. В числах native-графиков сохраняются 12 значащих цифр для совместимости с Excel; полные значения остаются в evidence и научных JSON. Ни оценок, ни выводов такое округление не меняет.
-
-Для восстановления графика окна из исходного FRED CSV: `python scripts/prepare_presentation_v06.py`. Для сборки уже проверенные данные включены в Git; CSV не нужен. Самостоятельная сборка требует runtime `@oai/artifact-tool`, использованного при выпуске. Подробный порядок — [presentation/README.md](presentation/README.md). Старые PDF-сборщики сохраняются для архива; они не создают новую презентацию.
-
-## Данные и доступ
-
-[FRED SP500](https://fred.stlouisfed.org/series/SP500), 2017–2025: подбор по 2017–2022, диагностика по ранее просмотренному периоду 2023–2025. Для точного повторения нужен исходный CSV с SHA из `data/raw/sp500.metadata.json`: история FRED скользящая. Сырой CSV и все NPZ-пути находятся в полной локальной копии; они исключены из Git. В репозитории сохранены код, таблицы каждого запуска, хеши, графики и отчёты.
-
-[Репозиторий](https://github.com/kostya4433/volatility-memory-finmath) закрытый. Перед сдачей участники должны проверить и понимать материалы, заполнить реальный вклад с подписями и предоставить преподавателю доступ. Эти организационные действия ещё не выполнены. Помощь ИИ от OpenAI раскрыта в коде и `SOURCE_NOTES.md`; автоматически созданные коммиты не выдаются за личную работу участников.
+The dealer profit chart (`fig11_dealer_pnl`) is an additional diagnostic.
+Scripts 08, 12 and 13 write the numerical macros and result tables to
+[report/generated](report/generated/). The model parameters and replication
+sequence are typeset directly in [report.tex](report/report.tex).

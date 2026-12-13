@@ -1,43 +1,27 @@
-name: Tests and result audit
+name: Reproducibility
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
-          # Protocol provenance tests read the commit fixed before simulations.
-          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements.txt
       - name: Install scientific dependencies
-        run: python -m pip install -e .
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
-      - name: Independently check the frozen experiment
-        run: python scripts/audit_results.py --output /tmp/independent-audit.json
-      - name: Check the independent scalar engine
-        run: python scripts/audit_engine.py --out /tmp/engine-reference-check.json
-      - name: Recompute follow-up inference from all recorded runs
-        run: python scripts/analyze_extension.py --out /tmp/extension-check
-      - name: Independently verify primary statistics and very small tails
-        run: python scripts/audit_extension_statistics.py --out /tmp/primary-arithmetic-check.json
-      - name: Recompute feedback-intervention inference
-        run: python scripts/analyze_mechanism_v05.py --out /tmp/mechanism-check
-      - name: Independently verify mechanism and calibration comparisons
-        run: python scripts/audit_research_v05.py --out /tmp/research-v05-audit.json
-      - name: Independently audit v0.7 fixed budgets and seed-block inference
-        run: python scripts/audit_precision_research_v07.py --out /tmp/research-v07-portable-audit.json
-      - name: Check current presentation evidence and editable chart data
-        run: python scripts/audit_presentation_v09.py --pptx deliverables/slides.pptx --out /tmp/presentation-data-v09.json
+        run: python -m pip install -r requirements.txt
+      - name: Verify the input data, run unit tests and check the recorded experiments
+        run: python reproduce.py
