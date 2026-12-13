@@ -113,6 +113,15 @@ def check_results():
         frame = check_run_table(name, ["seed", "arm", factor], n)
         require(frame.groupby([factor, "arm"]).size().eq(100).all(),
                 f"Expected 100 runs per cell in {name}")
+        if name == "leland":
+            # Q = g * market depth. Turnover is in percent of Q * initial spot.
+            notional = calibration["g"] * 1000 * 100
+            traded = frame.turnover / 100 * notional * 2000
+            np.testing.assert_allclose(frame.fees, traded * frame.cost_bp / 20000,
+                                       rtol=1e-10, atol=1e-10)
+            for (bp, arm), group in frame.groupby(["cost_bp", "arm"]):
+                archived = analysis["leland"]["cells"][str(bp)]["fees"][arm]
+                np.testing.assert_allclose(group.fees.mean(), archived, rtol=1e-10)
     vol = main.pivot(index="seed", columns="arm", values="vol").sort_index()
     turn = main.pivot(index="seed", columns="arm", values="turnover").sort_index()
     require(set(vol.columns) == {"NONE", "FIXED", "LONG", "SHORT", "PDV", "PDV-RV"},
@@ -139,6 +148,7 @@ def check_results():
         "H2": turn.SHORT - turn.LONG,
         "H3": vol.PDV - vol.SHORT,
     }
+    pvalues = []
     for key, d in diffs.items():
         cell = analysis["hypotheses"][key]
         np.testing.assert_allclose(cell["mean"], d.mean(), atol=1e-10)
@@ -147,13 +157,24 @@ def check_results():
             i, j = np.triu_indices(len(nonzero))
             shift = float(np.median((nonzero[i] + nonzero[j]) / 2))
             np.testing.assert_allclose(shift, cell["wilcoxon"]["effect"], atol=1e-10)
+            result = stats.wilcoxon(nonzero, alternative="two-sided", method="asymptotic")
         else:
             result = stats.ttest_1samp(d, 0)
             np.testing.assert_allclose(result.confidence_interval(), cell["t"]["ci"])
+        pvalues.append(result.pvalue)
+        np.testing.assert_allclose(result.pvalue, cell["p_primary"], rtol=1e-8, atol=0)
         same_sign = max((d > 0).sum(), (d < 0).sum())
         np.testing.assert_allclose(stats.binomtest(int(same_sign), len(nonzero), 0.5).pvalue,
                                    cell["sign"]["p"], atol=0, rtol=1e-8)
         print(f"{key}: mean {d.mean():+.5f} pp, {same_sign}/{len(d)} pairs in the same direction")
+    # Check the step-down adjustment independently, including very small tails.
+    order = np.argsort(pvalues)
+    ranked = np.array(pvalues)[order] * np.arange(len(order), 0, -1)
+    adjusted = np.minimum(1, np.maximum.accumulate(ranked))[np.argsort(order)]
+    for key, value in zip(diffs, adjusted):
+        cell = analysis["hypotheses"][key]
+        np.testing.assert_allclose(value, cell["p_holm"], rtol=1e-8, atol=0)
+        require(cell["reject"] == (value < analysis["alpha"]), f"Wrong decision for {key}")
     for item in load("mechanism")["arms"].values():
         total, news, rehedge, cross = (item[key]["mean"] for key in
                                        ("var_total", "var_news", "var_rehedge", "var_cov"))

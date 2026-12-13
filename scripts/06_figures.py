@@ -313,7 +313,8 @@ def fig_leland_mixed():
     fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.8))
     cells = an["leland"]["cells"]
     ks = sorted(cells, key=int)
-    x = np.arange(len(ks))
+    # Keep the unequal 10, 10, 30 and 50 bp intervals on a linear cost axis.
+    x = np.asarray(ks, dtype=float)
     a = ax[0]
     for k in ("LONG", "SHORT"):
         a.plot(x, [cells[c]["vs_zero"][k]["effect"] for c in ks], "-", color=COL[k], lw=1.0, label=NAME[k])
@@ -321,9 +322,8 @@ def fig_leland_mixed():
             paired(a, xi, cells[c]["vs_zero"][k], COL[k])
     a.axhline(0, color=INK, lw=0.8)
     a.set_xticks(x, ks)
-    a.set_xlabel("cost $k$, basis points")
-    a.set_ylabel("points of volatility")
-    a.set_title("$V(k)-V(0)$", fontweight="normal")
+    a.set_xlabel("round-trip cost $k$, bp")
+    a.set_title("$V(k)-V(0)$, pp", fontweight="normal")
     a.legend(loc="lower left")
     b = ax[1]
     b.plot(x, [cells[c]["D1"]["effect"] for c in ks], "-", color=COL["SHORT"], lw=1.0)
@@ -331,8 +331,8 @@ def fig_leland_mixed():
         paired(b, xi, cells[c]["D1"], COL["SHORT"])
     b.axhline(0, color=INK, lw=0.8)
     b.set_xticks(x, ks)
-    b.set_xlabel("cost $k$, basis points")
-    b.set_title(r"$D_1=V_{\rm short}-V_{\rm long}$", fontweight="normal")
+    b.set_xlabel("round-trip cost $k$, bp")
+    b.set_title(r"$D_1=V_{\rm short}-V_{\rm long}$, pp", fontweight="normal")
     c3 = ax[2]
     cells = an["mixed"]["cells"]
     ss = sorted(cells, key=float)
@@ -344,8 +344,8 @@ def fig_leland_mixed():
     c3.axhline(0, color=INK, lw=0.8)
     c3.set_xticks(xs, [f"{int(100 * v)}%" for v in xs])
     c3.set_xlabel("target share using 10 days")
-    c3.set_title(r"$V-V(\mathrm{all\ long})$", fontweight="normal")
-    fig.suptitle("Leland's hedging volatility (left, middle) and a mixed population (right): paired differences",
+    c3.set_title(r"$V-V(\mathrm{all\ long})$, pp", fontweight="normal")
+    fig.suptitle("Market volatility under trading costs and mixed dealer rules",
                  x=0.01, ha="left", fontsize=9, fontweight="bold")
     fig.tight_layout()
     save(fig, "fig10_leland_mixed")

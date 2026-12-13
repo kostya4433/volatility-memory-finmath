@@ -16,3 +16,4 @@ HSE Faculty of Computer Science (2026). Three routines adapt the course examples
 | `scripts/10_attribution.py`, `11_pdv_shift.py` | One-day attribution and the fixed-kernel intercept shift | Additional exploratory checks based on the same market-clearing equation and fitted PDV-RV parameters. |
 | `scripts/06_figures.py`, `08_report_numbers.py`, `12_report_checks.py` | Graphs, tables, numeric macros and supplementary checks | Computed results under `results/`. |
 | `scripts/13_robustness.py` | Alternative clearing reference, window exits, tail losses and sensitivity of fitted kernels | Baseline equations from Sections 4–5 and the exploratory comparisons in Appendix B. |
+| `scripts/check_documents.py` | Match the published PDF estimates to the numerical outputs | Text extraction with pypdfium2 and the paired results in `results/`. |

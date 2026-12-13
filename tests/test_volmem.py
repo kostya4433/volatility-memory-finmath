@@ -140,6 +140,31 @@ class Market(unittest.TestCase):
         self.assertAlmostEqual(res["fees"], expected, places=8)
         self.assertAlmostEqual(res["cash_total"] + res["fees"], 0, places=7)
 
+    def test_reported_fees_exclude_burn_in(self):
+        p = self.small.with_(k_leland=0.005)
+        res = simulate(p, 11)
+        row = summarize(res, p)
+        retained = row["turnover"] / 100 * res["Q"] * p.s0 * p.steps
+        self.assertAlmostEqual(row["fees"], 0.5 * p.k_leland * retained, places=8)
+        self.assertLess(row["fees"], res["fees"])
+
+    def test_mixed_volatility_uses_the_actual_dealer_counts(self):
+        rules = (Estimator("rolling", 10), Estimator("rolling", 120))
+        for short, count in [(0, 0), (0.25, 15), (0.5, 31), (0.75, 47), (1, 63)]:
+            with self.subTest(short=short):
+                p = self.small.with_(estimators=rules, shares=(short, 1 - short))
+                res = simulate(p, 11)
+                row = summarize(res, p)
+                estimates = res["sigma_hat"][p.burn + 1:]
+                daily = (count * estimates[:, 0] + (63 - count) * estimates[:, 1]) / 63
+                self.assertAlmostEqual(row["sigma_hat_mean"], 100 * daily.mean())
+                self.assertAlmostEqual(row["sigma_hat_sd"], 100 * daily.std(ddof=1))
+                x = res["x"][p.burn + 1:]
+                calm = (x < 0.2) | (x > 0.8)
+                for label, days in [("calm", calm), ("storm", ~calm)]:
+                    if days.any():
+                        self.assertAlmostEqual(row["sigma_hat_" + label], 100 * daily[days].mean())
+
     def test_net_roll_fee_belongs_to_the_replacement(self):
         # A single dealer makes the daily trade observable for each contract.
         p = Params(n_dealer=1, life=5, g=0.001, burn=5, steps=20, k_leland=0.01)

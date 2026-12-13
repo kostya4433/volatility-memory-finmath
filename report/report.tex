@@ -152,7 +152,7 @@ Cont (2001) \cit{15} identifies heavy tails, dependence in absolute returns and 
 \pg{HYPOTHESES}{3}{Three paired comparisons}\label{hyp}
 \lead{Each observation is one pair of simulated histories. The daily returns within a history enter the outcome, never the sample size of the test.}
 
-An earlier price-impact prototype suggested the signs of H1 and H2. We test the three predictions below with a new auction and fresh simulations. The \href{https://github.com/kostya4433/volatility-memory-finmath/blob/main/docs/STUDY_DESIGN.md}{study design} records the differences between versions. The decomposition, intercept shift and \hyperref[extra]{Appendix~B} are exploratory. The two windows represent two trading weeks and roughly six months, well separated relative to the 63-day option life.
+An earlier two-stage price-impact model suggested the signs of H1 and H2. Its third hypothesis concerned book size, which we examine in Section 6.4. In the new auction, H3 compares two volatility rules. We use fresh simulations for all three tests. The \href{https://github.com/kostya4433/volatility-memory-finmath/blob/main/docs/STUDY_DESIGN.md}{study design} records the differences between versions. The decomposition, intercept shift and \hyperref[extra]{Appendix~B} are exploratory. The two windows represent two trading weeks and roughly six months, well separated relative to the 63-day option life.
 
 \sub{Outcomes and units}
 Let $r_t=p_t-p_{t-1}$ be a log return, $S_t=e^{p_t}$ the closing price, $h_{kt}$ dealer $k$'s stock holding and $Q$ the contracts outstanding. For $T=2{,}000$ retained days define
@@ -255,7 +255,7 @@ Since delta is bounded between zero and one, $F$ changes sign between $b_t-|g|$ 
 \step{1}{Use four random streams per seed. They draw crowd counts, noise shocks, the weights and option buyers together, and the identities of switching crowd traders, respectively. All six markets reuse these draws.}
 \step{2}{At each close, estimate volatility from returns through $t-1$. Use $\sigma_*$ until the required history exists. Apply the 1\% floor and any cost adjustment.}
 \step{3}{Compute $b_t$, age the outstanding contracts and identify today's replacement. Clear the stock market with Algorithm 2. Record the log return.}
-\step{4}{Settle the expiring call. Issue its replacement, trade to the new holdings and update cash accounts. Record estimates, positions, gain, root count, turnover and settled profits.}
+\step{4}{Settle the expiring call. Issue its replacement and update holdings and cash accounts. Record estimates, gain, root count, turnover and settled profits.}
 \step{5}{Discard the initial state and 500 trading days. Compute outcomes from the next 2,000 returns. Use only fully observed contracts for the dealer accounts.}
 
 \sub{Algorithm 2\quad A stable clearing price}
@@ -366,7 +366,7 @@ SHORT has the highest mean volatility among the dealer markets, and PDV the lowe
 
 \lh{H3\quad Path dependence} The VIX-fitted rule produces \num{h3.mean.abs} points less volatility than SHORT (95\% CI \num{h3.ci}). It is lower in every pair. This comparison tests the entire fitted rule, including the level of the estimate and the timing of its changes.
 
-All three null hypotheses are rejected by the planned tests after Holm adjustment. Effect sizes and confidence intervals describe simulation uncertainty for this model and calibration. They exclude uncertainty about the true market structure.
+After Holm adjustment, we reject all three null hypotheses. Effect sizes and confidence intervals describe simulation uncertainty for this model and calibration. They exclude uncertainty about the true market structure.
 
 \fig[0.95]{fig06_differences}{Distribution of the three paired contrasts at baseline, with the mean dashed and zero solid. Lower panels compare ordered differences with normal quantiles. Each point represents a simulation pair.}
 
@@ -390,7 +390,7 @@ Under independent pairs with equally likely positive and negative nonzero differ
 The exact 95\% interval for the fraction of positive differences runs from \num{h2.poslower}\% to 100\%. The direction of H2 therefore survives without symmetry. With every nonzero difference positive, the signed-rank statistic is also at its extreme, $W=0$. Under its symmetric null the exact two-sided tail is the same in this special case. \T{hypotheses} reports the normal approximation used in the analysis.
 
 \sub{Scope of the tests}
-Only H1--H3 belong to the confirmatory family. Book size, window length, transaction costs and mixtures of dealer rules were specified as sensitivity analyses. Their intervals and the secondary comparisons that follow are pointwise. The counterfactual price decompositions, intercept shift and equilibrium checks are exploratory and reuse the main seeds.
+Holm adjustment covers H1--H3. We examine sensitivity to book size, window length, transaction costs and the mix of dealer rules. The intervals in these and subsequent comparisons are pointwise. The counterfactual price decompositions, intercept shift and equilibrium checks are exploratory and reuse the main seeds.
 
 \pg{SENSITIVITY ANALYSIS}{6.4}{A larger book widens the gap}
 \lead{The effect is only \num{book.0.1.d.abs} points at the lowest exposure. At the highest exposure it reaches \num{book.0.6.d.abs} points. The presumed reversal at small book sizes does not occur.}
@@ -424,7 +424,7 @@ For round-trip cost $k$ and $\Delta t=1/252$, Leland’s adjusted volatility \ci
 \[
  s_{\rm hedge}=\sh\sqrt{1+\sqrt{2/\pi}\,k/(\sh\sqrt{\Delta t})}.
 \]
-Dealers pay $k/2$ on stock trades. A roll incurs one fee on the net hedge adjustment, charged to the new contract. Costs affect prices through the adjusted hedge input. Cash losses cannot force sales.
+Dealers pay $k/2$ on stock trades. A roll incurs one fee on the net hedge adjustment, charged to the new contract. Reported fees and turnover cover the same 2,000 trading days. Costs affect prices through the hedge input. Cash losses cannot force sales.
 
 \tbl{leland}{Transaction costs in basis points. The rightmost column is the input before adjustment. Each row uses the same 100 paired seeds, with the baseline book.}
 \fig[0.88]{fig10_leland_mixed}{Changes from zero cost, the SHORT minus LONG gap and the change from all LONG as the target SHORT share rises. Bars give 95\% intervals on 100 pairs.}
@@ -442,9 +442,9 @@ We call a day calm if $x_t<0.2$ or $x_t>0.8$. All other days are storm days. Nea
 \tbl{regimes}{Means of annualised root mean square returns, dealer estimates and local gains conditional on the crowd state. The last rows show paired differences and 95\% intervals from the baseline sample.}
 \fig[0.80]{fig09_regimes}{Conditional results on 200 histories. Upper panels compare annualised RMS returns in each regime. Lower panels show the volatility input and gain in calm periods. Intervals refer to arm means.}
 
-\T{regimes} and \F{fig09_regimes} show that the direction reverses across regimes. On calm days, about \num{arm.SHORT.sharecalmpct}\% of the sample, SHORT adds \num{sec.SHORT-LONG.volcalm.abs} points to the RMS return. During storms it reduces this measure by \num{sec.SHORT-LONG.volstorm.abs} points. Conditional RMS returns use $100\sqrt{252\,\overline{r_t^2}}$ within a regime. Each history has equal weight. Pooling storm days instead gives a reduction of \num{rob.pool} points. The two regime RMS levels cannot be averaged to recover $V$.
+\T{regimes} and \F{fig09_regimes} show that the direction reverses across regimes. On calm days, which account for about \num{arm.SHORT.sharecalmpct}\% of the sample, SHORT adds \num{sec.SHORT-LONG.volcalm.abs} points to the RMS return. During storms it reduces this measure by \num{sec.SHORT-LONG.volstorm.abs} points. Conditional RMS returns use $100\sqrt{252\,\overline{r_t^2}}$ within a regime. We weight each history equally. Pooling storm days gives a reduction of \num{rob.pool} points. Averaging these RMS values does not recover~$V$.
 
-In storms the short estimate adjusts upwards sooner. At the same time the stock often moves away from the strikes of the book, leaving little feedback to damp. On calm days the mean gain is slightly lower under SHORT despite higher realised movement. An average gain alone cannot settle the mechanism because the response in equation~\eqref{eq:gain} is nonlinear.
+On storm days the mean volatility input under SHORT exceeds that under LONG by \num{sec.SHORT-LONG.sigstorm.abs} points (95\% CI \num{sec.SHORT-LONG.sigstorm.ci}). These averages cannot tell us which estimate moves first. Mean gain is lower under SHORT in both regimes, even though its calm-day RMS return is higher. The nonlinear response in equation~\eqref{eq:gain} makes the mean gain alone insufficient to explain this difference.
 
 \pg{MECHANISM}{6.8}{Separating orders from hedge revisions}
 \lead{Does SHORT make the market more volatile by magnifying external orders, or can hedge revisions move the price even when those orders are unchanged?}
@@ -529,7 +529,7 @@ Using this proxy in \eqref{eq:noise} quarters the second-order correction. This 
 \T{constvol} separates the original argument from regime tracking. At $u=0.4$, the simulated ratio is \num{th.cv.0.4.ratio}, below both approximations. The volatility gap is only \num{th.cv.0.4.d.abs} points. Sampling noise by itself does not account for the response in the full market.
 
 \pg{PATH-DEPENDENT VOLATILITY}{6.12}{Changing the level of a fitted rule}
-Among the five dealer markets, the VIX fit gives the lowest average volatility. \T{pdv_pairs} compares both path-dependent estimates with the rolling windows. Each row pairs the same external histories, and only the first row belongs to the planned family of tests.
+Among the five dealer markets, the VIX fit gives the lowest average volatility. \T{pdv_pairs} compares both path-dependent estimates with the rolling windows. Every comparison pairs the same external histories. The first row reports H3. The other rows are exploratory.
 
 \tbl{pdv_pairs}{Paired annual volatility differences in percentage points at the baseline book. The two right columns report differences in annualised RMS returns by crowd regime.}
 
@@ -627,7 +627,7 @@ Scripts & Computation & Output or location\\\midrule
 The seed ranges start at 9\,000\,000 for calibration and 1\,000\,000 for the main study. For book size and window length, the first seeds are 2\,000\,000 and 3\,000\,000, with an offset of 1,000 per setting. The cost and mixed-population studies start at 4\,000\,000 and 5\,000\,000. Each of these last two reuses its 100 seeds across settings. The no-crowd experiment begins at 8\,000\,000. Diagnostics in Sections 6.8--6.10 and 6.12 reuse main histories.
 
 \sub{Implementation checks}
-All \num{rob.tests} unit tests passed. They cover option prices and sensitivities, put--call parity, the binomial benchmark, clearing without dealers, conservation of shares and cash, numerical statistics and other controls. The tests include reversed option positions and the allocation of fees at expiry. The reported dealer experiments retain sold calls.
+All \num{rob.tests} unit tests passed. They cover option prices and sensitivities, put--call parity, the binomial benchmark, clearing without dealers, conservation of shares and cash, numerical statistics and other controls. The tests also check reversed option positions, fees at expiry and after burn-in, and dealer weights in mixed portfolios. The reported dealer experiments retain sold calls.
 
 The five experiment groups in script 04 contain 5,700 runs with \num{main.failures} recorded failures. The largest stock imbalance in the main experiment is $\num{main.imbalance}$ shares. Separate checks reconstruct the three main paired estimates, verify the path archive against the CSV summaries and reconcile the components of both squared-return identities.
 

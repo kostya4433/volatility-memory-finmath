@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .market import assign_estimators
+
 ANNUAL = 252
 
 
@@ -71,9 +73,14 @@ def summarize(res, p):
     out["vol_calm"] = float(np.sqrt(ANNUAL * np.mean(r[calm] ** 2)) * 100.0) if calm.any() else np.nan
     out["vol_storm"] = float(np.sqrt(ANNUAL * np.mean(r[~calm] ** 2)) * 100.0) if (~calm).any() else np.nan
     s = res["sigma_hat"][sl]
-    out["sigma_hat_mean"] = float(s.mean() * 100.0)
-    out["sigma_hat_sd"] = float(s.mean(axis=1).std(ddof=1) * 100.0)
-    sbar = s.mean(axis=1)
+    # Each column is one rule. The realised dealer counts can differ from target shares.
+    if s.shape[1] == 1:
+        sbar = s[:, 0]
+    else:
+        counts = np.bincount(assign_estimators(p.n_dealer, p.shares), minlength=s.shape[1])
+        sbar = np.average(s, axis=1, weights=counts)
+    out["sigma_hat_mean"] = float(sbar.mean() * 100.0)
+    out["sigma_hat_sd"] = float(sbar.std(ddof=1) * 100.0)
     out["sigma_hat_calm"] = float(sbar[calm].mean() * 100.0) if calm.any() else np.nan
     out["sigma_hat_storm"] = float(sbar[~calm].mean() * 100.0) if (~calm).any() else np.nan
     out["gain_calm"] = float(g[calm].mean()) if calm.any() else np.nan
@@ -87,5 +94,7 @@ def summarize(res, p):
     for k, w in res["wealth"].items():
         out[f"wealth_{k}"] = float(np.mean(w))
     out["imbalance"] = float(res["imbalance"])
-    out["fees"] = float(res["fees"])
+    # The simulation ledger includes warm-up for cash conservation. Use the
+    # same retained trades here as in the reported turnover.
+    out["fees"] = float(0.5 * p.k_leland * res["turnover"][sl].sum())
     return out

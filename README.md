@@ -58,16 +58,21 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python reproduce.py
+python scripts/check_documents.py
 ```
 
 On Windows, use `py -3.12 -m venv .venv` and activate via
-`.venv\Scripts\Activate.ps1`. The two Python commands are unchanged.
+`.venv\Scripts\Activate.ps1`. The Python commands are unchanged.
 
 The default command verifies the two input checksums, runs the test suite,
 checks the experimental cells and matches the archived returns to reported
-volatilities. It independently checks the main paired estimates, sign counts,
+volatilities. It independently checks the main paired estimates, Holm adjustment, sign counts,
 return decomposition, alternative auction, window exits and estimator checks.
 It leaves the stored results intact. To check inputs alone, use `python reproduce.py --inputs-only`.
+
+The document check reads the published PDFs. It compares the estimates and
+confidence intervals for H1–H3, the two calibration samples and the alternative
+auction result with the stored calculations. GitHub Actions runs both checks.
 
 ## Rebuild from the frozen inputs
 
@@ -148,7 +153,12 @@ training targets are excluded so their paths cannot overlap the test period.
 - `runs_book.csv` and `runs_window.csv` use fresh sets of 100 seeds at each
   setting. Cost and dealer-mix grids instead hold the 100 seeds fixed across
   values. The target shares of short-memory dealers map to 0, 15, 31, 47 and
-  63 dealers in the 63-dealer portfolio.
+  63 dealers in the 63-dealer portfolio. The daily volatility input is averaged
+  over the dealers using each rule, weighted by these realised counts.
+- `fees` reports stock-trading costs in cash units over the same 2,000 days
+  used for turnover. The full simulation ledger retains the warm-up trades
+  for cash conservation. Terminal wealth and the maximum share imbalance
+  describe the full simulation, including warm-up.
 - Conditional calm/storm volatility is annualised root mean square return.
   In the decomposition, legacy fields beginning with `var_` store annualised
   uncentred second moments. The cross term `var_cov` is twice the annualised
