@@ -57,6 +57,10 @@ def main():
 
     report = read_pages("report/report.pdf")
     check(report[0], "Abstract", *headline, f"{gap:+.2f} percentage points")
+    calibration = json.loads((RESULTS / "calibration.json").read_text(encoding="utf-8"))
+    parameters = next(p for p in report if "Parameters and calibration" in p)
+    check(parameters, "Table 2", f"Common scale {calibration['scale']:.6f}",
+          f"Annualised training volatility {calibration['target_vol']:.2f}%")
     tests = next(p for p in report if "Tests of the three hypotheses" in p)
     check_table(tests, "Report", hypotheses)
     check(report[-1], "Appendix B", f"{gap:+.3f}", f"{alternative.mean():+.3f}")

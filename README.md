@@ -71,8 +71,9 @@ return decomposition, alternative auction, window exits and estimator checks.
 It leaves the stored results intact. To check inputs alone, use `python reproduce.py --inputs-only`.
 
 The document check reads the published PDFs. It compares the estimates and
-confidence intervals for H1–H3, the two calibration samples and the alternative
-auction result with the stored calculations. GitHub Actions runs both checks.
+confidence intervals for H1–H3 with the stored calculations. It also checks
+the FIXED-to-no-dealer volatility ratios in the main and book-size samples
+and the effect of changing the equilibrium rule. GitHub Actions runs both checks.
 
 ## Rebuild from the frozen inputs
 
@@ -165,7 +166,8 @@ training targets are excluded so their paths cannot overlap the test period.
   mean product. These terms reconcile to the annualised mean squared return.
 - The supplementary experiments are exploratory. Script 10 holds the realised
   history fixed when changing the estimate at a single auction. The optional
-  `--rounded` switch uses displayed parameters and writes separate files.
+  `--rounded` switch uses the values in Table 2 (training volatility of
+  20.16% and scale of 0.504958) and writes separate files.
   Script 11 reruns the entire path after changing the intercept, so realised
   volatility and the new estimate can both respond to the intervention.
 - The window illustration uses the SHORT path for seed 1,000,003. Both input

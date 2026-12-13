@@ -125,7 +125,8 @@ def main():
         scale = json.loads((folder/"calibration.json").read_text())["scale"]
         title = "attribution_calibrated"
     else:
-        sigma, scale = 0.2016, 0.505
+        # Table 2 displays training volatility in percent and c to six decimals.
+        sigma, scale = 0.2016, 0.504958
         title = "attribution_rounded"
     inputs = [(args.first_seed+i, sigma, scale, i == 0) for i in range(args.pairs)]
     rows = []
