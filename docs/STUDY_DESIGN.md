@@ -1,9 +1,9 @@
 # Study design and version history
 
-This is a retrospective summary of the design recorded in the supplied report
-dated 13 December 2026. The original, separately timestamped hypothesis file and
-its digest were not available with the project files. This note cannot establish
-when the hypotheses were first recorded.
+This retrospective summary links the two-stage prototype to the December 2026
+auction study. The project files did not include a separately timestamped
+hypothesis file or its digest for the auction. The earlier protocol establishes
+the design of the prototype only.
 
 ## What changed in the auction
 
@@ -30,7 +30,8 @@ The [auction implementation](../src/volmem/market.py) and
 
 ## Main comparisons
 
-Within each of 200 scenarios, all six arms receive the same external orders.
+Within each of 200 scenarios, the six markets share the same crowd path and
+noise orders. Fundamentalists respond to the price that clears each market.
 A scenario supplies one paired difference for each test. Each history has
 500 burn-in days and 2,000 retained trading days. The two windows are 10 trading
 days (SHORT) and 120 days (LONG). PDV is the return-based fit to contemporaneous

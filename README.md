@@ -4,13 +4,14 @@
 
 Artyom Varlamov and Konstantin Gladchenko
 
-Financial Mathematics, HSE Faculty of Computer Science, 13 December 2026
+Financial Mathematics, HSE Faculty of Computer Science, December 2026
 
 [Report (PDF)](report/report.pdf) | [LaTeX source](report/report.tex) | [English slides](presentation/3_slides_en.pdf) | [Russian slides](presentation/3_slides_ru.pdf)
 
-How much does a dealer's choice of volatility window affect the stock used for
-hedging? In a market with 63 dealers and 180 other agents, we replay the same
-external orders under six different rules. Across 200 matched scenarios,
+Do shorter volatility windows make the stock more volatile when dealers
+hedge their calls? In a market with 63 dealers and 180 other agents, we run
+six versions of the auction on the same crowd paths and noise orders.
+Across 200 matched scenarios,
 annualised volatility averages **22.12%** under the 10-day rule and **20.79%**
 under the 120-day rule. The paired gap is **1.33 percentage points**
 (95% CI 1.25 to 1.40). Mean daily hedge turnover rises by 18.6%.
@@ -29,23 +30,23 @@ on book size and the revision of existing hedges.
 
 ## Project history
 
-The study started with a question about two lookback windows. Would a dealer
-using 10 days of returns trade more and move the price more than a dealer
-using 120 days? The prototype applied price impact in two stages. The final
-study asks whether the result holds when all orders clear at the same price.
+The prototype let outside traders move the price before dealers rebalanced
+their hedges. In the final model, all orders clear together. Both versions use
+10-day and 120-day windows. The [study design](docs/STUDY_DESIGN.md) explains
+how the auction changes the turnover measure and the third hypothesis.
 
-| Date (2026) | Stage | Archived work |
+| Date (2026) | Stage | Project records |
 |---|---|---|
+| 8 Dec | First simulator | [Dated prototype notes](https://github.com/kostya4433/volatility-memory-finmath/blob/0970426a4a4205d8e94fb75643091b9d39d889da/STATUS.md) on 100 agents and the initial calibration, first committed on 9 December |
 | 9 Dec | Model and calibration | [Initial simulator](https://github.com/kostya4433/volatility-memory-finmath/blob/0970426a4a4205d8e94fb75643091b9d39d889da/src/volmemory/market.py), [revised protocol](https://github.com/kostya4433/volatility-memory-finmath/blob/fe67adffc0867f783856a07862a2371a7b8d839f/PROTOCOL.md) and [calibrated parameters](https://github.com/kostya4433/volatility-memory-finmath/blob/aa85f239cc30799611f73bc7f6a009fe0d691780/configs/baseline.json) |
 | 9 Dec | Window comparisons | [First 650 runs](https://github.com/kostya4433/volatility-memory-finmath/tree/06b5a9202f1bf7fadd2b4cf64ad09c643286a170/results/final) and [independent follow-up](https://github.com/kostya4433/volatility-memory-finmath/tree/4664c47a9d29ef350f9d38fa06012b497aef9eb3/results/extension-v04) |
 | 9 Dec | Feedback and timing | [Mechanism experiments](https://github.com/kostya4433/volatility-memory-finmath/tree/3ef4641e569d56da8d7f69471422d82affb5335d/results/mechanism-v05) and [hedge timing checks](https://github.com/kostya4433/volatility-memory-finmath/tree/a5cb9a7b27a9367d2104853c35b042db00bd2e9a/results/timing-v07) |
 | 10 Dec | Price-impact prototype | [Model equations](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/MODEL.md) and [prototype report](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/deliverables/report.pdf) |
-| 13 Dec | Daily clearing auction | [Auction study](https://github.com/kostya4433/volatility-memory-finmath/tree/e4279d0eb1f0237220977977bf352dade1f81756) with a new calibration, 200 matched scenarios and a path-dependent volatility rule |
+| 13 Dec | Daily clearing auction | [Auction model](src/volmem/market.py), [paired experiments](scripts/04_experiments.py) and [report](report/report.pdf) for 243 agents and 200 scenarios |
 
-Both models give higher volatility and turnover with the shorter window.
-The [comparison of the two designs](docs/STUDY_DESIGN.md#what-changed-in-the-auction)
-shows which measures changed. All estimates in the current report
-come from the auction study.
+The 10-day rule yields higher average volatility and turnover in both models.
+The current report uses only the auction simulations. The commands below
+reproduce this version.
 
 ## Run the checks
 
@@ -81,6 +82,8 @@ and the effect of changing the equilibrium rule. GitHub Actions runs both checks
 python reproduce.py --rebuild --workers 5
 cd report
 tectonic report.tex
+cd ..
+python scripts/check_documents.py
 ```
 
 The Python step overwrites the computed files in `results/`, `report/figures/` and
@@ -90,7 +93,7 @@ access once the Python dependencies are installed. Tectonic may need to
 retrieve its TeX bundle on the first run.
 
 The full run uses 200 calibration seeds and 200 independent main seeds. Each main
-seed supplies the same exogenous orders to all six arms. Each replication retains
+seed supplies the same crowd path and noise orders to all six arms. Each replication retains
 2,000 daily returns after a 500-day burn-in. A full rebuild can take several
 minutes. Small floating-point differences can arise across optimisation libraries
 and processor architectures.
@@ -154,8 +157,8 @@ training targets are excluded so their paths cannot overlap the test period.
 - `runs_book.csv` and `runs_window.csv` use fresh sets of 100 seeds at each
   setting. Cost and dealer-mix grids instead hold the 100 seeds fixed across
   values. The target shares of short-memory dealers map to 0, 15, 31, 47 and
-  63 dealers in the 63-dealer portfolio. The daily volatility input is averaged
-  over the dealers using each rule, weighted by these realised counts.
+  63 dealers in the 63-dealer portfolio. The daily mean volatility input
+  weights each rule by its actual number of dealers.
 - `fees` reports stock-trading costs in cash units over the same 2,000 days
   used for turnover. The full simulation ledger retains the warm-up trades
   for cash conservation. Terminal wealth and the maximum share imbalance
