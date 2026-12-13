@@ -7,8 +7,8 @@ the design of the prototype only.
 
 ## What changed in the auction
 
-The [prototype report](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/docs/report-v09.tex#L232-L249)
-found higher volatility and turnover under the 10-day rule than under the
+The [prototype estimates](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/results/extension-v04/primary_arithmetic_check.json#L6-L31)
+show higher volatility and turnover under the 10-day rule than under the
 120-day rule. Those findings motivated the directions of H1 and H2 in the
 auction. The key modelling question was whether the ordering of the windows
 would survive a change in how dealers and other traders interact.
@@ -22,9 +22,10 @@ would survive a change in how dealers and other traders interact.
 | H3 | Does a larger option position widen the volatility gap? | Does the VIX-fitted rule reduce volatility relative to the 10-day rule? |
 
 Section 6.4 of the current report revisits book size as a sensitivity analysis.
-The [prototype protocol](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/PROTOCOL.md#L109-L119)
-applies to the earlier simulations. Each version has its own calibration and
-seed design, so subtracting the two estimates would mix several changes.
+The [prototype design](https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/configs/extension_design.json#L76-L102)
+specifies the window lengths and number of pairs for the earlier simulations.
+Each version has its own calibration and seed design, so subtracting the two
+estimates would mix several changes.
 The [auction implementation](../src/volmem/market.py) and
 [experiment script](../scripts/04_experiments.py) define the current runs.
 
