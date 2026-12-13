@@ -2,7 +2,7 @@
 \usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=28pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,array,color,fontspec,hyperref}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
-\IfFontExistsTF{Helvetica Neue}{\setsansfont{Helvetica Neue}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{HelveticaNeue-Bold}{\setsansfont{Helvetica Neue}[BoldFont=HelveticaNeue-Bold]}{\setsansfont{TeX Gyre Heros}}
 \IfFontExistsTF{Menlo}{\setmonofont[Scale=0.82]{Menlo}}{\setmonofont[Scale=0.90]{Latin Modern Mono}}
 \DeclareMathSizes{9}{10}{7}{5}
 \DeclareMathSizes{9.5}{10}{7}{5}
@@ -78,7 +78,7 @@ pdfauthor={Artyom Varlamov and Konstantin Gladchenko},pdfsubject={Financial Math
 {\fontsize{19.5}{22.5}\selectfont\color{navy}Delta hedging and market stability\\in an agent-based market\par}
 \vspace{6mm}
 {\fontsize{13}{16}\selectfont Artyom Varlamov and Konstantin Gladchenko\par}
-{\sffamily\small\color{slate}December 2026\par}
+{\sffamily\small\color{slate}13 December 2026\par}
 \vfill
 \thinrule
 \sub{Abstract}
@@ -152,15 +152,15 @@ Cont (2001) \cit{15} identifies heavy tails, dependence in absolute returns and 
 \pg{HYPOTHESES}{3}{Three paired comparisons}\label{hyp}
 \lead{Each scenario contributes one paired difference. We compute each outcome over 2,000 trading days and use 200 independent scenarios for each test.}
 
-An earlier two-stage market suggested the directions of H1 and H2. Its third hypothesis concerned book size, which we revisit in Section 6.4. In the daily auction, H3 compares two volatility rules. We use fresh simulations for all three tests. The \href{https://github.com/kostya4433/volatility-memory-finmath/blob/main/docs/STUDY_DESIGN.md}{study design} compares the two versions. The decomposition, intercept shift and \hyperref[extra]{Appendix~B} are exploratory. The windows span two trading weeks and roughly six months. The 63-day call maturity lies between them.
+The \href{https://github.com/kostya4433/volatility-memory-finmath/blob/92948fa48eb99fc5ab8c1a23c6f87a6b00ec16cc/docs/report-v09.tex#L232-L249}{two-stage prototype} suggested the directions of H1 and H2. Its H3 predicted a wider volatility gap at higher dealer exposure. The prototype supported that prediction. Section 6.4 revisits it in the auction. The new H3 compares two volatility rules. All three tests use fresh simulations. The \href{https://github.com/kostya4433/volatility-memory-finmath/blob/main/docs/STUDY_DESIGN.md}{study design} compares the two versions. The decomposition, intercept shift and \hyperref[extra]{Appendix~B} are exploratory. The 10- and 120-day windows bracket the 63-day call maturity.
 
 \sub{Outcomes and units}
 Let $r_t=p_t-p_{t-1}$ be a log return, $S_t=e^{p_t}$ the closing price, $h_{kt}$ dealer $k$'s stock holding and $Q$ the contracts outstanding. For $T=2{,}000$ retained days define
 \begin{equation}
  V=100\sqrt{252}\;\mathrm{sd}(r_t),\qquad
- U=\frac{100}{TQS_0}\sum_{t=1}^T S_t\sum_{k=1}^{63}|h_{kt}-h_{k,t-1}|.
+ U=\frac{100}{TQS_{\rm ref}}\sum_{t=1}^T S_t\sum_{k=1}^{63}|h_{kt}-h_{k,t-1}|.
 \end{equation}
-We normalise the initial price to $S_0=100$. $V$ is annualised sample volatility in percent. For $Q>0$, $U$ measures daily gross hedge turnover as a percentage of initial notional. Opposing trades both count. We omit $U$ for the market without dealers because its option notional is zero.
+$V$ is annualised sample volatility in percent. For $Q>0$, $U$ measures daily gross hedge turnover as a percentage of $QS_{\rm ref}$. The reference price $S_{\rm ref}=100$ is fixed, while the first auction price clears the market. Opposing trades both count. We omit $U$ when $Q=0$.
 
 \sub{H1\quad Principal hypothesis on market volatility}
 For $D_1=V_{\rm SHORT}-V_{\rm LONG}$, the prediction is $\E D_1>0$. A short window makes estimates noisier \cit{8}. We expected more variable feedback to amplify shocks because the local multiplier $1/(1-G)$ is convex in the gain $G$ for $G<1$ (Section 4.2) \cit{2}. At the smallest book size we expected faster adjustment during turbulence to dominate, giving $\E D_1\leq 0$. We estimate the mean and test $H_0:\E D_1=0$ against $H_a:\E D_1\ne0$ with a paired $t$-test.
@@ -272,7 +272,7 @@ $n_0,\varepsilon,h$ & Initial optimists and switching rates & 50, 0.0005, 0.8 & 
 $\kappa_0,\sigma_{n,0}$ & Crowd and daily noise before scaling & 0.353, 0.0059 & Course \cit{14}\\
 $c$ & Common scale & \num{scale.exact} & Calibration\\
 $\kappa,\sigma_n$ & $c\kappa_0,\ c\sigma_{n,0}$ & \num{cal.kappa}, \num{cal.sign}\% & Derived\\
-$S_0,f,a$ & Price unit, fundamental log price, depth & $100,\log 100,1{,}000$ & Normalisation\\
+$S_{\rm ref},f,a$ & Price unit, fundamental log price, depth & $100,\log 100,1{,}000$ & Normalisation\\
 $w_i,b_i$ & Draw once, then normalise & $U[0.5,1.5]$ & Design\\
 $\sigma_*$ & Annualised training volatility & \num{data.sigma}\% & S\&P 500\\
 $L,\tau_L$ & Life of a newly sold call & 63 days, 0.25 yr & Design\\
@@ -349,7 +349,7 @@ The long estimate stays elevated after an active stretch. The short estimate cha
 \pg{RESULTS}{6.1}{Market outcomes across the six rules}
 First remove the dealers. Mean volatility is \num{arm.NONE.vol}\% in that market, compared with \num{arm.FIXED.vol}\% when dealers hedge at $\sigma_*$. The paired difference is \num{de.diff} points (95\% CI \num{de.diff.ci}). These means use 2,000 days per run, whereas \T{facts} reports medians over shorter samples. The mean within-seed ratio is \num{de.ratio} (\num{de.ratio.ci}), close to the reference multiplier of 1.67.
 
-\tbl{arms}{Mean outcomes over 200 runs per rule. $V$ is annualised volatility and $U$ is the daily share of initial notional traded. Risk measures use daily log losses. ACF denotes sample correlation at the stated lag. The last column counts days with multiple detected stable roots per 2,000 days.}
+\tbl{arms}{Mean outcomes over 200 runs per rule. $V$ is annualised volatility and $U$ is the daily share of reference notional traded. Risk measures use daily log losses. ACF denotes sample correlation at the stated lag. The last column counts days with multiple detected stable roots per 2,000 days.}
 \fig{fig05_arms}{Means and pointwise 95\% confidence intervals across 200 seeds at baseline settings. Top, volatility and hedging turnover. Bottom, expected shortfall and kurtosis. The no-dealer market has no hedge turnover.}
 
 \sub{Why we compare paired differences}
@@ -358,11 +358,11 @@ First remove the dealers. Mean volatility is \num{arm.NONE.vol}\% in that market
 SHORT has the highest mean volatility among the dealer markets, and PDV the lowest. The ranking depends on the baseline exposure and synchronous trading. \hyperref[extra]{Appendix~B} tests a different choice of equilibrium.
 
 \pg{RESULTS}{6.2}{Tests of the three hypotheses}
-\tbl{hypotheses}{Two-sided tests on 200 paired differences. H1 and H3 use mean differences in annual volatility points. H2 uses the Hodges--Lehmann shift in percentage points of initial notional per day. $d_z$ is the mean divided by the standard deviation of differences. $r_{rb}$ is matched-pairs rank-biserial correlation.}
+\tbl{hypotheses}{Two-sided tests on 200 paired differences. H1 and H3 use mean differences in annual volatility points. H2 uses the Hodges--Lehmann shift in percentage points of reference notional per day. $d_z$ is the mean divided by the standard deviation of differences. $r_{rb}$ is matched-pairs rank-biserial correlation.}
 
 \lh{H1\quad Volatility} The short window adds \num{h1.mean.abs} points (95\% CI \num{h1.ci}), or \num{h1.rel.abs}\% of the long-window level. The difference is positive in \num{h1.npos} of 200 histories. Its standard deviation across seeds is \num{h1.sd} points. This explains the large standardised effect in \T{hypotheses}.
 
-\lh{H2\quad Turnover} The estimated Hodges--Lehmann shift in daily turnover is \num{h2.hl} percentage points of initial notional. The mean paired difference is \num{h2.mean} points, or \num{h2.rel.abs}\% of mean LONG turnover. All 200 differences are positive. We examine symmetry below.
+\lh{H2\quad Turnover} The estimated Hodges--Lehmann shift in daily turnover is \num{h2.hl} percentage points of reference notional. The mean paired difference is \num{h2.mean} points, or \num{h2.rel.abs}\% of mean LONG turnover. All 200 differences are positive. We examine symmetry below.
 
 \lh{H3\quad Path dependence} The VIX-fitted rule produces \num{h3.mean.abs} points less volatility than SHORT (95\% CI \num{h3.ci}). It is lower in every pair. This comparison tests the entire fitted rule, including the level of the estimate and the timing of its changes.
 
@@ -390,7 +390,7 @@ Under independent pairs with equally likely positive and negative nonzero differ
 The exact 95\% interval for the fraction of positive differences runs from \num{h2.poslower}\% to 100\%. The direction of H2 therefore survives without symmetry. With every nonzero difference positive, the signed-rank statistic is also at its extreme, $W=0$. Under its symmetric null the exact two-sided tail is the same in this special case. \T{hypotheses} reports the normal approximation used in the analysis.
 
 \sub{Scope of the tests}
-Holm adjustment covers H1--H3. We examine sensitivity to book size, window length, transaction costs and the mix of dealer rules. The intervals in these and subsequent comparisons are pointwise. The counterfactual price decompositions, intercept shift and equilibrium checks are exploratory and reuse the main seeds.
+Holm adjustment covers H1--H3. As a separate check, we apply a Bonferroni threshold of $0.05/10=0.005$ to the ten volatility tests in Sections 6.4 and 6.5. The six paired tests in \T{book}, the slope test, both rank correlations and the Kruskal--Wallis test all give unadjusted $p<0.001$. Intervals remain pointwise. The price decompositions, intercept shift and equilibrium checks are exploratory and reuse the main seeds.
 
 \pg{SENSITIVITY ANALYSIS}{6.4}{A larger book widens the gap}
 \lead{The effect is only \num{book.0.1.d.abs} points at the lowest exposure. At the highest exposure it reaches \num{book.0.6.d.abs} points. The presumed reversal at small book sizes does not occur.}
@@ -539,9 +539,9 @@ PDV gives \num{sec.PDV-PDVRV.vol.abs} points less volatility than PDV-RV. The co
 \sub{A separate experiment with fixed weights}
 We repeat the PDV-RV experiment after raising $\beta_0$ from \num{intercept.old} to \num{intercept.new}. This adds two annual volatility points to the unconstrained formula for a given history. The six other fitted coefficients, market parameters and 200 external histories remain fixed. We run the full price path again, allowing later estimates to respond to the new sequence of realised returns.
 
-\tbl{shift}{Exploratory intercept intervention. Both runs use the PDV-RV kernels. Changes are shifted minus original. The first two rows use annual percentage points, the third uses percentage points of initial notional per day.}
+\tbl{shift}{Exploratory intercept intervention. Both runs use the PDV-RV kernels. Changes are shifted minus original. The first two rows use annual percentage points, the third uses percentage points of reference notional per day.}
 
-Raising the intercept reduces market volatility by \num{aux.vol.abs} points and daily turnover by \num{aux.turnover.abs} percentage points of initial notional (\T{shift}). Both fall in all \num{aux.vol.consistent} pairs. The mean input increases by only \num{aux.sigma_hat_mean.delta} points because the estimate responds to the new return history. A change in the level of this rule can therefore move volatility even with fixed kernels.
+Raising the intercept reduces market volatility by \num{aux.vol.abs} points and daily turnover by \num{aux.turnover.abs} percentage points of reference notional (\T{shift}). Both fall in all \num{aux.vol.consistent} pairs. The mean input increases by only \num{aux.sigma_hat_mean.delta} points because the estimate responds to the new return history. A change in the level of this rule can therefore move volatility even with fixed kernels.
 
 The intervention has a limited interpretation. It is an imposed shift of a fitted rule, with no trades in volatility risk from which to estimate a market premium. Its effect cannot be subtracted from the PDV versus PDV-RV gap to recover a separate causal effect of the kernel.
 

@@ -40,7 +40,7 @@ VIX. The fit to forward realised volatility, PDV-RV, is a secondary comparison.
 | Question | Predicted direction | Primary estimator and two-sided test |
 |---|---|---|
 | H1. Does a shorter window change annualised volatility? | SHORT above LONG | Mean paired difference in percentage points, paired t-test |
-| H2. Does it change daily gross hedge turnover? | SHORT above LONG | Hodges–Lehmann shift in points of initial notional, Wilcoxon signed-rank test |
+| H2. Does it change daily gross hedge turnover? | SHORT above LONG | Hodges–Lehmann shift in points of reference notional, Wilcoxon signed-rank test |
 | H3. Does the fitted rule change annualised volatility? | PDV below SHORT | Mean paired difference in percentage points, paired t-test |
 
 The null is zero mean difference for H1 and H3 and zero location shift under

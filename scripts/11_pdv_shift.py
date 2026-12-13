@@ -66,7 +66,7 @@ def main():
                beta0_original=e.pdv[0], beta0_shifted=e.pdv[0]+SHIFT,
                original_pdv=dict(zip(("beta0","beta1","beta2","alpha1","delta1","alpha2","delta2"), e.pdv)),
                numpy=np.__version__, scipy=scipy.__version__, python=sys.version.split()[0],
-               units="vol and sigma_hat_mean in annual %, turnover in % of initial notional per day",
+               units="vol and sigma_hat_mean in annual %, turnover in % of reference notional per day",
                contrast="shifted minus original, percentage points", estimates={})
     crit = student_t.ppf(0.975, args.pairs-1)
     for name in OUTCOMES:

@@ -63,6 +63,15 @@ def main():
           f"Annualised training volatility {calibration['target_vol']:.2f}%")
     tests = next(p for p in report if "Tests of the three hypotheses" in p)
     check_table(tests, "Report", hypotheses)
+    # Sections 6.4 and 6.5 report ten exploratory tests on volatility.
+    book, window = summary["book"], summary["window"]
+    p_values = [cell["D1"]["t"]["p"] for cell in book["cells"].values()]
+    p_values.extend((book["ols"]["p"], book["spearman"]["p"],
+                     window["kruskal_vol"]["p"], window["spearman_vol"]["p"]))
+    if len(p_values) != 10 or not all(0 <= p < 0.001 for p in p_values):
+        raise ValueError("Check the sensitivity p-values and Bonferroni threshold in Section 6.3")
+    scope = next(p for p in report if "Scope of the tests" in p)
+    check(scope, "Sensitivity tests", "Bonferroni", f"{summary['alpha'] / len(p_values):.3f}")
     check(report[-1], "Appendix B", f"{gap:+.3f}", f"{alternative.mean():+.3f}")
 
     for language in ("en", "ru"):

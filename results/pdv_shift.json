@@ -20,7 +20,7 @@
   "numpy": "2.3.5",
   "scipy": "1.18.1",
   "python": "3.12.16",
-  "units": "vol and sigma_hat_mean in annual %, turnover in % of initial notional per day",
+  "units": "vol and sigma_hat_mean in annual %, turnover in % of reference notional per day",
   "contrast": "shifted minus original, percentage points",
   "estimates": {
     "vol": {

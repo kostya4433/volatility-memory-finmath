@@ -145,7 +145,8 @@ training targets are excluded so their paths cannot overlap the test period.
 
 - `runs_main.csv` stores six rows per seed. `vol` is the annualised sample
   standard deviation of daily log returns in percent. `turnover` is average
-  daily hedge trading as a percent of initial book notional.
+  daily hedge trading as a percent of reference notional. The denominator
+  uses the fixed price of 100 times the number of contracts outstanding.
 - The paired contrasts are SHORT minus LONG for volatility (H1) and turnover
   (H2), and PDV minus SHORT for volatility (H3). The primary H2 statistic uses
   the Hodges–Lehmann shift. The percentage increase in turnover uses arm means.
