@@ -26,7 +26,7 @@ on book size and the revision of existing hedges.
 | [Model](src/volmem/) and [experiments](scripts/) | Market clearing, dealer accounts and numerical analysis |
 | [Input data](data/raw/) and [results](results/) | Frozen closes, input hashes, histories and fitted parameters |
 | [Tests](tests/test_volmem.py) and [verification script](reproduce.py) | Model invariants and independent checks of archived results |
-| [Implementation sources](docs/SOURCES.md) | Methods, course materials and references by module |
+| [Implementation sources](docs/SOURCES.md) | Course examples, research papers and market data |
 
 ## Project history
 
@@ -122,8 +122,8 @@ The stages below are in dependency order. Each file in the first column runs as
 The core implementation is in `src/volmem/`. The solver and ledgers are in
 `market.py`, crowd dynamics in `kirman.py`, option pricing in `bs.py`,
 volatility features and fits in `estimators.py` and `pdv.py`, and the outcome
-definitions and tests in `metrics.py` and `stats.py`. See [the source map](docs/SOURCES.md)
-for references and adaptations by module.
+definitions and tests in `metrics.py` and `stats.py`. The [source map](docs/SOURCES.md)
+lists the methods and references for each module.
 
 ## Market data
 

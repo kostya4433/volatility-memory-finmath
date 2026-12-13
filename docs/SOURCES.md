@@ -1,7 +1,8 @@
 # Sources for the implementation
 
-The project uses the course notation of D. A. Bashminova, *Financial Mathematics*,
-HSE Faculty of Computer Science (2026). Three routines adapt the course examples.
+The project follows the notation of D. A. Bashminova, *Financial Mathematics*,
+HSE Faculty of Computer Science (2026). Three routines adapt course examples.
+The table lists the source of each method and the role of each script.
 
 | Location | Method or role | Source |
 |---|---|---|
